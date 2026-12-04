@@ -10,7 +10,7 @@
     // Automatic cache busting for GitHub Pages CDN
     (function() {
       try {
-        const LATEST_VER = "26.11.92";
+        const LATEST_VER = "26.12.0";
         const urlParams = new URLSearchParams(window.location.search);
         if (urlParams.get("v") !== LATEST_VER) {
           urlParams.set("v", LATEST_VER);
@@ -250,7 +250,7 @@
       <div class="flex flex-col items-center mb-1">
         <div class="flex items-center gap-3.5 cursor-pointer select-none">
           <div class="shrink-0">
-            <img src="images/ui/kaispeak_app_icon_512.png?v=26.11.92" alt="KaiSpeak" class="h-20 sm:h-24 md:h-28 w-auto object-contain drop-shadow-[0_8px_20px_rgba(79,70,229,0.22)] hover:scale-105 transition duration-300 shrink-0">
+            <img src="images/ui/kaispeak_app_icon_512.png?v=26.12.0" alt="KaiSpeak" class="h-20 sm:h-24 md:h-28 w-auto object-contain drop-shadow-[0_8px_20px_rgba(79,70,229,0.22)] hover:scale-105 transition duration-300 shrink-0">
           </div>
           <div class="flex flex-col justify-center text-left leading-none">
             <h1 class="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight bg-gradient-to-r from-indigo-800 via-indigo-600 to-purple-600 bg-clip-text text-transparent select-none leading-none">KaiSpeak</h1>
@@ -259,8 +259,8 @@
               <span>奇妙星語言</span>
             </span>
             <div class="mt-2 flex items-center">
-              <span class="text-[10px] font-black font-mono px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider inline-flex items-center" title="版本 26.11.92（2026年·11月·第45次發布）">
-                26.11.92
+              <span class="text-[10px] font-black font-mono px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider inline-flex items-center" title="版本 26.12.0（KAIquest Unified Family Pass & Monetization）">
+                26.12.0
               </span>
             </div>
           </div>
@@ -500,7 +500,7 @@
       <!-- Brand Logo + 奇妙星語言 Lockup -->
       <div class="flex items-center gap-1.5 sm:gap-2 cursor-pointer select-none shrink-0 group py-0.5" onclick="switchAppMode('quest')" title="KaiSpeak 首頁">
         <div class="shrink-0 flex items-center">
-          <img src="images/ui/kaispeak_app_icon_512.png?v=26.11.92" alt="KaiSpeak" class="h-9 sm:h-11 md:h-12 w-auto object-contain drop-shadow-[0_4px_14px_rgba(79,70,229,0.18)] group-hover:scale-105 transition-all duration-300 shrink-0">
+          <img src="images/ui/kaispeak_app_icon_512.png?v=26.12.0" alt="KaiSpeak" class="h-9 sm:h-11 md:h-12 w-auto object-contain drop-shadow-[0_4px_14px_rgba(79,70,229,0.18)] group-hover:scale-105 transition-all duration-300 shrink-0">
         </div>
         <div class="flex flex-col justify-center text-left leading-none">
           <div class="flex items-center gap-1">
@@ -508,7 +508,7 @@
               <span class="text-[9px] text-amber-500">✨</span>
               <span>奇妙星語言</span>
             </span>
-            <span class="text-[9px] font-black font-mono px-1.5 py-0.2 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider inline-block" title="版本 26.11.92（2026年·11月·第45次發布）">26.11.92</span>
+            <span class="text-[9px] font-black font-mono px-1.5 py-0.2 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider inline-block" title="版本 26.12.0（KAIquest Unified Family Pass）">26.12.0</span>
           </div>
           <!-- Mini Unlocked Badges Ribbon below Logo -->
           <div id="logoHonorBadgesBar" onclick="event.stopPropagation(); openHonorHallModal();" class="mt-1 cursor-pointer hidden sm:flex items-center gap-0.5 bg-amber-50/90 hover:bg-amber-100 border border-amber-300/80 rounded-full px-1.5 py-0.2 transition shadow-2xs group-hover:border-amber-400 max-w-[130px] truncate" title="點擊開啟「榮譽殿堂」查看全部獎盃與寶藏">
@@ -3322,8 +3322,8 @@
             <!-- Kai Riding Fire Dragon Character (Transparent WebP + GIF Fallback, No Frame) -->
             <div id="dragonSprite" class="relative w-48 sm:w-60 md:w-72 h-28 sm:h-36 md:h-42 flex items-center justify-center transition-transform duration-200">
               <picture class="w-full h-full flex items-center justify-center pointer-events-none select-none">
-                <source srcset="images/ui/kai_dragon_ride.webp?v=26.11.92" type="image/webp">
-                <img id="dragonTurretImg" src="images/ui/kai_dragon_ride.gif?v=26.11.92" alt="Kai 騎乘烈焰噴火龍" class="w-full h-full object-contain pointer-events-none select-none">
+                <source srcset="images/ui/kai_dragon_ride.webp?v=26.12.0" type="image/webp">
+                <img id="dragonTurretImg" src="images/ui/kai_dragon_ride.gif?v=26.12.0" alt="Kai 騎乘烈焰噴火龍" class="w-full h-full object-contain pointer-events-none select-none">
               </picture>
             </div>
             <!-- Dragon Muzzle Flame Flash (Fires upon shooting laser) -->
@@ -3939,7 +3939,7 @@
         <!-- Second Row: Quota Pill & Online Status Pill + Live Diagnostics (No squishing on iPad) -->
         <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-50 flex-wrap">
           <div id="aiDailyQuotaBadge" class="px-2.5 py-1 rounded-xl text-[10px] font-bold border flex items-center gap-1 transition shadow-2xs bg-amber-50 text-amber-900 border-amber-200">
-            <span id="aiDailyQuotaText">今日額度: 5/5 次</span>
+            <span id="aiDailyQuotaText">🎟️ 新手 AI 魔法體驗券: 3/3 張</span>
             <button type="button" onclick="openVipUpgradeModal('voice_header')" id="btnVoiceHeaderVip" class="ml-1 px-1.5 py-0.2 rounded-md bg-gradient-to-r from-amber-500 to-orange-500 text-white font-extrabold hover:opacity-90 active:scale-95 text-[9px] shadow-2xs">👑 升級 VIP</button>
           </div>
           <div class="flex items-center gap-1.5">
@@ -4198,7 +4198,7 @@
           <div class="text-left">
             <h3 class="text-sm sm:text-base font-black text-slate-800 flex items-center gap-1.5">
               <span>Google Gemini API 設定</span>
-              <span class="text-[9px] bg-indigo-100 text-indigo-800 border border-indigo-300 px-2 py-0.5 rounded-full font-bold">26.11.92 · Cloudflare 官方安全網關</span>
+              <span class="text-[9px] bg-indigo-100 text-indigo-800 border border-indigo-300 px-2 py-0.5 rounded-full font-bold">26.12.0 · Cloudflare 官方安全網關</span>
             </h3>
             <p class="text-[10px] text-slate-500">直連 Google 官方大模型，開啟任意生活情境 1 秒即時動態生成</p>
           </div>
@@ -4215,7 +4215,7 @@
             <span id="geminiServerStatusPill" class="text-[9px] bg-emerald-100 text-emerald-800 px-2 py-0.2 rounded-full font-bold">✓ 官方連線中</span>
           </p>
           <p class="text-[11px] text-indigo-800">
-            已連通專屬 Cloudflare Worker 安全保險箱，<strong>客廳平板、手機與電腦免輸入金鑰直接暢享真 AI</strong>！每日自動落實 5次 (免費) / 50次 (VIP) 防火牆。
+            已連通專屬 Cloudflare Worker 安全保險箱，<strong>客廳平板、手機與電腦免輸入金鑰直接暢享真 AI</strong>！新手贈送 3 張終身 AI 魔法體驗券，VIP / Family Pass 享每日 30 次暢聊。
           </p>
         </div>
       </div>
@@ -4237,7 +4237,7 @@
             <span>🛡️ Cloudflare 雲端保險箱已防護</span>
             <span>↗</span>
           </a>
-          <span class="text-slate-400 text-[10px]">版本 26.11.92 · 支援 gemini-3.5-flash / gemini-3.8-flash</span>
+          <span class="text-slate-400 text-[10px]">版本 26.12.0 · 支援 gemini-3.5-flash / gemini-3.8-flash</span>
         </div>
       </div>
 
@@ -4383,155 +4383,242 @@
   </div>
 
   <!-- ======================================================== -->
-  <!-- VIP UPGRADE & LICENSE KEY REDEMPTION MODAL (v26.11.64)    -->
+  <!-- PARENTAL GATE MODAL (Apple Guideline 1.3 Kids Compliance) -->
   <!-- ======================================================== -->
-  <div id="vipUpgradeModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md z-[89] hidden flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
-    <div class="bg-white rounded-3xl p-5 sm:p-7 max-w-lg w-full shadow-2xl border-2 border-amber-300 flex flex-col gap-4 my-auto max-h-[92vh] overflow-y-auto">
-      
-      <!-- Modal Header -->
-      <div class="flex items-center justify-between pb-3 border-b border-amber-100">
-        <div class="flex items-center gap-3">
-          <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-400 via-yellow-400 to-amber-600 flex items-center justify-center text-white text-2xl shadow-md shrink-0">
-            👑
+  <div id="parentalGateModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-[95] hidden flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white rounded-3xl p-5 sm:p-6 max-w-md w-full shadow-2xl border-2 border-indigo-200 flex flex-col gap-4 my-auto text-center">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="flex items-center gap-2.5 text-left">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-600 to-violet-600 text-white flex items-center justify-center text-xl shadow-sm shrink-0">
+            🔒
           </div>
-          <div class="text-left">
-            <h3 class="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
-              <span>KaiSpeak 奇妙星</span>
-              <span class="text-[10px] bg-gradient-to-r from-amber-500 to-yellow-500 text-white px-2 py-0.5 rounded-full font-black shadow-xs">VIP 旗艦特權</span>
-            </h3>
-            <p class="text-xs text-amber-800 font-bold" id="vipModalSubtitle">解鎖每日 50 次 AI 暢聊 · 5 位小朋友獨立存檔 · 探險島全地圖</p>
+          <div>
+            <h3 class="text-sm sm:text-base font-black text-slate-900">家長門禁驗證 · Parental Gate</h3>
+            <p class="text-[11px] text-slate-500 font-medium">請由爸媽回答下方題目以開啟訂閱與優惠碼專區</p>
           </div>
         </div>
-        <button type="button" onclick="closeVipUpgradeModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 font-black text-sm flex items-center justify-center transition active:scale-95">✕</button>
+        <button type="button" onclick="window.KAIquestParentalGate && window.KAIquestParentalGate.close()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 font-black text-sm flex items-center justify-center transition active:scale-95">✕</button>
       </div>
 
-      <!-- Apple App Store Compliance & Multiplatform Dual-Track Tabs -->
-      <div class="flex items-center gap-1.5 p-1 bg-amber-100/70 rounded-2xl text-xs font-bold">
-        <button type="button" onclick="switchVipModalPayTab('license')" id="vipPayTabLicenseBtn" class="flex-1 py-1.5 rounded-xl bg-white text-amber-900 shadow-xs font-black transition flex items-center justify-center gap-1">
-          <span>🎟️ 啟動碼 / 代理優惠碼</span>
+      <div class="p-4 rounded-2xl bg-gradient-to-br from-indigo-50 via-violet-50 to-slate-50 border border-indigo-200">
+        <div class="text-[11px] font-bold text-indigo-700 uppercase tracking-wider mb-1">For Grown-Ups Only · 僅限家長操作</div>
+        <div id="parentalGateQuestion" class="text-2xl sm:text-3xl font-black text-slate-900 font-mono tracking-wide my-2">7 × 8 = ?</div>
+        <div id="parentalGateChoices" class="grid grid-cols-4 gap-2 mt-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <input type="number" id="parentalGateInput" inputmode="numeric" placeholder="或直接輸入答案 / Answer" class="flex-1 px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-indigo-500 focus:outline-none text-sm font-mono font-bold text-center text-slate-900" onkeydown="if(event.key==='Enter' && window.KAIquestParentalGate) window.KAIquestParentalGate.submitAnswer(this.value)">
+        <button type="button" onclick="window.KAIquestParentalGate && window.KAIquestParentalGate.submitAnswer(document.getElementById('parentalGateInput').value)" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs shadow-md active:scale-95 transition shrink-0">
+          確認驗證
         </button>
-        <button type="button" onclick="switchVipModalPayTab('apple')" id="vipPayTabAppleBtn" class="flex-1 py-1.5 rounded-xl text-amber-800 hover:text-amber-950 transition flex items-center justify-center gap-1">
-          <span>🍎 Apple App Store 訂閱</span>
-        </button>
+      </div>
+
+      <div id="parentalGateError" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">
+        ❌ 答案不正確，請再試一次！
+      </div>
+
+      <p class="text-[10px] text-slate-400 leading-relaxed">
+        🛡️ 100% 遵循 Apple Kids Guideline 1.3 · 零廣告 · 零 IDFA 追蹤 · 保護兒童免於誤觸消費
+      </p>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- UNIFIED 3-TIER PAYWALL & FAMILY PASS MODAL (v26.12.0)    -->
+  <!-- ======================================================== -->
+  <div id="vipUpgradeModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md z-[89] hidden flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl p-4 sm:p-6 max-w-2xl w-full shadow-2xl border-2 border-amber-300 flex flex-col gap-3.5 my-auto max-h-[94vh] overflow-y-auto">
+
+      <!-- Modal Header + Geo-Pricing / Locale Toggle -->
+      <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-amber-100">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-amber-400 via-orange-400 to-amber-600 flex items-center justify-center text-white text-2xl shadow-md shrink-0">
+            👑
+          </div>
+          <div class="text-left min-w-0">
+            <h3 id="paywallHeadline" class="text-sm sm:text-lg font-black text-slate-900 leading-tight">
+              給孩子一份每天都想玩的 AI 成長禮物
+            </h3>
+            <p class="text-[11px] text-amber-800 font-bold mt-0.5" id="vipModalSubtitle">
+              解鎖全 5 座探險島 · 每日 30 次 AI 情境微課堂 · 最多 5 位孩子檔案
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <div class="flex items-center p-0.5 bg-slate-100 rounded-xl border border-slate-200 text-[10px] font-black">
+            <button type="button" id="paywallLocaleTwBtn" onclick="setPaywallLocale('zh-Hant-TW')" class="px-2 py-1 rounded-lg bg-white text-indigo-700 shadow-2xs transition">🇹🇼 TWD</button>
+            <button type="button" id="paywallLocaleUsBtn" onclick="setPaywallLocale('en-US')" class="px-2 py-1 rounded-lg text-slate-500 hover:text-slate-800 transition">🇺🇸 USD</button>
+          </div>
+          <button type="button" onclick="closeVipUpgradeModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 font-black text-sm flex items-center justify-center transition active:scale-95">✕</button>
+        </div>
       </div>
 
       <!-- Dynamic Context Banner -->
-      <div id="vipReasonBanner" class="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-bold flex items-start gap-2.5">
-        <span class="text-base">💡</span>
+      <div id="vipReasonBanner" class="p-2.5 sm:p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-bold flex items-start gap-2.5 text-left">
+        <span class="text-base shrink-0">💡</span>
         <div id="vipReasonText" class="flex-1 leading-relaxed">
-          歡迎體驗 KaiSpeak 奇妙星！升級 VIP 旗艦會員，享受每日 50 次 AI 語音聊學與全家多位小朋友獨立存檔！
+          升級 KAIquest Family Pass 或 KaiSpeak VIP，解鎖全部 5 座探險島、每日 30 次 AI 情境微課堂與最多 5 位小朋友獨立檔案！
         </div>
       </div>
 
-      <!-- Feature Comparison Table -->
-      <div class="rounded-2xl border border-slate-200 overflow-hidden text-xs">
-        <div class="grid grid-cols-3 bg-slate-100 font-black text-slate-700 p-2.5 text-center border-b border-slate-200">
-          <div>功能權益</div>
-          <div class="text-slate-500">🌿 免費體驗版</div>
-          <div class="text-amber-700 font-extrabold">👑 VIP 旗艦會員</div>
+      <!-- 3-Step Transparent 7-Day Trial Timeline (Anti-Anxiety Timeline) -->
+      <div id="paywallTrialTimelineBox" class="p-3 sm:p-3.5 rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50/70 to-indigo-50 border border-emerald-200 text-left">
+        <div id="paywallTimelineTitle" class="text-[11px] font-black text-emerald-900 mb-2 flex items-center gap-1.5">
+          <span>🛡️ 透明 3 步 7 天免費試用承諾（零隱藏扣款）</span>
         </div>
-        <div class="grid grid-cols-3 p-2.5 text-center border-b border-slate-100 items-center bg-white">
-          <div class="text-left font-bold text-slate-700">AI 語音聊學額度</div>
-          <div class="text-slate-500">每日 5 次</div>
-          <div class="text-emerald-700 font-black bg-emerald-50 py-1 rounded-lg">每日 50 次 (暢聊)</div>
+        <div id="paywallTimelineSteps" class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
+          <div class="p-2.5 rounded-xl bg-white/90 border border-emerald-200 flex items-start gap-2">
+            <span class="w-6 h-6 rounded-full bg-emerald-500 text-white font-black text-[10px] flex items-center justify-center shrink-0">D0</span>
+            <div>
+              <div id="tlStep0Title" class="font-black text-slate-900">今天（Day 0）：NT$0</div>
+              <div id="tlStep0Desc" class="text-[10px] text-slate-600 mt-0.5">立即解鎖全部 VIP 功能與 5 島探險</div>
+            </div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white/90 border border-teal-200 flex items-start gap-2">
+            <span class="w-6 h-6 rounded-full bg-teal-500 text-white font-black text-[10px] flex items-center justify-center shrink-0">D5</span>
+            <div>
+              <div id="tlStep1Title" class="font-black text-slate-900">第 5 天（Day 5）：成長提醒</div>
+              <div id="tlStep1Desc" class="text-[10px] text-slate-600 mt-0.5">寄送孩子成長週報 ＋ 到期溫馨提醒</div>
+            </div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white/90 border border-indigo-200 flex items-start gap-2">
+            <span class="w-6 h-6 rounded-full bg-indigo-500 text-white font-black text-[10px] flex items-center justify-center shrink-0">D7</span>
+            <div>
+              <div id="tlStep2Title" class="font-black text-slate-900">第 7 天（Day 7）：自由決定</div>
+              <div id="tlStep2Desc" class="text-[10px] text-slate-600 mt-0.5">喜歡再續約，不喜歡一鍵免費取消</div>
+            </div>
+          </div>
         </div>
-        <div class="grid grid-cols-3 p-2.5 text-center border-b border-slate-100 items-center bg-slate-50/50">
-          <div class="text-left font-bold text-slate-700">家庭學員人數</div>
-          <div class="text-slate-500">僅限 1 位</div>
-          <div class="text-indigo-700 font-black bg-indigo-50 py-1 rounded-lg">最高 5 位小朋友</div>
-        </div>
-        <div class="grid grid-cols-3 p-2.5 text-center border-b border-slate-100 items-center bg-white">
-          <div class="text-left font-bold text-slate-700">發音探險島地圖</div>
-          <div class="text-slate-500">限第 1 座珊瑚島</div>
-          <div class="text-purple-700 font-black bg-purple-50 py-1 rounded-lg">5 大島嶼全解鎖</div>
-        </div>
-        <div class="grid grid-cols-3 p-2.5 text-center items-center bg-slate-50/50">
-          <div class="text-left font-bold text-slate-700">AI 發音診斷週報</div>
-          <div class="text-slate-500">基礎星等評分</div>
-          <div class="text-amber-700 font-black bg-amber-50 py-1 rounded-lg">音素級糾音 + 週報</div>
+        <div id="paywallMonthlyNotice" class="hidden text-xs font-bold text-slate-700 flex items-center gap-2">
+          <span>🗓️</span>
+          <span id="paywallMonthlyNoticeText">單品月費方案按月計費，不含 7 天免費試用，隨時可於 Apple ID / Google Play 取消續訂。</span>
         </div>
       </div>
 
-      <!-- Panel 1: License Key & Agency Code Section -->
-      <div id="vipLicensePanel" class="p-4 rounded-2xl bg-gradient-to-r from-amber-50 via-yellow-50 to-orange-50 border border-amber-200 flex flex-col gap-2.5">
-        <label class="text-xs font-black text-amber-950 flex items-center justify-between">
-          <span>🔑 兌換 VIP 學習卡 / 代理商授權碼 / 行銷活動體驗碼：</span>
-          <span class="text-[10px] text-amber-700 font-normal">支援機構代碼 / KOL 折扣碼</span>
+      <!-- 3-Tier Clean Pricing Grid (Zero Variance: Family Pass / Single Annual / Single Monthly) -->
+      <div id="paywallTiersGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-left">
+
+        <!-- Tier 1: KAIquest Family Pass (Highlighted Best Value, Default Selected) -->
+        <button type="button" id="paywallTierCard_family_annual" onclick="selectPaywallPlan('family_annual')" class="relative p-3.5 rounded-2xl border-2 border-amber-500 bg-gradient-to-b from-amber-50 via-yellow-50/70 to-orange-50/60 shadow-lg ring-2 ring-amber-400/40 flex flex-col justify-between gap-2 text-left transition active:scale-[0.99] cursor-pointer">
+          <span id="tierBadgeFamily" class="absolute -top-2.5 left-3 text-[10px] bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white px-2.5 py-0.5 rounded-full font-black shadow-sm">
+            ⭐ 最超值推薦 · 全家桶
+          </span>
+          <div class="pt-1.5">
+            <div id="tierTitleFamily" class="text-xs sm:text-sm font-black text-amber-950">KAIquest Family Pass 全家桶</div>
+            <div class="flex items-baseline gap-1 mt-1">
+              <span id="tierPriceFamily" class="text-xl font-black text-amber-800 font-mono">NT$1,690</span>
+              <span id="tierUnitFamily" class="text-[10px] font-bold text-amber-700">/ 年</span>
+            </div>
+            <div id="tierSubFamily" class="text-[10px] font-bold text-emerald-700 mt-0.5">不到 NT$5/天 · 含 7 天免費試用</div>
+            <ul id="tierPerksFamily" class="mt-2 space-y-1 text-[10px] text-slate-700 font-semibold">
+              <li>✅ 解鎖 <strong>KaiSpeak</strong> + <strong>KaiDance</strong></li>
+              <li>✅ 最多 <strong>5 位孩子檔案</strong> · 跨 iOS / Android</li>
+              <li class="text-indigo-700 font-black bg-indigo-50/90 border border-indigo-200 rounded-lg px-2 py-1 mt-1">🎨 Coming Next: KaiDraw 🎨 未來免加價解鎖</li>
+            </ul>
+          </div>
+        </button>
+
+        <!-- Tier 2: Single App Annual VIP -->
+        <button type="button" id="paywallTierCard_single_annual" onclick="selectPaywallPlan('single_annual')" class="relative p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-300 flex flex-col justify-between gap-2 text-left transition active:scale-[0.99] cursor-pointer">
+          <span id="tierBadgeAnnual" class="absolute -top-2.5 left-3 text-[10px] bg-indigo-600 text-white px-2 py-0.5 rounded-full font-black shadow-xs">
+            🎯 單品省 65%
+          </span>
+          <div class="pt-1.5">
+            <div id="tierTitleAnnual" class="text-xs sm:text-sm font-black text-slate-900">單品年費 VIP</div>
+            <div class="flex items-baseline gap-1 mt-1">
+              <span id="tierPriceAnnual" class="text-xl font-black text-slate-900 font-mono">NT$1,190</span>
+              <span id="tierUnitAnnual" class="text-[10px] font-bold text-slate-500">/ 年</span>
+            </div>
+            <div id="tierSubAnnual" class="text-[10px] font-bold text-indigo-600 mt-0.5">平均 NT$99/月 · 含 7 天免費試用</div>
+            <ul id="tierPerksAnnual" class="mt-2 space-y-1 text-[10px] text-slate-600 font-semibold">
+              <li>✅ KaiSpeak 5 大島嶼無限暢玩</li>
+              <li>✅ 每日 <strong>30 次</strong> AI 情境微課堂</li>
+              <li>✅ 最多 <strong>5 位孩子</strong>獨立檔案＋成長報告</li>
+            </ul>
+          </div>
+        </button>
+
+        <!-- Tier 3: Single App Monthly (Anchor) -->
+        <button type="button" id="paywallTierCard_single_monthly" onclick="selectPaywallPlan('single_monthly')" class="relative p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:border-slate-300 flex flex-col justify-between gap-2 text-left transition active:scale-[0.99] cursor-pointer">
+          <div class="pt-1.5">
+            <div id="tierTitleMonthly" class="text-xs sm:text-sm font-black text-slate-700">單品月費方案</div>
+            <div class="flex items-baseline gap-1 mt-1">
+              <span id="tierPriceMonthly" class="text-xl font-black text-slate-800 font-mono">NT$290</span>
+              <span id="tierUnitMonthly" class="text-[10px] font-bold text-slate-500">/ 月</span>
+            </div>
+            <div id="tierSubMonthly" class="text-[10px] font-bold text-slate-500 mt-0.5">按月扣款 · 無免費試用</div>
+            <ul id="tierPerksMonthly" class="mt-2 space-y-1 text-[10px] text-slate-500 font-medium">
+              <li>• KaiSpeak 5 大島嶼全解鎖</li>
+              <li>• 每日 30 次 AI 情境微課堂</li>
+              <li>• 隨時於商店設定取消</li>
+            </ul>
+          </div>
+        </button>
+
+      </div>
+
+      <!-- Coming Next Value Anchor Banner -->
+      <div id="paywallComingNextBanner" class="px-3.5 py-2 rounded-2xl bg-gradient-to-r from-indigo-950 via-violet-950 to-purple-950 text-white text-[11px] flex items-center justify-between gap-2 border border-indigo-400/40 shadow-sm">
+        <div class="flex items-center gap-2 text-left">
+          <span class="text-lg shrink-0">🎨</span>
+          <span id="paywallComingNextText" class="font-bold leading-snug">
+            <strong class="text-amber-300">Coming Next: KaiDraw 🎨</strong> — 拍照轉畫風＋AI 創意繪畫室，KAIquest Family Pass 全家桶會員未來免加價直接解鎖！
+          </span>
+        </div>
+      </div>
+
+      <!-- Promo / Offer Code Applied Preview Banner (Hidden until valid code entered) -->
+      <div id="paywallOfferAppliedBanner" class="hidden p-2.5 rounded-2xl bg-emerald-50 border-2 border-emerald-400 text-xs text-emerald-950 flex items-center justify-between gap-2 text-left">
+        <div class="flex items-center gap-2">
+          <span class="text-base">🎉</span>
+          <div id="paywallOfferAppliedText" class="font-bold leading-snug"></div>
+        </div>
+        <button type="button" onclick="clearAppliedOfferCode()" class="text-[10px] text-emerald-700 hover:text-emerald-950 underline font-bold shrink-0">移除</button>
+      </div>
+
+      <!-- Primary Subscription CTA -->
+      <button type="button" id="paywallPrimaryCtaBtn" onclick="startSelectedPaywallPlan()" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 hover:from-amber-600 hover:to-rose-600 text-white font-black text-sm sm:text-base shadow-lg shadow-amber-200 active:scale-[0.98] transition flex items-center justify-center gap-2 cursor-pointer">
+        <span id="paywallPrimaryCtaText">開始 7 天免費試用（今日 NT$0，之後每年 NT$1,690）</span>
+      </button>
+
+      <!-- Offer Code / Promo Code Redemption (Behind Parental Gate) -->
+      <div id="vipLicensePanel" class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col gap-2 text-left">
+        <label for="vipLicenseKeyInput" id="paywallPromoLabel" class="text-[11px] font-black text-slate-700 flex items-center justify-between flex-wrap gap-1">
+          <span>🎟️ 已有活動優惠碼 / KOL 代言碼 / VIP 學習卡？</span>
+          <span class="text-[10px] text-indigo-600 font-bold">支援 KAIFOUNDER · KAI48HR · MAMAAMY</span>
         </label>
         <div class="flex items-center gap-2">
-          <input type="text" id="vipLicenseKeyInput" placeholder="輸入序號 (如: VIP888, TRIAL7D, KAI-AGENCY-xxxx)" class="flex-1 px-3.5 py-2.5 rounded-xl border border-amber-300 focus:outline-none focus:border-amber-600 text-xs font-mono font-bold bg-white text-slate-900 uppercase">
-          <button type="button" onclick="handleVipRedemptionSubmit()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-600 text-white font-black text-xs shadow-md active:scale-95 transition flex items-center gap-1 shrink-0">
-            <span>🚀 啟用特權</span>
+          <input type="text" id="vipLicenseKeyInput" placeholder="輸入優惠碼（例：KAIFOUNDER、KAI48HR、MAMAAMY）" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-indigo-500 text-xs font-mono font-bold bg-white text-slate-900 uppercase" onkeydown="if(event.key==='Enter') handleVipRedemptionSubmit()">
+          <button type="button" id="btnPreviewOfferCode" onclick="handleOfferCodePreviewSubmit()" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs shadow-xs active:scale-95 transition shrink-0">
+            套用預覽
+          </button>
+          <button type="button" id="btnRedeemOfferCode" onclick="handleVipRedemptionSubmit()" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-black text-xs shadow-xs active:scale-95 transition shrink-0">
+            🚀 立即兌換
           </button>
         </div>
-        <div class="text-[10px] text-amber-700 flex items-center justify-between flex-wrap gap-1">
-          <span>💡 支援 7 天試用碼 <code class="bg-white/80 px-1 py-0.2 rounded font-mono font-bold">TRIAL7D</code>、暑期卡 <code class="bg-white/80 px-1 py-0.2 rounded font-mono font-bold">SUMMER2026</code></span>
-          <span class="text-slate-500 text-[9px]">符合 Apple 條款 3.1.3(b) 多平台服務</span>
-        </div>
+        <div id="paywallOfferFeedback" class="hidden text-[11px] font-bold px-2.5 py-1.5 rounded-xl"></div>
       </div>
 
-      <!-- Panel 2: Apple App Store In-App Purchase (IAP) Panel (iOS Compliance) -->
-      <div id="vipAppleIapPanel" class="hidden p-4 rounded-2xl bg-gradient-to-r from-slate-50 to-slate-100 border border-slate-300 flex flex-col gap-3">
-        <div class="flex items-start gap-2.5">
-          <span class="text-2xl">🍏</span>
-          <div>
-            <h4 class="text-xs font-black text-slate-900">Apple App Store 官方訂閱（iOS 原生安全支付）</h4>
-            <p class="text-[10px] text-slate-500 mt-0.5">符合 Apple Review Guidelines 3.1.1 內購規範 · 支援 Face ID / Touch ID 1 秒付款</p>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2 text-xs">
-          <!-- Monthly Tier -->
-          <div class="p-3 rounded-xl bg-white border border-slate-200 flex flex-col justify-between">
-            <div>
-              <div class="text-[11px] font-black text-slate-700">月度暢聊方案</div>
-              <div class="text-base font-black text-slate-900 font-mono mt-1">NT$ 299 <span class="text-[10px] text-slate-400 font-normal">/ 月</span></div>
-              <div class="text-[9px] text-slate-500 mt-1">每日 50 次 AI · 支援 5 位小朋友</div>
-            </div>
-            <button type="button" onclick="triggerAppleIapSimulation('monthly')" class="mt-2.5 w-full py-2 rounded-lg bg-slate-900 hover:bg-black text-white text-[11px] font-bold active:scale-95 transition flex items-center justify-center gap-1 shadow-xs">
-              <span> Face ID 訂閱</span>
-            </button>
-          </div>
-
-          <!-- Yearly Tier (Best Value) -->
-          <div class="p-3 rounded-xl bg-gradient-to-b from-amber-50 to-yellow-50 border-2 border-amber-400 flex flex-col justify-between relative shadow-xs">
-            <span class="absolute -top-2 right-2 text-[9px] bg-gradient-to-r from-amber-500 to-orange-500 text-white px-1.5 py-0.2 rounded font-black">最受歡迎 80%</span>
-            <div>
-              <div class="text-[11px] font-black text-amber-950">年度旗艦特惠方案</div>
-              <div class="text-base font-black text-amber-800 font-mono mt-1">NT$ 1,490 <span class="text-[10px] text-amber-600 font-normal">/ 年</span></div>
-              <div class="text-[9px] text-amber-700 mt-1">平均每月僅 $124 · 全家 5 位共享</div>
-            </div>
-            <button type="button" onclick="triggerAppleIapSimulation('yearly')" class="mt-2.5 w-full py-2 rounded-lg bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-600 text-white text-[11px] font-black active:scale-95 transition flex items-center justify-center gap-1 shadow-sm">
-              <span> Face ID 訂閱</span>
-            </button>
-          </div>
-        </div>
-        
-        <div class="text-[9px] text-slate-400 leading-tight">
-          🔒 訂閱將透過您的 Apple ID 帳戶安全扣款，並在 Apple 帳號設定中隨時可管理或取消自動續訂。
-        </div>
-      </div>
-
-      <!-- Purchase / Contact Section (Similar to Shop App / Storefront) -->
-      <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-        <div>
-          <div class="font-extrabold text-slate-800">尚未擁有 VIP 啟動碼？</div>
-          <div class="text-[11px] text-slate-500 mt-0.5">年度旗艦特惠 <strong class="text-amber-600 font-mono">NT$ 1,490</strong> / 年（平均每月僅 $124，支援 5 位小朋友）</div>
-        </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <button type="button" onclick="contactVipSales()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs shadow-xs active:scale-95 transition flex items-center gap-1">
-            <span>💬 諮詢獲取啟動卡</span>
-          </button>
-        </div>
+      <!-- Reassurance Footer -->
+      <div id="paywallFooterText" class="text-[10px] text-slate-500 text-center flex items-center justify-center flex-wrap gap-x-2 gap-y-1">
+        <span>🛡️ 100% 零廣告 · 零 IDFA 追蹤</span>
+        <span>·</span>
+        <span>📅 第 5 天溫馨通知提醒</span>
+        <span>·</span>
+        <span>隨時於 Apple ID / Google Play 取消</span>
+        <span>·</span>
+        <button type="button" onclick="restoreVipPurchases()" class="text-indigo-600 hover:text-indigo-800 font-bold underline">恢復購買 (Restore)</button>
       </div>
 
       <!-- Current VIP Active Status Card (Only shown if already VIP) -->
-      <div id="vipActiveStatusBox" class="hidden p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 flex items-center justify-between">
-        <div>
-          <span class="font-black">👑 您目前已是 VIP 尊享會員</span>
-          <div class="text-[10px] text-emerald-700 mt-0.5" id="vipExpiresText">有效期至：2027-11-16</div>
+      <div id="vipActiveStatusBox" class="hidden p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 flex items-center justify-between gap-2">
+        <div class="text-left">
+          <span class="font-black" id="vipActivePlanTitle">👑 您目前已是 KAIquest VIP 會員</span>
+          <div class="text-[10px] text-emerald-700 mt-0.5" id="vipExpiresText">有效期至：2027-12-04</div>
         </div>
-        <button type="button" onclick="setVipDirectly(false); closeVipUpgradeModal();" class="text-[10px] text-slate-400 hover:text-slate-600 underline">切換回免費版測試</button>
+        <button type="button" onclick="setVipDirectly(false); closeVipUpgradeModal();" class="text-[10px] text-slate-500 hover:text-slate-700 underline shrink-0">切換回免費版測試</button>
       </div>
 
     </div>
@@ -4895,7 +4982,7 @@
   <!-- JAVASCRIPT APPLICATION CORE LOGIC                        -->
   <!-- ======================================================== -->
   <script>
-    const APP_VERSION = "26.11.92";
+    const APP_VERSION = "26.12.0";
     console.log("%c KaiSpeak " + APP_VERSION + " Active ", "background: #4F46E5; color: #fff; font-weight: bold; border-radius: 4px; padding: 2px 8px; font-size: 12px;");
 
     // ========================================================
@@ -5227,12 +5314,476 @@
 
 
     // ========================================================
-    // VIP SUBSCRIPTION & DAILY AI QUOTA MANAGEMENT SYSTEM (v26.11.64)
+    // UNIFIED PRIVACY-SAFE CDP EVENT DISPATCHER (Apple Guideline 1.3)
+    // Zero IDFA · Zero GAID · Zero PII · Offline-Safe Local Buffer
+    // ========================================================
+    (function initKAIquestCDP() {
+      const BUFFER_KEY = 'kaiquest_cdp_event_buffer_v1';
+      const ANON_PROFILE_KEY = 'kaiquest_cdp_anon_profile_id_v1';
+      const HOUSEHOLD_HASH_KEY = 'kaiquest_cdp_household_hash_v1';
+      const FIRST_OPEN_KEY = 'kaiquest_cdp_first_open_ts_v1';
+      const LOCKED_TAPS_KEY = 'kaiquest_cdp_locked_taps_7d_v1';
+      const MAX_BUFFER = 200;
+      const SESSION_ID = 'sess_' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '_' + Math.random().toString(36).slice(2, 8);
+      const BOOT_TS = Date.now();
+      let ahaRecordedThisSession = false;
+
+      function getOrCreateId(storageKey, prefix) {
+        try {
+          let val = localStorage.getItem(storageKey);
+          if (!val) {
+            val = prefix + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+            localStorage.setItem(storageKey, val);
+          }
+          return val;
+        } catch (e) {
+          return prefix + 'ephemeral';
+        }
+      }
+
+      function sanitizeProps(obj) {
+        // Strip any potential PII keys defensively
+        const blocked = new Set(['name', 'email', 'phone', 'real_name', 'child_name', 'address', 'ip', 'idfa', 'gaid', 'birthday']);
+        const clean = {};
+        if (!obj || typeof obj !== 'object') return clean;
+        Object.keys(obj).forEach(k => {
+          if (!blocked.has(k.toLowerCase()) && obj[k] !== undefined) {
+            clean[k] = obj[k];
+          }
+        });
+        return clean;
+      }
+
+      function getEntitlementTier() {
+        try {
+          if (typeof getVipInfo === 'function') {
+            const info = getVipInfo();
+            if (info && info.isVip) {
+              if (info.entitlementId === 'family_pass' || (info.planType && info.planType.includes('family'))) {
+                return 'family_pass';
+              }
+              return 'kaispeak_vip';
+            }
+          }
+        } catch (e) {}
+        return 'free';
+      }
+
+      function incrementLockedTap7d() {
+        try {
+          const now = Date.now();
+          const weekMs = 7 * 24 * 3600 * 1000;
+          const raw = JSON.parse(localStorage.getItem(LOCKED_TAPS_KEY) || '[]');
+          const recent = Array.isArray(raw) ? raw.filter(ts => (now - ts) <= weekMs) : [];
+          recent.push(now);
+          localStorage.setItem(LOCKED_TAPS_KEY, JSON.stringify(recent));
+          return recent.length;
+        } catch (e) {
+          return 1;
+        }
+      }
+
+      function getBuffer() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(BUFFER_KEY) || '[]');
+          return Array.isArray(raw) ? raw : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function track(eventName, properties = {}) {
+        try {
+          const safeProps = sanitizeProps(properties);
+          if (eventName === 'locked_feature_tapped' && safeProps.tap_count_7d === undefined) {
+            safeProps.tap_count_7d = incrementLockedTap7d();
+          }
+          const envelope = {
+            event: String(eventName || 'unknown_event'),
+            schema_version: '1.2.0',
+            app_id: 'kaispeak',
+            app_version: (typeof APP_VERSION !== 'undefined') ? APP_VERSION : '26.12.0',
+            platform: /iPad|iPhone|iPod/.test(navigator.userAgent) ? 'ios_web' : (/Android/.test(navigator.userAgent) ? 'android_web' : 'web'),
+            locale: (typeof currentPaywallLocale !== 'undefined' && currentPaywallLocale) ? currentPaywallLocale : 'zh-Hant-TW',
+            anon_profile_id: getOrCreateId(ANON_PROFILE_KEY, 'prof_'),
+            household_hash: getOrCreateId(HOUSEHOLD_HASH_KEY, 'hh_sha256_'),
+            entitlement_tier: getEntitlementTier(),
+            session_id: SESSION_ID,
+            timestamp: new Date().toISOString(),
+            properties: safeProps
+          };
+
+          const buf = getBuffer();
+          buf.push(envelope);
+          if (buf.length > MAX_BUFFER) buf.splice(0, buf.length - MAX_BUFFER);
+          try {
+            localStorage.setItem(BUFFER_KEY, JSON.stringify(buf));
+          } catch (e) {}
+
+          // Non-blocking forward to local telemetry endpoint if running on server (never throws offline)
+          try {
+            if (typeof window !== 'undefined' && window.location &&
+                !window.location.hostname.endsWith('github.io') &&
+                window.location.protocol !== 'file:' &&
+                typeof fetch === 'function') {
+              fetch('/api/telemetry', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  action: 'cdp:' + envelope.event,
+                  profile: envelope.anon_profile_id,
+                  status: 'cdp_v1.2',
+                  details: JSON.stringify({
+                    app_id: envelope.app_id,
+                    app_version: envelope.app_version,
+                    entitlement_tier: envelope.entitlement_tier,
+                    properties: envelope.properties
+                  })
+                })
+              }).catch(() => {});
+            }
+          } catch (e) {}
+
+          return envelope;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function trackAppFirstOpen() {
+        try {
+          let firstOpenTs = localStorage.getItem(FIRST_OPEN_KEY);
+          const isFirstLaunch = !firstOpenTs;
+          if (!firstOpenTs) {
+            firstOpenTs = String(Date.now());
+            localStorage.setItem(FIRST_OPEN_KEY, firstOpenTs);
+          }
+          return track('app_first_open', {
+            is_first_launch: isFirstLaunch,
+            time_since_boot_ms: Math.max(0, Date.now() - BOOT_TS)
+          });
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function trackAhaOnce(ahaType = 'first_pronunciation') {
+        if (ahaRecordedThisSession) return null;
+        ahaRecordedThisSession = true;
+        const sec = Math.max(1, Math.round((Date.now() - BOOT_TS) / 1000));
+        return track('aha_moment_reached', {
+          time_to_aha_sec: sec,
+          aha_type: ahaType
+        });
+      }
+
+      window.KAIquestCDP = {
+        schemaVersion: '1.2.0',
+        track,
+        trackAppFirstOpen,
+        trackAhaOnce,
+        getBuffer,
+        clearBuffer: function() {
+          try { localStorage.removeItem(BUFFER_KEY); } catch (e) {}
+        }
+      };
+    })();
+
+    // ========================================================
+    // PARENTAL GATE CONTROLLER (Apple Kids Guideline 1.3)
+    // ========================================================
+    window.KAIquestParentalGate = {
+      pendingCallback: null,
+      entryPoint: 'default',
+      currentQuestion: null,
+      lastPassedAt: 0,
+      SESSION_GRACE_MS: 0, // Always require explicit parental gate on each paywall entry unless bypassed right after passing
+
+      QUESTIONS: [
+        { q: '7 × 8 = ?', a: 56, opts: [48, 54, 56, 63] },
+        { q: '9 × 6 = ?', a: 54, opts: [45, 54, 56, 64] },
+        { q: '8 × 9 = ?', a: 72, opts: [64, 72, 78, 81] },
+        { q: '14 + 19 = ?', a: 33, opts: [31, 33, 35, 37] },
+        { q: '16 + 18 = ?', a: 34, opts: [32, 34, 36, 38] },
+        { q: '12 × 4 = ?', a: 48, opts: [36, 44, 48, 52] },
+        { q: '9 × 7 = ?', a: 63, opts: [56, 63, 64, 72] },
+        { q: '15 + 27 = ?', a: 42, opts: [39, 41, 42, 44] }
+      ],
+
+      generateQuestion() {
+        const picked = this.QUESTIONS[Math.floor(Math.random() * this.QUESTIONS.length)];
+        this.currentQuestion = { q: picked.q, a: picked.a, opts: [...picked.opts] };
+        const qEl = document.getElementById('parentalGateQuestion');
+        const cEl = document.getElementById('parentalGateChoices');
+        const inp = document.getElementById('parentalGateInput');
+        const err = document.getElementById('parentalGateError');
+        if (qEl) qEl.textContent = picked.q;
+        if (inp) inp.value = '';
+        if (err) err.classList.add('hidden');
+        if (cEl) {
+          cEl.innerHTML = picked.opts.map(opt => `
+            <button type="button" onclick="window.KAIquestParentalGate.submitAnswer(${opt})" class="py-2.5 rounded-xl bg-white hover:bg-indigo-600 hover:text-white border-2 border-indigo-200 hover:border-indigo-600 text-slate-900 font-black font-mono text-sm shadow-2xs active:scale-95 transition cursor-pointer">
+              ${opt}
+            </button>
+          `).join('');
+        }
+      },
+
+      open(entryPoint, onPass) {
+        this.entryPoint = entryPoint || 'default';
+        this.pendingCallback = (typeof onPass === 'function') ? onPass : null;
+        this.generateQuestion();
+        const modal = document.getElementById('parentalGateModal');
+        if (modal) modal.classList.remove('hidden');
+        if (typeof SoundEffects !== 'undefined' && SoundEffects.playClick) {
+          SoundEffects.playClick('open');
+        }
+      },
+
+      close() {
+        const modal = document.getElementById('parentalGateModal');
+        if (modal) modal.classList.add('hidden');
+        this.pendingCallback = null;
+      },
+
+      submitAnswer(val) {
+        const num = parseInt(String(val || '').trim(), 10);
+        const err = document.getElementById('parentalGateError');
+        if (this.currentQuestion && num === this.currentQuestion.a) {
+          this.lastPassedAt = Date.now();
+          if (window.KAIquestCDP) {
+            window.KAIquestCDP.track('parental_gate_passed', {
+              entry_point: this.entryPoint,
+              gate_type: 'math_challenge'
+            });
+          }
+          const cb = this.pendingCallback;
+          this.close();
+          if (typeof cb === 'function') cb();
+          return true;
+        } else {
+          if (window.KAIquestCDP) {
+            window.KAIquestCDP.track('parental_gate_failed', {
+              entry_point: this.entryPoint,
+              gate_type: 'math_challenge'
+            });
+          }
+          if (err) {
+            err.classList.remove('hidden');
+          }
+          if (typeof SoundEffects !== 'undefined' && SoundEffects.playClick) {
+            SoundEffects.playClick('close');
+          }
+          this.generateQuestion();
+          if (err) err.classList.remove('hidden');
+          return false;
+        }
+      }
+    };
+
+    // ========================================================
+    // ISLAND 2-5 LEVEL 1 TRIAL PREVIEW TRACKER (Zeigarnik Effect)
+    // ========================================================
+    window.KAIquestIslandTrial = {
+      STORAGE_KEY: 'kaispeak_island_trial_used_v1',
+
+      getMap() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(this.STORAGE_KEY) || '{}');
+          return (raw && typeof raw === 'object') ? raw : {};
+        } catch (e) {
+          return {};
+        }
+      },
+
+      hasUsed(islandNum) {
+        const key = String(islandNum);
+        return Boolean(this.getMap()[key]);
+      },
+
+      markUsed(islandNum) {
+        try {
+          const map = this.getMap();
+          map[String(islandNum)] = { used: true, completedAt: new Date().toISOString() };
+          localStorage.setItem(this.STORAGE_KEY, JSON.stringify(map));
+          if (typeof updateMeteorGrandMapUI === 'function') {
+            updateMeteorGrandMapUI();
+          }
+        } catch (e) {}
+      },
+
+      canPreview(islandNum) {
+        if (islandNum === 1) return true;
+        if (typeof isUserVip === 'function' && isUserVip()) return true;
+        return !this.hasUsed(islandNum);
+      },
+
+      resetAll() {
+        try {
+          localStorage.removeItem(this.STORAGE_KEY);
+          if (typeof updateMeteorGrandMapUI === 'function') {
+            updateMeteorGrandMapUI();
+          }
+        } catch (e) {}
+      }
+    };
+
+    // ========================================================
+    // VIP SUBSCRIPTION, 3-TICKET AI TRIAL & UNIFIED PAYWALL (v26.12.0)
     // ========================================================
     const VIP_STORAGE_KEY = 'kaispeak_vip_info';
     const AI_USAGE_DATE_KEY = 'kaispeak_ai_usage_date';
     const AI_USAGE_COUNT_KEY = 'kaispeak_ai_usage_count';
+    const AI_LIFETIME_FREE_USED_KEY = 'kaispeak_ai_lifetime_free_used';
+    const FREE_LIFETIME_AI_TICKETS = 3;
+    const VIP_DAILY_AI_QUOTA = 30;
     const ADMIN_BATCH_KEYS_KEY = 'kaispeak_admin_batch_keys';
+
+    let currentPaywallLocale = 'zh-Hant-TW';
+    let selectedPaywallPlanId = 'family_annual';
+    let appliedOfferCodeInfo = null;
+
+    const PAYWALL_PLANS = {
+      family_annual: {
+        id: 'family_annual',
+        skuId: 'com.kaiquest.kaispeak.family.annual',
+        entitlementId: 'family_pass',
+        days: 365,
+        trialDays: 7,
+        twd: 1690,
+        usd: 69.99,
+        titleTw: 'KAIquest Family Pass 全家桶',
+        titleEn: 'KAIquest Family Pass',
+        unitTw: '/ 年',
+        unitEn: '/ yr'
+      },
+      single_annual: {
+        id: 'single_annual',
+        skuId: 'com.kaiquest.kaispeak.vip.annual',
+        entitlementId: 'kaispeak_vip',
+        days: 365,
+        trialDays: 7,
+        twd: 1190,
+        usd: 49.99,
+        titleTw: 'KaiSpeak 單品年費 VIP',
+        titleEn: 'KaiSpeak Single Annual VIP',
+        unitTw: '/ 年',
+        unitEn: '/ yr'
+      },
+      single_monthly: {
+        id: 'single_monthly',
+        skuId: 'com.kaiquest.kaispeak.vip.monthly',
+        entitlementId: 'kaispeak_vip',
+        days: 30,
+        trialDays: 0,
+        twd: 290,
+        usd: 9.99,
+        titleTw: 'KaiSpeak 單品月費方案',
+        titleEn: 'KaiSpeak Single Monthly',
+        unitTw: '/ 月',
+        unitEn: '/ mo'
+      }
+    };
+
+    // Unified Offer Code & KOL Promo Catalog (Spec §2.1 & Playbook §3)
+    const OFFER_CODE_CATALOG = {
+      'KAIFOUNDER': {
+        code: 'KAIFOUNDER',
+        codeType: 'custom',
+        discountPct: 30,
+        trialDays: 7,
+        days: 365,
+        entitlementId: 'family_pass',
+        appliesTo: ['family_annual', 'single_annual'],
+        titleTw: '🌟 創始家庭專屬碼 KAIFOUNDER（首年 7 折 ＋ 7 天免費試用）',
+        titleEn: '🌟 Founder Code KAIFOUNDER (30% OFF First Year + 7-Day Free Trial)',
+        agencyTag: '品牌創始旗艦碼'
+      },
+      'KAI48HR': {
+        code: 'KAI48HR',
+        codeType: 'promo',
+        discountPct: 30,
+        trialDays: 7,
+        days: 365,
+        entitlementId: 'family_pass',
+        appliesTo: ['family_annual', 'single_annual'],
+        titleTw: '⚡ 48 小時限時優惠碼 KAI48HR（首年 7 折 ＋ 7 天免費試用）',
+        titleEn: '⚡ 48-Hour Flash Code KAI48HR (30% OFF First Year + 7-Day Free Trial)',
+        agencyTag: 'CRM 48 小時快閃優惠'
+      },
+      'MAMAAMY': {
+        code: 'MAMAAMY',
+        codeType: 'custom',
+        discountPct: 30,
+        trialDays: 14,
+        days: 365,
+        entitlementId: 'family_pass',
+        appliesTo: ['family_annual', 'single_annual'],
+        titleTw: '💝 KOL 專屬碼 MAMAAMY（14 天免費試用 ＋ 首年 7 折）',
+        titleEn: '💝 Creator Code MAMAAMY (14-Day Free Trial + 30% OFF First Year)',
+        agencyTag: 'KOL 代言推薦：MAMAAMY'
+      },
+      'AMY101': {
+        code: 'AMY101',
+        codeType: 'custom',
+        discountPct: 30,
+        trialDays: 14,
+        days: 365,
+        entitlementId: 'family_pass',
+        appliesTo: ['family_annual', 'single_annual'],
+        titleTw: '💝 KOL 專屬碼 AMY101（14 天免費試用 ＋ 首年 7 折）',
+        titleEn: '💝 Creator Code AMY101 (14-Day Free Trial + 30% OFF First Year)',
+        agencyTag: 'KOL 代言推薦：AMY101'
+      },
+      'LEOMOM30': {
+        code: 'LEOMOM30',
+        codeType: 'custom',
+        discountPct: 30,
+        trialDays: 14,
+        days: 365,
+        entitlementId: 'family_pass',
+        appliesTo: ['family_annual', 'single_annual'],
+        titleTw: '💝 KOL 專屬碼 LEOMOM30（14 天免費試用 ＋ 首年 7 折）',
+        titleEn: '💝 Creator Code LEOMOM30 (14-Day Free Trial + 30% OFF First Year)',
+        agencyTag: 'KOL 代言推薦：LEOMOM30'
+      },
+      'KAIYOUTB': {
+        code: 'KAIYOUTB',
+        codeType: 'custom',
+        discountPct: 30,
+        trialDays: 14,
+        days: 365,
+        entitlementId: 'family_pass',
+        appliesTo: ['family_annual', 'single_annual'],
+        titleTw: '▶️ YouTube 專屬碼 KAIYOUTB（14 天免費試用 ＋ 首年 7 折）',
+        titleEn: '▶️ YouTube Exclusive KAIYOUTB (14-Day Free Trial + 30% OFF First Year)',
+        agencyTag: 'YouTube 頻道專屬碼'
+      },
+      'KAISPEAK50': {
+        code: 'KAISPEAK50',
+        codeType: 'custom',
+        discountPct: 50,
+        trialDays: 7,
+        days: 365,
+        entitlementId: 'kaispeak_vip',
+        appliesTo: ['single_annual', 'family_annual'],
+        titleTw: '🚀 首發早鳥碼 KAISPEAK50（首年 5 折 ＋ 7 天免費試用）',
+        titleEn: '🚀 Launch Early Bird KAISPEAK50 (50% OFF First Year + 7-Day Trial)',
+        agencyTag: '首發早鳥 5 折專案'
+      },
+      'KAIFAMILY40': {
+        code: 'KAIFAMILY40',
+        codeType: 'promo',
+        discountPct: 40,
+        trialDays: 7,
+        days: 365,
+        entitlementId: 'family_pass',
+        appliesTo: ['family_annual'],
+        titleTw: '👨‍👩‍👧‍👦 跨 App 升級碼 KAIFAMILY40（Family Pass 首年 6 折）',
+        titleEn: '👨‍👩‍👧‍👦 Upgrade Code KAIFAMILY40 (40% OFF Family Pass First Year)',
+        agencyTag: '跨 App 升級 Family Pass 優惠'
+      }
+    };
 
     const VALID_VIP_CODES = [
       'VIP888',
@@ -5263,22 +5814,24 @@
     function getVipInfo() {
       try {
         const raw = localStorage.getItem(VIP_STORAGE_KEY);
-        if (!raw) return { isVip: false, planType: 'free', title: '🌿 免費體驗版' };
+        if (!raw) return { isVip: false, planType: 'free', entitlementId: 'free', title: '🌿 免費體驗版' };
         const info = JSON.parse(raw);
         if (isUserVip()) {
           return {
             isVip: true,
-            planType: info.planType || 'yearly',
-            title: info.title || '👑 VIP 旗艦會員',
+            planType: info.planType || 'family_annual',
+            entitlementId: info.entitlementId || (String(info.planType || '').includes('family') ? 'family_pass' : 'kaispeak_vip'),
+            title: info.title || '👑 KAIquest VIP 會員',
             agencyTag: info.agencyTag || '官方直營',
             licenseKey: info.licenseKey || 'PRE-ACTIVATED',
-            activatedAt: info.activatedAt || '2026-11-16',
+            offerCode: info.offerCode || null,
+            activatedAt: info.activatedAt || new Date().toISOString(),
             expiresAt: info.expiresAt || null
           };
         }
-        return { isVip: false, planType: 'free', title: '🌿 免費體驗版 (已過期)' };
+        return { isVip: false, planType: 'free', entitlementId: 'free', title: '🌿 免費體驗版 (已過期)' };
       } catch(e) {
-        return { isVip: false, planType: 'free', title: '🌿 免費體驗版' };
+        return { isVip: false, planType: 'free', entitlementId: 'free', title: '🌿 免費體驗版' };
       }
     }
 
@@ -5305,29 +5858,59 @@
       }
     }
 
+    function getLifetimeFreeAiUsed() {
+      try {
+        const localUsed = parseInt(localStorage.getItem(AI_LIFETIME_FREE_USED_KEY) || '0', 10) || 0;
+        let profileUsed = 0;
+        if (typeof getActiveProfile === 'function') {
+          const p = getActiveProfile();
+          if (p && typeof p.aiLifetimeFreeUsed === 'number') {
+            profileUsed = p.aiLifetimeFreeUsed;
+          }
+        }
+        return Math.max(localUsed, profileUsed);
+      } catch (e) {
+        return 0;
+      }
+    }
+
     function getDailyAiQuotaLimit() {
-      return isUserVip() ? 50 : 5;
+      return isUserVip() ? VIP_DAILY_AI_QUOTA : FREE_LIFETIME_AI_TICKETS;
     }
 
     function getRemainingAiQuota() {
-      const limit = getDailyAiQuotaLimit();
-      const used = getTodayAiUsageCount();
-      return Math.max(0, limit - used);
+      if (isUserVip()) {
+        return Math.max(0, VIP_DAILY_AI_QUOTA - getTodayAiUsageCount());
+      }
+      return Math.max(0, FREE_LIFETIME_AI_TICKETS - getLifetimeFreeAiUsed());
     }
 
     function recordAiUsage() {
       try {
-        const today = getTodayDateStr();
-        const storedDate = localStorage.getItem(AI_USAGE_DATE_KEY);
-        let count = 0;
-        if (storedDate === today) {
-          count = parseInt(localStorage.getItem(AI_USAGE_COUNT_KEY) || '0', 10);
+        if (isUserVip()) {
+          const today = getTodayDateStr();
+          const storedDate = localStorage.getItem(AI_USAGE_DATE_KEY);
+          let count = 0;
+          if (storedDate === today) {
+            count = parseInt(localStorage.getItem(AI_USAGE_COUNT_KEY) || '0', 10);
+          } else {
+            localStorage.setItem(AI_USAGE_DATE_KEY, today);
+          }
+          count += 1;
+          localStorage.setItem(AI_USAGE_COUNT_KEY, String(count));
+          return count;
         } else {
-          localStorage.setItem(AI_USAGE_DATE_KEY, today);
+          const nextUsed = getLifetimeFreeAiUsed() + 1;
+          localStorage.setItem(AI_LIFETIME_FREE_USED_KEY, String(nextUsed));
+          if (typeof getActiveProfile === 'function') {
+            const p = getActiveProfile();
+            if (p) {
+              p.aiLifetimeFreeUsed = nextUsed;
+              if (typeof saveProfilesToStorage === 'function') saveProfilesToStorage();
+            }
+          }
+          return nextUsed;
         }
-        count += 1;
-        localStorage.setItem(AI_USAGE_COUNT_KEY, String(count));
-        return count;
       } catch(e) {
         return 1;
       }
@@ -5336,7 +5919,7 @@
     function checkAndConsumeAiQuota() {
       const remaining = getRemainingAiQuota();
       if (remaining <= 0) {
-        SoundEffects.playClick('close');
+        if (typeof SoundEffects !== 'undefined' && SoundEffects.playClick) SoundEffects.playClick('close');
         openVipUpgradeModal('quota_exhausted');
         return false;
       }
@@ -5345,20 +5928,423 @@
       return true;
     }
 
-    // Marketing Campaigns & Agency Partners Definition (v26.11.64)
+    // Legacy Marketing Campaigns & Agency Partners Definition (preserved for backward compatibility)
     const SPECIAL_PROMO_CODES = {
-      'TRIAL7D': { days: 7, planType: 'trial_7d', title: '🎁 7天免費 VIP 體驗卡', agencyTag: '官方社群促銷體驗專案', desc: '全功能解鎖 7 天' },
-      'FREE7DAYS': { days: 7, planType: 'trial_7d', title: '🎁 7天免費 VIP 體驗卡', agencyTag: '限時早鳥推廣禮', desc: '全功能解鎖 7 天' },
-      'SUMMER2026': { days: 30, planType: 'summer_30d', title: '☀️ 暑期特訓 30天 VIP 卡', agencyTag: '2026 暑期衝刺專案', desc: '全功能解鎖 30 天' },
-      'HAPPYKIDS': { days: 30, planType: 'agency_happykids', title: '🏫 快樂幼兒園合作體驗卡', agencyTag: '合作機構：快樂幼兒園', desc: '園所專屬 30 天' },
-      'AGENCY888': { days: 90, planType: 'agency_partner', title: '🏛️ 代理商特許 90天成長卡', agencyTag: '特約經銷商通路', desc: '代理特約 90 天' }
+      'TRIAL7D': { days: 7, planType: 'trial_7d', entitlementId: 'kaispeak_vip', title: '🎁 7天免費 VIP 體驗卡', agencyTag: '官方社群促銷體驗專案', desc: '全功能解鎖 7 天' },
+      'FREE7DAYS': { days: 7, planType: 'trial_7d', entitlementId: 'kaispeak_vip', title: '🎁 7天免費 VIP 體驗卡', agencyTag: '限時早鳥推廣禮', desc: '全功能解鎖 7 天' },
+      'SUMMER2026': { days: 30, planType: 'summer_30d', entitlementId: 'family_pass', title: '☀️ 暑期特訓 30天 VIP 卡', agencyTag: '2026 暑期衝刺專案', desc: '全功能解鎖 30 天' },
+      'HAPPYKIDS': { days: 30, planType: 'agency_happykids', entitlementId: 'kaispeak_vip', title: '🏫 快樂幼兒園合作體驗卡', agencyTag: '合作機構：快樂幼兒園', desc: '園所專屬 30 天' },
+      'AGENCY888': { days: 90, planType: 'agency_partner', entitlementId: 'family_pass', title: '🏛️ 代理商特許 90天成長卡', agencyTag: '特約經銷商通路', desc: '代理特約 90 天' }
     };
+
+    function formatTwDiscount(discountPct) {
+      const rem = 100 - discountPct;
+      return (rem % 10 === 0) ? String(rem / 10) : String(rem);
+    }
+
+    function formatLocalPrice(plan, discountPct = 0, locale = currentPaywallLocale) {
+      const factor = discountPct > 0 ? (100 - discountPct) / 100 : 1;
+      if (locale === 'en-US') {
+        const val = (plan.usd * factor).toFixed(2);
+        return `$${val}`;
+      }
+      const val = Math.round(plan.twd * factor);
+      return `NT$${val.toLocaleString()}`;
+    }
+
+    function setPaywallLocale(locale) {
+      currentPaywallLocale = (locale === 'en-US') ? 'en-US' : 'zh-Hant-TW';
+      renderPaywallUI();
+    }
+
+    function selectPaywallPlan(planId) {
+      if (!PAYWALL_PLANS[planId]) return;
+      selectedPaywallPlanId = planId;
+      if (typeof SoundEffects !== 'undefined' && SoundEffects.playClick) {
+        SoundEffects.playClick('tab');
+      }
+      renderPaywallUI();
+    }
+
+    function clearAppliedOfferCode() {
+      appliedOfferCodeInfo = null;
+      const fb = document.getElementById('paywallOfferFeedback');
+      if (fb) fb.classList.add('hidden');
+      renderPaywallUI();
+    }
+
+    function previewOfferCode(rawCode) {
+      const code = (rawCode || '').trim().toUpperCase();
+      const fb = document.getElementById('paywallOfferFeedback');
+      if (!code) {
+        if (fb) {
+          fb.className = 'text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200';
+          fb.textContent = currentPaywallLocale === 'en-US'
+            ? 'Please enter an offer code (e.g., KAIFOUNDER, KAI48HR, MAMAAMY).'
+            : '請輸入優惠碼或活動序號（例如：KAIFOUNDER、KAI48HR、MAMAAMY）。';
+          fb.classList.remove('hidden');
+        }
+        return null;
+      }
+
+      const offer = OFFER_CODE_CATALOG[code] || null;
+      const legacyPromo = SPECIAL_PROMO_CODES[code] || null;
+      const isStatic = VALID_VIP_CODES.some(c => c.toUpperCase() === code) || /^KAI-[A-Z0-9-]{4,16}$/i.test(code) || /^SCHOOL[A-Z0-9]{2,12}$/i.test(code);
+
+      if (window.KAIquestCDP) {
+        window.KAIquestCDP.track('offer_code_entered', {
+          offer_code: code,
+          valid: Boolean(offer || legacyPromo || isStatic),
+          code_type: offer ? offer.codeType : (legacyPromo ? 'promo' : (isStatic ? 'license_key' : 'invalid')),
+          discount_pct: offer ? offer.discountPct : 0,
+          trial_days: offer ? offer.trialDays : (legacyPromo ? legacyPromo.days : 0)
+        });
+      }
+
+      if (offer) {
+        appliedOfferCodeInfo = offer;
+        if (offer.appliesTo && !offer.appliesTo.includes(selectedPaywallPlanId)) {
+          selectedPaywallPlanId = offer.appliesTo[0] || 'family_annual';
+        }
+        if (fb) {
+          const plan = PAYWALL_PLANS[selectedPaywallPlanId];
+          const discounted = formatLocalPrice(plan, offer.discountPct, currentPaywallLocale);
+          const original = formatLocalPrice(plan, 0, currentPaywallLocale);
+          fb.className = 'text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-300';
+          fb.textContent = currentPaywallLocale === 'en-US'
+            ? `✅ Code ${code} verified! ${offer.discountPct}% OFF first year (${original} → ${discounted}) + ${offer.trialDays}-day free trial.`
+            : `✅ 優惠碼 ${code} 驗證成功！首年享 ${formatTwDiscount(offer.discountPct)} 折（原價 ${original} → 優惠價 ${discounted}）＋ ${offer.trialDays} 天免費試用。`;
+          fb.classList.remove('hidden');
+        }
+        renderPaywallUI();
+        return offer;
+      }
+
+      if (legacyPromo || isStatic) {
+        appliedOfferCodeInfo = null;
+        if (fb) {
+          fb.className = 'text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-300';
+          fb.textContent = currentPaywallLocale === 'en-US'
+            ? `✅ License code ${code} recognized! Tap "Redeem" to activate immediately.`
+            : `✅ 授權啟動碼 ${code} 有效！請點擊右側「🚀 立即兌換」直接啟用 VIP 權益。`;
+          fb.classList.remove('hidden');
+        }
+        return { code, legacy: true };
+      }
+
+      appliedOfferCodeInfo = null;
+      if (fb) {
+        fb.className = 'text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200';
+        fb.textContent = currentPaywallLocale === 'en-US'
+          ? `❌ Invalid offer code "${code}". Try KAIFOUNDER, KAI48HR, or MAMAAMY.`
+          : `❌ 無效的優惠碼「${code}」。請確認拼字（例如：KAIFOUNDER、KAI48HR、MAMAAMY）。`;
+        fb.classList.remove('hidden');
+      }
+      renderPaywallUI();
+      return null;
+    }
+
+    function handleOfferCodePreviewSubmit() {
+      const input = document.getElementById('vipLicenseKeyInput');
+      previewOfferCode(input ? input.value : '');
+    }
+
+    function renderPaywallUI() {
+      const isEn = currentPaywallLocale === 'en-US';
+      const twBtn = document.getElementById('paywallLocaleTwBtn');
+      const usBtn = document.getElementById('paywallLocaleUsBtn');
+      if (twBtn && usBtn) {
+        twBtn.className = !isEn ? 'px-2 py-1 rounded-lg bg-white text-indigo-700 shadow-2xs transition' : 'px-2 py-1 rounded-lg text-slate-500 hover:text-slate-800 transition';
+        usBtn.className = isEn ? 'px-2 py-1 rounded-lg bg-white text-indigo-700 shadow-2xs transition' : 'px-2 py-1 rounded-lg text-slate-500 hover:text-slate-800 transition';
+      }
+
+      const headlineEl = document.getElementById('paywallHeadline');
+      const subEl = document.getElementById('vipModalSubtitle');
+      if (headlineEl) {
+        headlineEl.textContent = isEn
+          ? 'Turn Screen Time Into Their Favorite Growth Adventure'
+          : '給孩子一份每天都想玩的 AI 成長禮物';
+      }
+      if (subEl) {
+        subEl.textContent = isEn
+          ? 'Unlock All 5 Islands · 30/Day AI Micro-Lessons · Up to 5 Kid Profiles'
+          : '解鎖全 5 座探險島 · 每日 30 次 AI 情境微課堂 · 最多 5 位孩子檔案';
+      }
+
+      const plan = PAYWALL_PLANS[selectedPaywallPlanId] || PAYWALL_PLANS.family_annual;
+      const offerApplies = appliedOfferCodeInfo && appliedOfferCodeInfo.appliesTo && appliedOfferCodeInfo.appliesTo.includes(plan.id);
+      const effectiveTrialDays = offerApplies ? appliedOfferCodeInfo.trialDays : plan.trialDays;
+      const effectiveDiscount = offerApplies ? appliedOfferCodeInfo.discountPct : 0;
+
+      // Update 3-Step Trial Timeline
+      const tlTitle = document.getElementById('paywallTimelineTitle');
+      const tlSteps = document.getElementById('paywallTimelineSteps');
+      const monthlyNotice = document.getElementById('paywallMonthlyNotice');
+      const monthlyNoticeText = document.getElementById('paywallMonthlyNoticeText');
+      if (effectiveTrialDays > 0) {
+        if (tlSteps) tlSteps.classList.remove('hidden');
+        if (monthlyNotice) monthlyNotice.classList.add('hidden');
+        if (tlTitle) {
+          tlTitle.innerHTML = isEn
+            ? `<span>🛡️ Transparent 3-Step ${effectiveTrialDays}-Day Free Trial (Zero Surprise Charges)</span>`
+            : `<span>🛡️ 透明 3 步 ${effectiveTrialDays} 天免費試用承諾（零隱藏扣款）</span>`;
+        }
+        const s0t = document.getElementById('tlStep0Title');
+        const s0d = document.getElementById('tlStep0Desc');
+        const s1t = document.getElementById('tlStep1Title');
+        const s1d = document.getElementById('tlStep1Desc');
+        const s2t = document.getElementById('tlStep2Title');
+        const s2d = document.getElementById('tlStep2Desc');
+        const reminderDay = effectiveTrialDays >= 14 ? 12 : 5;
+        if (s0t) s0t.textContent = isEn ? 'Today (Day 0): $0' : '今天（Day 0）：NT$0';
+        if (s0d) s0d.textContent = isEn ? 'Full VIP access unlocked immediately' : '立即解鎖全部 VIP 功能與 5 島探險';
+        if (s1t) s1t.textContent = isEn ? `Day ${reminderDay}: Growth Report & Reminder` : `第 ${reminderDay} 天（Day ${reminderDay}）：成長提醒`;
+        if (s1d) s1d.textContent = isEn ? 'Weekly progress report + friendly trial alert' : '寄送孩子成長週報 ＋ 到期溫馨提醒';
+        if (s2t) s2t.textContent = isEn ? `Day ${effectiveTrialDays}: Continue or 1-Tap Cancel` : `第 ${effectiveTrialDays} 天（Day ${effectiveTrialDays}）：自由決定`;
+        if (s2d) s2d.textContent = isEn ? 'Keep growing or cancel anytime in 1 tap' : '喜歡再續約，不喜歡一鍵免費取消';
+      } else {
+        if (tlSteps) tlSteps.classList.add('hidden');
+        if (monthlyNotice) monthlyNotice.classList.remove('hidden');
+        if (tlTitle) {
+          tlTitle.innerHTML = isEn ? '<span>🗓️ Flexible Monthly Billing</span>' : '<span>🗓️ 彈性按月計費說明</span>';
+        }
+        if (monthlyNoticeText) {
+          monthlyNoticeText.textContent = isEn
+            ? 'Monthly plan bills $9.99/mo with no free trial. Switch to Annual or Family Pass for a 7-day free trial!'
+            : '單品月費方案按月計費（NT$290/月），不含免費試用；改選年費或 Family Pass 立即享 7 天免費試用！';
+        }
+      }
+
+      // Update Tier Cards content & active ring
+      const famDisc = (appliedOfferCodeInfo && appliedOfferCodeInfo.appliesTo.includes('family_annual')) ? appliedOfferCodeInfo.discountPct : 0;
+      const annDisc = (appliedOfferCodeInfo && appliedOfferCodeInfo.appliesTo.includes('single_annual')) ? appliedOfferCodeInfo.discountPct : 0;
+
+      const setTxt = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+      const setHtml = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+
+      setTxt('tierBadgeFamily', isEn ? '⭐ Best Value · Family Pass' : '⭐ 最超值推薦 · 全家桶');
+      setTxt('tierTitleFamily', isEn ? 'KAIquest Family Pass' : 'KAIquest Family Pass 全家桶');
+      setTxt('tierPriceFamily', formatLocalPrice(PAYWALL_PLANS.family_annual, famDisc, currentPaywallLocale));
+      setTxt('tierUnitFamily', isEn ? '/ yr' : '/ 年');
+      setTxt('tierSubFamily', isEn
+        ? (famDisc ? `${famDisc}% OFF 1st yr (was $69.99) · 7-day trial` : '$5.83/mo · 7-day free trial')
+        : (famDisc ? `首年 ${formatTwDiscount(famDisc)} 折（原價 NT$1,690）· 含 7 天試用` : '不到 NT$5/天 · 含 7 天免費試用'));
+      setHtml('tierPerksFamily', isEn
+        ? `<li>✅ Unlocks <strong>KaiSpeak</strong> + <strong>KaiDance</strong></li>
+           <li>✅ Up to <strong>5 kids</strong> · Cross iOS & Android</li>
+           <li class="text-indigo-700 font-black bg-indigo-50/90 border border-indigo-200 rounded-lg px-2 py-1 mt-1">🎨 Coming Next: KaiDraw 🎨 included free</li>`
+        : `<li>✅ 解鎖 <strong>KaiSpeak</strong> + <strong>KaiDance</strong></li>
+           <li>✅ 最多 <strong>5 位孩子檔案</strong> · 跨 iOS / Android</li>
+           <li class="text-indigo-700 font-black bg-indigo-50/90 border border-indigo-200 rounded-lg px-2 py-1 mt-1">🎨 Coming Next: KaiDraw 🎨 未來免加價解鎖</li>`);
+
+      setTxt('tierBadgeAnnual', isEn ? '🎯 Save 58%' : '🎯 單品省 65%');
+      setTxt('tierTitleAnnual', isEn ? 'Single Annual VIP' : '單品年費 VIP');
+      setTxt('tierPriceAnnual', formatLocalPrice(PAYWALL_PLANS.single_annual, annDisc, currentPaywallLocale));
+      setTxt('tierUnitAnnual', isEn ? '/ yr' : '/ 年');
+      setTxt('tierSubAnnual', isEn
+        ? (annDisc ? `${annDisc}% OFF 1st yr (was $49.99) · 7-day trial` : '$4.16/mo · 7-day free trial')
+        : (annDisc ? `首年 ${formatTwDiscount(annDisc)} 折（原價 NT$1,190）· 含 7 天試用` : '平均 NT$99/月 · 含 7 天免費試用'));
+      setHtml('tierPerksAnnual', isEn
+        ? `<li>✅ All 5 KaiSpeak Islands unlocked</li>
+           <li>✅ <strong>30/day</strong> AI Voice Micro-Lessons</li>
+           <li>✅ Up to <strong>5 kids</strong> + Growth Reports</li>`
+        : `<li>✅ KaiSpeak 5 大島嶼無限暢玩</li>
+           <li>✅ 每日 <strong>30 次</strong> AI 情境微課堂</li>
+           <li>✅ 最多 <strong>5 位孩子</strong>獨立檔案＋成長報告</li>`);
+
+      setTxt('tierTitleMonthly', isEn ? 'Single Monthly' : '單品月費方案');
+      setTxt('tierPriceMonthly', formatLocalPrice(PAYWALL_PLANS.single_monthly, 0, currentPaywallLocale));
+      setTxt('tierUnitMonthly', isEn ? '/ mo' : '/ 月');
+      setTxt('tierSubMonthly', isEn ? 'Billed monthly · No free trial' : '按月扣款 · 無免費試用');
+      setHtml('tierPerksMonthly', isEn
+        ? `<li>• All 5 KaiSpeak Islands</li>
+           <li>• 30/day AI Voice Micro-Lessons</li>
+           <li>• Cancel anytime in Store Settings</li>`
+        : `<li>• KaiSpeak 5 大島嶼全解鎖</li>
+           <li>• 每日 30 次 AI 情境微課堂</li>
+           <li>• 隨時於商店設定取消</li>`);
+
+      // Highlight selected card
+      ['family_annual', 'single_annual', 'single_monthly'].forEach(pid => {
+        const card = document.getElementById('paywallTierCard_' + pid);
+        if (!card) return;
+        if (pid === selectedPaywallPlanId) {
+          card.className = pid === 'family_annual'
+            ? 'relative p-3.5 rounded-2xl border-2 border-amber-500 bg-gradient-to-b from-amber-50 via-yellow-50/70 to-orange-50/60 shadow-lg ring-2 ring-amber-400/50 flex flex-col justify-between gap-2 text-left transition active:scale-[0.99] cursor-pointer'
+            : 'relative p-3.5 rounded-2xl border-2 border-indigo-500 bg-indigo-50/40 shadow-md ring-2 ring-indigo-300/60 flex flex-col justify-between gap-2 text-left transition active:scale-[0.99] cursor-pointer';
+        } else {
+          card.className = pid === 'family_annual'
+            ? 'relative p-3.5 rounded-2xl border-2 border-amber-200 bg-amber-50/30 hover:border-amber-400 flex flex-col justify-between gap-2 text-left transition active:scale-[0.99] cursor-pointer'
+            : 'relative p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 flex flex-col justify-between gap-2 text-left transition active:scale-[0.99] cursor-pointer';
+        }
+      });
+
+      // Coming Next banner
+      setHtml('paywallComingNextText', isEn
+        ? '<strong class="text-amber-300">Coming Next: KaiDraw 🎨</strong> — Photo-to-art AI drawing studio, included free with KAIquest Family Pass!'
+        : '<strong class="text-amber-300">Coming Next: KaiDraw 🎨</strong> — 拍照轉畫風＋AI 創意繪畫室，KAIquest Family Pass 全家桶會員未來免加價直接解鎖！');
+
+      // Offer applied banner
+      const appliedBanner = document.getElementById('paywallOfferAppliedBanner');
+      const appliedText = document.getElementById('paywallOfferAppliedText');
+      if (appliedBanner && appliedText) {
+        if (appliedOfferCodeInfo) {
+          appliedBanner.classList.remove('hidden');
+          appliedText.textContent = isEn ? appliedOfferCodeInfo.titleEn : appliedOfferCodeInfo.titleTw;
+        } else {
+          appliedBanner.classList.add('hidden');
+        }
+      }
+
+      // Primary CTA button text
+      const ctaTextEl = document.getElementById('paywallPrimaryCtaText');
+      if (ctaTextEl) {
+        const finalPrice = formatLocalPrice(plan, effectiveDiscount, currentPaywallLocale);
+        const unitClean = (isEn ? plan.unitEn : plan.unitTw).replace(/\s+/g, '');
+        if (effectiveTrialDays > 0) {
+          ctaTextEl.textContent = isEn
+            ? `Start ${effectiveTrialDays}-Day Free Trial ($0 Today, Then ${finalPrice}${unitClean})`
+            : `開始 ${effectiveTrialDays} 天免費試用（今日 NT$0，之後 ${finalPrice}${unitClean}）`;
+        } else {
+          ctaTextEl.textContent = isEn
+            ? `Subscribe Now (${finalPrice}${unitClean} · Cancel Anytime)`
+            : `立即訂閱單品月費（${finalPrice}${unitClean} · 隨時可取消）`;
+        }
+      }
+    }
+
+    function startSelectedPaywallPlan() {
+      const plan = PAYWALL_PLANS[selectedPaywallPlanId] || PAYWALL_PLANS.family_annual;
+      const offerApplies = appliedOfferCodeInfo && appliedOfferCodeInfo.appliesTo && appliedOfferCodeInfo.appliesTo.includes(plan.id);
+      const effectiveTrialDays = offerApplies ? appliedOfferCodeInfo.trialDays : plan.trialDays;
+      const effectiveDiscount = offerApplies ? appliedOfferCodeInfo.discountPct : 0;
+      const finalPriceNum = currentPaywallLocale === 'en-US'
+        ? Number((plan.usd * (100 - effectiveDiscount) / 100).toFixed(2))
+        : Math.round(plan.twd * (100 - effectiveDiscount) / 100);
+      const finalPriceStr = formatLocalPrice(plan, effectiveDiscount, currentPaywallLocale);
+      const currency = currentPaywallLocale === 'en-US' ? 'USD' : 'TWD';
+
+      if (typeof SoundEffects !== 'undefined' && SoundEffects.playClick) {
+        SoundEffects.playClick('open');
+      }
+
+      if (window.StoreKit && typeof window.StoreKit.purchase === 'function') {
+        window.StoreKit.purchase(plan.skuId, { offerCode: offerApplies ? appliedOfferCodeInfo.code : null });
+        return;
+      }
+
+      const planLabel = currentPaywallLocale === 'en-US' ? plan.titleEn : plan.titleTw;
+      const trialNote = effectiveTrialDays > 0
+        ? (currentPaywallLocale === 'en-US'
+          ? `${effectiveTrialDays}-Day Free Trial ($0 today, reminder on Day ${effectiveTrialDays >= 14 ? 12 : 5}, then ${finalPriceStr}${plan.unitEn})`
+          : `${effectiveTrialDays} 天免費試用（今日 NT$0，第 ${effectiveTrialDays >= 14 ? 12 : 5} 天主動提醒，試用期滿後 ${finalPriceStr}${plan.unitTw}）`)
+        : `${finalPriceStr}${plan.unitTw}`;
+
+      const ok = confirm(` 【KAIquest StoreKit 2 訂閱確認】\n\n方案：${planLabel}\n條款：${trialNote}\n${offerApplies ? `優惠碼：${appliedOfferCodeInfo.code}（已套用）\n` : ''}權益：全 5 座探險島 + 每日 30 次 AI 微課堂 + 最多 5 位孩子檔案${plan.entitlementId === 'family_pass' ? ' + KaiDance + Coming Next: KaiDraw 🎨' : ''}\n\n是否確認啟用？`);
+      if (!ok) return;
+
+      const vipData = {
+        isVip: true,
+        planType: plan.id,
+        skuId: plan.skuId,
+        entitlementId: plan.entitlementId,
+        title: plan.entitlementId === 'family_pass' ? '👑 KAIquest Family Pass 全家桶' : '👑 KaiSpeak VIP 旗艦會員',
+        agencyTag: offerApplies ? appliedOfferCodeInfo.agencyTag : 'Apple StoreKit 2 / RevenueCat',
+        offerCode: offerApplies ? appliedOfferCodeInfo.code : null,
+        licenseKey: (offerApplies ? appliedOfferCodeInfo.code + '-' : 'SK2-') + Date.now().toString(36).toUpperCase(),
+        activatedAt: new Date().toISOString(),
+        expiresAt: new Date(Date.now() + (plan.days + effectiveTrialDays) * 24 * 3600 * 1000).toISOString()
+      };
+
+      localStorage.setItem(VIP_STORAGE_KEY, JSON.stringify(vipData));
+      if (window.KAIquestCDP) {
+        window.KAIquestCDP.track('trial_started', {
+          sku_id: plan.skuId,
+          entitlement_id: plan.entitlementId,
+          price_local: finalPriceNum,
+          currency: currency,
+          trial_days: effectiveTrialDays,
+          offer_code: offerApplies ? appliedOfferCodeInfo.code : null
+        });
+      }
+      if (typeof SoundEffects !== 'undefined') {
+        if (SoundEffects.playScore) SoundEffects.playScore(100);
+        if (SoundEffects.playShield) SoundEffects.playShield();
+      }
+      if (typeof ParentAccountSyncEngine !== 'undefined') {
+        ParentAccountSyncEngine.syncWithCloud();
+      }
+      updateVipUI();
+      if (typeof showToastNotification === 'function') {
+        showToastNotification(`🎉 已成功啟用 ${vipData.title}！全 5 島與每日 30 次 AI 微課堂已解鎖！`, 5000);
+      }
+      closeVipUpgradeModal();
+    }
+
+    function restoreVipPurchases() {
+      if (isUserVip()) {
+        if (typeof showToastNotification === 'function') {
+          showToastNotification('✅ 已驗證您的 KAIquest VIP / Family Pass 有效權益！', 3500);
+        }
+        return;
+      }
+      if (typeof showToastNotification === 'function') {
+        showToastNotification('🔄 已同步商店紀錄（目前尚未偵測到過往訂閱，可點擊上方開啟 7 天免費試用）。', 4000);
+      }
+    }
 
     function activateVipLicense(inputCode, showSuccessAlert = true) {
       const code = (inputCode || '').trim().toUpperCase();
       if (!code) {
-        alert("請輸入 VIP 啟動碼或活動優惠碼！");
+        previewOfferCode('');
         return false;
+      }
+
+      // 0. Check Unified Offer Code Catalog (KAIFOUNDER, KAI48HR, MAMAAMY, etc.)
+      const offerMatch = OFFER_CODE_CATALOG[code];
+      if (offerMatch) {
+        previewOfferCode(code);
+        const targetPlanId = (offerMatch.appliesTo && offerMatch.appliesTo[0]) || 'family_annual';
+        const plan = PAYWALL_PLANS[targetPlanId] || PAYWALL_PLANS.family_annual;
+        const finalPriceNum = currentPaywallLocale === 'en-US'
+          ? Number((plan.usd * (100 - offerMatch.discountPct) / 100).toFixed(2))
+          : Math.round(plan.twd * (100 - offerMatch.discountPct) / 100);
+        const vipData = {
+          isVip: true,
+          planType: targetPlanId,
+          skuId: plan.skuId,
+          entitlementId: offerMatch.entitlementId || 'family_pass',
+          title: offerMatch.entitlementId === 'family_pass' ? '👑 KAIquest Family Pass 全家桶' : '👑 KaiSpeak VIP 旗艦會員',
+          agencyTag: offerMatch.agencyTag,
+          offerCode: code,
+          licenseKey: code,
+          activatedAt: new Date().toISOString(),
+          expiresAt: new Date(Date.now() + (offerMatch.days + offerMatch.trialDays) * 24 * 3600 * 1000).toISOString()
+        };
+        localStorage.setItem(VIP_STORAGE_KEY, JSON.stringify(vipData));
+        if (window.KAIquestCDP) {
+          window.KAIquestCDP.track('trial_started', {
+            sku_id: plan.skuId,
+            entitlement_id: vipData.entitlementId,
+            price_local: finalPriceNum,
+            currency: currentPaywallLocale === 'en-US' ? 'USD' : 'TWD',
+            trial_days: offerMatch.trialDays,
+            offer_code: code
+          });
+        }
+        if (typeof SoundEffects !== 'undefined') {
+          if (SoundEffects.playScore) SoundEffects.playScore(100);
+          if (SoundEffects.playShield) SoundEffects.playShield();
+        }
+        if (typeof ParentAccountSyncEngine !== 'undefined') {
+          ParentAccountSyncEngine.syncWithCloud();
+        }
+        updateVipUI();
+        if (showSuccessAlert && typeof showToastNotification === 'function') {
+          showToastNotification(`🎉 優惠碼 ${code} 兌換成功！已開啟 ${offerMatch.trialDays} 天試用＋首年 ${formatTwDiscount(offerMatch.discountPct)} 折特權！`, 5000);
+        }
+        closeVipUpgradeModal();
+        return true;
       }
 
       // 1. Check special campaign / agency promo codes
@@ -5369,6 +6355,7 @@
       const isAgencyPattern = /^KAI-AGENCY-[A-Z0-9]{4,12}$/i.test(code);
       const isKolPattern = /^KAI-KOL-[A-Z0-9]{4,12}$/i.test(code);
       const isTrialPattern = /^KAI-TRIAL-[A-Z0-9]{4,12}$/i.test(code);
+      const isSchoolPattern = /^SCHOOL[A-Z0-9]{2,12}$/i.test(code);
       const isValidGeneralPattern = /^KAI-[A-Z0-9]{4,16}$/i.test(code);
 
       // 3. Check admin generated batch keys
@@ -5378,30 +6365,42 @@
         if (batchKeys.includes(code)) isValidAdminBatch = true;
       } catch(e){}
 
-      if (!promoMatch && !isValidStatic && !isValidGeneralPattern && !isValidAdminBatch) {
-        alert("❌ 啟動碼或優惠序號無效！\n\n請確認您的代碼（例如：VIP888、TRIAL7D 或 KAI-xxxx），或洽詢合作代理商或管理員獲取。");
+      if (window.KAIquestCDP) {
+        window.KAIquestCDP.track('offer_code_entered', {
+          offer_code: code,
+          valid: Boolean(promoMatch || isValidStatic || isValidGeneralPattern || isSchoolPattern || isValidAdminBatch),
+          code_type: promoMatch ? 'promo' : (isSchoolPattern ? 'one_time' : 'license_key'),
+          discount_pct: 0,
+          trial_days: promoMatch ? promoMatch.days : (isSchoolPattern ? 30 : 0)
+        });
+      }
+
+      if (!promoMatch && !isValidStatic && !isValidGeneralPattern && !isSchoolPattern && !isValidAdminBatch) {
+        previewOfferCode(code);
         return false;
       }
 
       let days = 365;
-      let planType = 'yearly';
-      let title = '👑 VIP 旗艦會員';
+      let planType = 'family_annual';
+      let entitlementId = 'family_pass';
+      let title = '👑 KAIquest Family Pass 全家桶';
       let agencyTag = '官方旗艦直營';
 
       if (promoMatch) {
         days = promoMatch.days;
         planType = promoMatch.planType;
+        entitlementId = promoMatch.entitlementId || 'kaispeak_vip';
         title = promoMatch.title;
         agencyTag = promoMatch.agencyTag;
-      } else if (isAgencyPattern) {
-        days = 365;
+      } else if (isAgencyPattern || isSchoolPattern) {
+        days = isSchoolPattern ? 30 : 365;
         planType = 'agency_annual';
-        title = '🏛️ 代理機構年度 VIP 卡';
+        title = '🏛️ 合作機構 / 幼兒園專屬卡';
         agencyTag = '合作代理商 / 幼兒園通路';
       } else if (isKolPattern) {
         days = 365;
         planType = 'kol_annual';
-        title = '🌟 KOL 網紅推薦年卡';
+        title = '🌟 KOL 推薦年卡';
         agencyTag = '網紅 / 團購推薦分銷專案';
       } else if (isTrialPattern) {
         days = 14;
@@ -5413,41 +6412,56 @@
       const vipData = {
         isVip: true,
         planType: planType,
+        entitlementId: entitlementId,
         title: title,
         agencyTag: agencyTag,
+        offerCode: code,
         licenseKey: code,
         activatedAt: new Date().toISOString(),
         expiresAt: new Date(Date.now() + days * 24 * 3600 * 1000).toISOString()
       };
 
       localStorage.setItem(VIP_STORAGE_KEY, JSON.stringify(vipData));
-      SoundEffects.playScore(100);
-      SoundEffects.playShield();
+      if (window.KAIquestCDP) {
+        window.KAIquestCDP.track('trial_started', {
+          sku_id: 'com.kaiquest.kaispeak.family.annual',
+          entitlement_id: entitlementId,
+          price_local: 0,
+          currency: 'TWD',
+          trial_days: days,
+          offer_code: code
+        });
+      }
+      if (typeof SoundEffects !== 'undefined') {
+        if (SoundEffects.playScore) SoundEffects.playScore(100);
+        if (SoundEffects.playShield) SoundEffects.playShield();
+      }
 
       if (typeof ParentAccountSyncEngine !== 'undefined') {
         ParentAccountSyncEngine.syncWithCloud();
       }
 
       updateVipUI();
-      if (showSuccessAlert) {
-        alert(`🎉 恭喜！VIP 旗艦特權啟動成功！\n\n【啟動方案】：👑 KaiSpeak 年度 VIP 旗艦卡\n【專屬特權】：\n✨ 每日 AI 語音聊學提升至 50 次\n👨‍👩‍👧‍👦 支援最高 5 位小朋友獨立存檔\n🗺️ 探險島 5 座島嶼全地圖解鎖\n\n全功能已立即生效！祝學習愉快！`);
+      if (showSuccessAlert && typeof showToastNotification === 'function') {
+        showToastNotification(`🎉 啟動碼 ${code} 啟用成功！已解鎖全 5 島、每日 30 次 AI 微課堂與 5 位小朋友檔案！`, 5000);
       }
       closeVipUpgradeModal();
       return true;
     }
 
-    function setVipDirectly(enable, plan = 'yearly') {
+    function setVipDirectly(enable, plan = 'family_annual') {
       if (enable) {
         const vipData = {
           isVip: true,
           planType: plan,
-          title: '👑 VIP 旗艦會員',
+          entitlementId: plan.includes('family') ? 'family_pass' : 'kaispeak_vip',
+          title: plan.includes('family') ? '👑 KAIquest Family Pass 全家桶' : '👑 KaiSpeak VIP 旗艦會員',
           licenseKey: 'ADMIN-DIRECT-ACTIVATE',
           activatedAt: new Date().toISOString(),
           expiresAt: new Date(Date.now() + 365 * 24 * 3600 * 1000).toISOString()
         };
         localStorage.setItem(VIP_STORAGE_KEY, JSON.stringify(vipData));
-        SoundEffects.playScore(100);
+        if (typeof SoundEffects !== 'undefined' && SoundEffects.playScore) SoundEffects.playScore(100);
       } else {
         localStorage.removeItem(VIP_STORAGE_KEY);
       }
@@ -5457,77 +6471,38 @@
       updateVipUI();
     }
 
-
     function switchVipModalPayTab(tab) {
-      const licenseBtn = document.getElementById('vipPayTabLicenseBtn');
-      const appleBtn = document.getElementById('vipPayTabAppleBtn');
-      const licensePanel = document.getElementById('vipLicensePanel');
-      const applePanel = document.getElementById('vipAppleIapPanel');
-
-      if (tab === 'apple') {
-        if (appleBtn) appleBtn.className = "flex-1 py-1.5 rounded-xl bg-white text-slate-900 shadow-xs font-black transition flex items-center justify-center gap-1";
-        if (licenseBtn) licenseBtn.className = "flex-1 py-1.5 rounded-xl text-amber-800 hover:text-amber-950 transition flex items-center justify-center gap-1 font-bold";
-        if (licensePanel) licensePanel.classList.add('hidden');
-        if (applePanel) applePanel.classList.remove('hidden');
-      } else {
-        if (licenseBtn) licenseBtn.className = "flex-1 py-1.5 rounded-xl bg-white text-amber-900 shadow-xs font-black transition flex items-center justify-center gap-1";
-        if (appleBtn) appleBtn.className = "flex-1 py-1.5 rounded-xl text-amber-800 hover:text-amber-950 transition flex items-center justify-center gap-1 font-bold";
-        if (licensePanel) licensePanel.classList.remove('hidden');
-        if (applePanel) applePanel.classList.add('hidden');
-      }
+      // Retained as no-op compatibility hook for unified single-view 3-tier paywall
+      renderPaywallUI();
     }
 
     function triggerAppleIapSimulation(plan) {
-      SoundEffects.playClick('open');
-      const planName = plan === 'yearly' ? '年度旗艦方案 (NT$ 1,490/年)' : '月度暢聊方案 (NT$ 299/月)';
-      const days = plan === 'yearly' ? 365 : 30;
-
-      // In native iOS wrapper (Capacitor/Cordova/Swift), this calls window.StoreKit.purchase()
-      if (window.StoreKit && typeof window.StoreKit.purchase === 'function') {
-        window.StoreKit.purchase(plan);
-        return;
-      }
-
-      // Web preview / Simulator feedback
-      const confirmPay = confirm(` 【Apple App Store 內購 (StoreKit 模擬)】\n\n商品：KaiSpeak 奇妙星 ${planName}\n帳戶：Apple ID 快捷安全支付 (Face ID / 密碼)\n\n是否確認完成訂閱？`);
-      if (confirmPay) {
-        const vipData = {
-          isVip: true,
-          planType: 'apple_iap_' + plan,
-          title: '👑 VIP 旗艦會員 (Apple ID 訂閱)',
-          agencyTag: 'Apple App Store In-App Purchase',
-          licenseKey: 'APPLE-IAP-' + Date.now().toString(36).toUpperCase(),
-          activatedAt: new Date().toISOString(),
-          expiresAt: new Date(Date.now() + days * 24 * 3600 * 1000).toISOString()
-        };
-        localStorage.setItem(VIP_STORAGE_KEY, JSON.stringify(vipData));
-        SoundEffects.playScore(100);
-        SoundEffects.playShield();
-        if (typeof ParentAccountSyncEngine !== 'undefined') {
-          ParentAccountSyncEngine.syncWithCloud();
-        }
-        updateVipUI();
-        alert(`🎉 Apple In-App Purchase 訂閱成功！\n\n已成功開通 ${planName}！每日 50 次 AI 聊學與全地圖功能已全面解鎖。`);
-        closeVipUpgradeModal();
-      }
+      selectPaywallPlan(plan === 'monthly' ? 'single_monthly' : (plan === 'yearly' ? 'single_annual' : 'family_annual'));
+      startSelectedPaywallPlan();
     }
 
-    function openVipUpgradeModal(reason = 'default', extra = '') {
+    function _renderAndShowVipUpgradeModal(reason = 'default', extra = '') {
       const modal = document.getElementById('vipUpgradeModal');
       const banner = document.getElementById('vipReasonBanner');
       const reasonText = document.getElementById('vipReasonText');
       const activeBox = document.getElementById('vipActiveStatusBox');
+      const activeTitle = document.getElementById('vipActivePlanTitle');
       const expiresText = document.getElementById('vipExpiresText');
       const keyInput = document.getElementById('vipLicenseKeyInput');
+      const offerFeedback = document.getElementById('paywallOfferFeedback');
 
       if (keyInput) keyInput.value = '';
+      if (offerFeedback) offerFeedback.classList.add('hidden');
+      appliedOfferCodeInfo = null;
+      selectedPaywallPlanId = 'family_annual';
 
       const isVip = isUserVip();
       if (activeBox) {
         if (isVip) {
           activeBox.classList.remove('hidden');
+          const info = getVipInfo();
+          if (activeTitle) activeTitle.textContent = info.title || '👑 您目前已是 KAIquest VIP 會員';
           if (expiresText) {
-            const info = getVipInfo();
             const expStr = info.expiresAt ? new Date(info.expiresAt).toLocaleDateString() : '永久有效';
             expiresText.innerText = `尊享到期日：${expStr}（序號：${info.licenseKey || '已啟動'}）`;
           }
@@ -5538,22 +6513,60 @@
 
       if (reasonText) {
         if (reason === 'quota_exhausted') {
-          reasonText.innerHTML = `🚨 <strong>今日 5 次免費 AI 語音額度已全數用完！</strong><br/>每天凌晨 00:00 將自動重置 5 次，或立即輸入 VIP 啟動碼升級為<strong>每日 50 次全天暢聊</strong>！`;
-          if (banner) banner.className = "p-3 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-900 font-bold flex items-start gap-2.5";
+          reasonText.innerHTML = `🎟️ <strong>新手 3 張免費 AI 魔法體驗券已使用完畢！</strong><br/>開啟 <strong>7 天免費試用</strong>，升級為 <strong>每日 30 次 AI 情境微課堂</strong>＋永久存入個人詞庫與三階智慧複習！`;
+          if (banner) banner.className = "p-2.5 sm:p-3 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-900 font-bold flex items-start gap-2.5 text-left";
         } else if (reason === 'profile_limit') {
-          reasonText.innerHTML = `👨‍👩‍👧‍👦 <strong>免費體驗版僅支援 1 位小朋友獨立檔案！</strong><br/>升級 <strong>👑 VIP 旗艦會員</strong>即可支援 <strong>5 位學員</strong>，每位小朋友獨立紀錄連勝天數、獎盃與適應性評測！`;
-          if (banner) banner.className = "p-3 rounded-2xl bg-violet-50 border border-violet-200 text-xs text-violet-900 font-bold flex items-start gap-2.5";
+          reasonText.innerHTML = `👨‍👩‍👧‍👦 <strong>免費體驗版僅支援 1 位小朋友獨立檔案！</strong><br/>升級 <strong>KAIquest Family Pass / VIP</strong> 立即解鎖最多 <strong>5 位小朋友</strong>獨立存檔與成長週報！`;
+          if (banner) banner.className = "p-2.5 sm:p-3 rounded-2xl bg-violet-50 border border-violet-200 text-xs text-violet-900 font-bold flex items-start gap-2.5 text-left";
+        } else if (reason === 'island_trial_completed') {
+          reasonText.innerHTML = `🎉 <strong>太棒了！孩子已完成【${extra || '進階島嶼'}】第 1 關免費試玩！</strong><br/>開啟 <strong>7 天免費試用</strong>（今日 NT$0），立即解鎖第 2 關起全部關卡與全 5 座奇幻島嶼！`;
+          if (banner) banner.className = "p-2.5 sm:p-3 rounded-2xl bg-emerald-50 border border-emerald-300 text-xs text-emerald-950 font-bold flex items-start gap-2.5 text-left";
         } else if (reason === 'island_lock') {
-          reasonText.innerHTML = `🗺️ <strong>探險島【${extra || '進階地圖'}】為 VIP 旗艦專屬秘境！</strong><br/>升級 <strong>👑 VIP 旗艦會員</strong>立即啟航全地圖 5 大島嶼，挑戰深海與太空闖關！`;
-          if (banner) banner.className = "p-3 rounded-2xl bg-indigo-50 border border-indigo-200 text-xs text-indigo-900 font-bold flex items-start gap-2.5";
+          reasonText.innerHTML = `🗺️ <strong>【${extra || '進階探險島'}】第 1 關試玩次數已用完！</strong><br/>開啟 <strong>7 天免費試用</strong>，立即暢玩全 5 座島嶼（台北 101 建造、巨獸進化、糖果迷宮、海皇 AI 面試）！`;
+          if (banner) banner.className = "p-2.5 sm:p-3 rounded-2xl bg-indigo-50 border border-indigo-200 text-xs text-indigo-900 font-bold flex items-start gap-2.5 text-left";
         } else {
-          reasonText.innerHTML = `✨ <strong>升級 KaiSpeak 奇妙星 VIP 旗艦特權</strong><br/>每日 50 次 AI 暢聊 · 5 位學員獨立存檔 · 探險島全地圖 · 音素級糾音週報！`;
-          if (banner) banner.className = "p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-bold flex items-start gap-2.5";
+          reasonText.innerHTML = `✨ <strong>升級 KAIquest Family Pass 全家桶（今日 NT$0 免費試用 7 天）</strong><br/>一次解鎖 KaiSpeak + KaiDance + Coming Next: KaiDraw 🎨，最多 5 位孩子共用！`;
+          if (banner) banner.className = "p-2.5 sm:p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-bold flex items-start gap-2.5 text-left";
         }
       }
 
+      renderPaywallUI();
       if (modal) modal.classList.remove('hidden');
-      SoundEffects.playClick('open');
+      if (window.KAIquestCDP) {
+        window.KAIquestCDP.track('paywall_viewed', {
+          paywall_id: 'kaispeak_3tier_v26_12',
+          trigger_feature: reason || 'default',
+          extra_context: extra || '',
+          default_package: 'family_annual',
+          coming_next_app: 'kaidraw',
+          locale: currentPaywallLocale
+        });
+      }
+      if (typeof SoundEffects !== 'undefined' && SoundEffects.playClick) {
+        SoundEffects.playClick('open');
+      }
+    }
+
+    function openVipUpgradeModal(reason = 'default', extra = '', opts = {}) {
+      // Log locked_feature_tapped for feature walls before Parental Gate
+      if (window.KAIquestCDP && ['quota_exhausted', 'profile_limit', 'island_lock', 'island_trial_completed'].includes(reason)) {
+        window.KAIquestCDP.track('locked_feature_tapped', {
+          trigger_feature: reason,
+          extra_context: extra || '',
+          free_quota_remaining: getRemainingAiQuota()
+        });
+      }
+
+      // Apple Kids Guideline 1.3: Always gate paywall & promo redemption behind Parental Gate
+      if (!opts || !opts.bypassGate) {
+        if (window.KAIquestParentalGate) {
+          window.KAIquestParentalGate.open(reason || 'default', () => {
+            _renderAndShowVipUpgradeModal(reason, extra);
+          });
+          return;
+        }
+      }
+      _renderAndShowVipUpgradeModal(reason, extra);
     }
 
     function closeVipUpgradeModal() {
@@ -5569,8 +6582,8 @@
 
     function contactVipSales() {
       const mailTo = 'honga.ggai@gmail.com';
-      const mailSubject = encodeURIComponent('KaiSpeak報錯與諮詢 - 諮詢訂閱 VIP 啟動卡');
-      const mailBody = encodeURIComponent(`您好！我想了解並訂閱 KaiSpeak 奇妙星兒童美語 VIP 學習卡：\n\n- 方案類型：年度旗艦方案（NT$ 1,490/年）\n- 諮詢項目：付款方式（LINE Pay / 銀行轉帳 / 賣場超商）\n- 當前裝置：${navigator.userAgent.slice(0, 70)}\n- 諮詢時間：${new Date().toLocaleString()}`);
+      const mailSubject = encodeURIComponent('KAIquest Family Pass / KaiSpeak VIP 諮詢');
+      const mailBody = encodeURIComponent(`您好！我想了解並訂閱 KAIquest Family Pass 全家桶（NT$1,690/年）或 KaiSpeak 單品年費 VIP（NT$1,190/年）：\n\n- 當前裝置：${navigator.userAgent.slice(0, 70)}\n- 諮詢時間：${new Date().toLocaleString()}`);
       
       try {
         window.open(`mailto:${mailTo}?subject=${mailSubject}&body=${mailBody}`, '_blank');
@@ -5579,7 +6592,9 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(mailTo).catch(()=>{});
       }
-      showToastNotification(`📧 已開啟諮詢郵件！客服信箱 ${mailTo} 已複製至剪貼簿。`, 5000);
+      if (typeof showToastNotification === 'function') {
+        showToastNotification(`📧 已開啟諮詢郵件！客服信箱 ${mailTo} 已複製至剪貼簿。`, 5000);
+      }
     }
 
     function updateVipUI() {
@@ -5591,12 +6606,12 @@
       if (headerVip) {
         if (isVip) {
           headerVip.className = "text-[9px] font-black px-1.5 py-0.2 rounded-md bg-gradient-to-r from-amber-400 to-yellow-400 text-amber-950 border border-amber-300 shadow-2xs cursor-pointer active:scale-95 transition";
-          headerVip.innerText = "👑 VIP";
-          headerVip.title = "KaiSpeak 尊享 VIP 旗艦會員 (點擊查看權益)";
+          headerVip.innerText = vipInfo.entitlementId === 'family_pass' ? "👑 Family Pass" : "👑 VIP";
+          headerVip.title = `${vipInfo.title} (點擊查看權益)`;
         } else {
           headerVip.className = "text-[9px] font-black px-1.5 py-0.2 rounded-md bg-amber-100 text-amber-800 border border-amber-300 hover:bg-amber-200 shadow-2xs cursor-pointer active:scale-95 transition";
           headerVip.innerText = "🌿 Free";
-          headerVip.title = "當前為免費體驗版 (點擊升級 VIP)";
+          headerVip.title = "當前為免費體驗版 (點擊升級 Family Pass / VIP)";
         }
       }
 
@@ -5604,7 +6619,7 @@
       const capText = document.getElementById('profileCapacityText');
       const upgBtn = document.getElementById('btnProfileUpgradeVip');
       if (capText) {
-        capText.innerText = isVip ? `${profiles.length}/5 位 (👑 VIP 旗艦版)` : `${profiles.length}/1 位 (🌿 免費版)`;
+        capText.innerText = isVip ? `${profiles.length}/5 位 (👑 VIP / Family Pass)` : `${profiles.length}/1 位 (🌿 免費版)`;
         capText.className = isVip ? "text-[10px] bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full font-black border border-amber-300" : "text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-bold";
       }
       if (upgBtn) {
@@ -5615,11 +6630,16 @@
         }
       }
 
-      // 3. AI Daily Quota
+      // 3. AI Magic Tickets / Daily Quota
       updateAiQuotaUI();
 
-      // 4. Update Gate Screen if active
-      renderGateScreen();
+      // 4. Refresh Island Map & Gate Screen if active
+      if (typeof updateMeteorGrandMapUI === 'function') {
+        try { updateMeteorGrandMapUI(); } catch (e) {}
+      }
+      if (typeof renderGateScreen === 'function') {
+        try { renderGateScreen(); } catch (e) {}
+      }
     }
 
     function updateAiQuotaUI() {
@@ -5632,19 +6652,21 @@
 
       if (quotaText) {
         if (isVip) {
-          quotaText.innerHTML = `👑 VIP 額度: <strong class="text-amber-700 font-mono font-black">${remaining}/${limit}</strong> 次`;
+          quotaText.innerHTML = `👑 VIP 今日額度: <strong class="text-amber-700 font-mono font-black">${remaining}/${limit}</strong> 次`;
         } else {
-          quotaText.innerHTML = `今日免費: <strong class="text-amber-700 font-mono font-black">${remaining}/${limit}</strong> 次`;
+          quotaText.innerHTML = `🎟️ 新手 AI 魔法體驗券: <strong class="text-amber-700 font-mono font-black">${remaining}/${limit}</strong> 張`;
         }
       }
 
       if (quotaBadge) {
         if (isVip) {
           quotaBadge.className = "px-2.5 py-1 rounded-xl text-[10px] font-bold border flex items-center gap-1 transition shadow-2xs bg-amber-50 text-amber-900 border-amber-300";
+          quotaBadge.title = "VIP / Family Pass 每日享 30 次 AI 情境微課堂";
         } else {
           quotaBadge.className = remaining <= 0
             ? "px-2.5 py-1 rounded-xl text-[10px] font-bold border flex items-center gap-1 transition shadow-2xs bg-rose-50 text-rose-800 border-rose-300 animate-pulse"
             : "px-2.5 py-1 rounded-xl text-[10px] font-bold border flex items-center gap-1 transition shadow-2xs bg-amber-50 text-amber-900 border-amber-200";
+          quotaBadge.title = "免費新手贈送 3 張 AI 魔法體驗券（終身總額），升級 VIP 享每日 30 次";
         }
       }
 
@@ -5654,6 +6676,10 @@
         } else {
           upgBtn.classList.remove('hidden');
         }
+      }
+
+      if (typeof AtlantisBossGameEngine !== 'undefined' && typeof AtlantisBossGameEngine.updateQuotaUI === 'function') {
+        try { AtlantisBossGameEngine.updateQuotaUI(); } catch (e) {}
       }
     }
 
@@ -13908,6 +14934,16 @@
       },
 
       startBuilding(landmarkId) {
+        if (typeof isUserVip === 'function' && !isUserVip()) {
+          if (landmarkId !== 'taipei_101') {
+            openVipUpgradeModal('island_lock', '第二島 · 摩天大樓建造島（解鎖全部 5 大世界地標）');
+            return;
+          }
+          if (window.KAIquestIslandTrial && window.KAIquestIslandTrial.hasUsed(2)) {
+            openVipUpgradeModal('island_lock', '第二島 · 摩天大樓建造島（第 2 層起需 VIP 解鎖）');
+            return;
+          }
+        }
         if (typeof SoundEffects !== 'undefined' && SoundEffects.playBuildingTap) {
           SoundEffects.playBuildingTap();
         }
@@ -14159,8 +15195,29 @@
         saveProfilesToStorage();
         this.updateBrickBars(0, rec.currentFloor, lm);
         this.updateTowerProgressWidget();
-        this.loadNextQuestion();
         this.updateGlobalHeaderStats();
+
+        if (window.KAIquestCDP) {
+          window.KAIquestCDP.track('island_progressed', {
+            island_id: 2,
+            stage: `floor_${completedFloor}_completed`,
+            landmark_id: this.activeLandmarkId,
+            is_trial_preview: (typeof isUserVip === 'function' && !isUserVip())
+          });
+          window.KAIquestCDP.trackAhaOnce('island2_floor1_completed');
+        }
+
+        // Zeigarnik Cliffhanger: Free user finishes Floor 1 preview -> lock Floor 2+ behind VIP Paywall!
+        if (typeof isUserVip === 'function' && !isUserVip() && completedFloor >= 1) {
+          if (window.KAIquestIslandTrial) window.KAIquestIslandTrial.markUsed(2);
+          if (typeof showToastNotification === 'function') {
+            showToastNotification('🎉 台北 101 第 1 層完工！開啟 7 天免費試用繼續蓋第 2～101 層！', 4500);
+          }
+          openVipUpgradeModal('island_trial_completed', '第二島 · 摩天大樓建造島（第 2 層起）');
+          return;
+        }
+
+        this.loadNextQuestion();
       },
 
       simulatePassAllFloors() {
@@ -14701,6 +15758,26 @@
           // Speak full sentence
           this.speakSentence();
 
+          if (floorCompleted) {
+            const doneFloor = Math.max(1, (rec.currentFloor || 2) - 1);
+            if (window.KAIquestCDP) {
+              window.KAIquestCDP.track('island_progressed', {
+                island_id: 2,
+                stage: `floor_${doneFloor}_completed`,
+                landmark_id: this.activeLandmarkId,
+                is_trial_preview: (typeof isUserVip === 'function' && !isUserVip())
+              });
+              window.KAIquestCDP.trackAhaOnce('island2_floor1_completed');
+            }
+            if (typeof isUserVip === 'function' && !isUserVip()) {
+              if (window.KAIquestIslandTrial) window.KAIquestIslandTrial.markUsed(2);
+              setTimeout(() => {
+                openVipUpgradeModal('island_trial_completed', '第二島 · 摩天大樓建造島（第 2 層起）');
+              }, 1100);
+              return;
+            }
+          }
+
           setTimeout(() => {
             this.loadNextQuestion();
             this.updateGlobalHeaderStats();
@@ -15155,6 +16232,17 @@
       },
 
       startBattle(beastId) {
+        const targetBeastId = beastId || this.selectedBeastId;
+        if (typeof isUserVip === 'function' && !isUserVip()) {
+          if (targetBeastId !== 'baby_rex') {
+            openVipUpgradeModal('island_lock', '第三島 · 巨獸語音連擊島（解鎖全部四大神獸）');
+            return;
+          }
+          if (window.KAIquestIslandTrial && window.KAIquestIslandTrial.hasUsed(3)) {
+            openVipUpgradeModal('island_lock', '第三島 · 巨獸語音連擊島（Stage 2 起需 VIP 解鎖）');
+            return;
+          }
+        }
         if (typeof SoundEffects !== 'undefined') {
           SoundEffects.init();
           if (SoundEffects.playLightningStrike) SoundEffects.playLightningStrike();
@@ -15586,7 +16674,31 @@
           this.updateArenaStatsUI();
 
           // Check if crossed stage boundary (100, 200, 300, 400, or 500)
+          if (window.KAIquestCDP) {
+            window.KAIquestCDP.track('pronunciation_scored', {
+              accuracy_score: score,
+              review_tier: 'new',
+              island_id: 3,
+              mode: 'beast_resonance'
+            });
+            window.KAIquestCDP.trackAhaOnce('island3_beast_strike');
+          }
           if ((newCount % 100 === 0 && newStage > prevStage) || newCount === 500) {
+            if (window.KAIquestCDP) {
+              window.KAIquestCDP.track('island_progressed', {
+                island_id: 3,
+                stage: `stage_${prevStage}_completed`,
+                beast_id: b.id,
+                is_trial_preview: (typeof isUserVip === 'function' && !isUserVip())
+              });
+            }
+            if (typeof isUserVip === 'function' && !isUserVip()) {
+              if (window.KAIquestIslandTrial) window.KAIquestIslandTrial.markUsed(3);
+              setTimeout(() => {
+                openVipUpgradeModal('island_trial_completed', '第三島 · 巨獸語音連擊島（Stage 2 進化）');
+              }, 900);
+              return;
+            }
             setTimeout(() => {
               this.handleBeastEvolved(b, stageInfo, newCount >= 500);
             }, 900);
@@ -16514,6 +17626,17 @@
       },
 
       startZone(zoneNum, stepIdx = 0) {
+        if (typeof isUserVip === 'function' && !isUserVip()) {
+          if (zoneNum > 1) {
+            if (window.KAIquestIslandTrial) window.KAIquestIslandTrial.markUsed(4);
+            openVipUpgradeModal('island_trial_completed', `第四島 · 糖果迷宮第 ${zoneNum} 區`);
+            return;
+          }
+          if (stepIdx === 0 && window.KAIquestIslandTrial && window.KAIquestIslandTrial.hasUsed(4)) {
+            openVipUpgradeModal('island_lock', '第四島 · 糖果聽音尋寶迷宮島');
+            return;
+          }
+        }
         this.currentZone = zoneNum;
         this.currentStep = stepIdx;
         this.isSlipping = false;
@@ -16619,6 +17742,17 @@
       pendingNextZone: 2,
 
       showZoneClearModal(clearedZone) {
+        if (window.KAIquestCDP) {
+          window.KAIquestCDP.track('island_progressed', {
+            island_id: 4,
+            stage: `zone_${clearedZone}_completed`,
+            is_trial_preview: (typeof isUserVip === 'function' && !isUserVip())
+          });
+          window.KAIquestCDP.trackAhaOnce('island4_zone1_completed');
+        }
+        if (typeof isUserVip === 'function' && !isUserVip() && clearedZone >= 1) {
+          if (window.KAIquestIslandTrial) window.KAIquestIslandTrial.markUsed(4);
+        }
         this.pendingNextZone = Math.min(4, clearedZone + 1);
         const zoneNames = { 1: '軟糖森林', 2: '巧克力河流', 3: '馬卡龍長廊', 4: '薑餅國王金庫' };
         const titleEl = document.getElementById('candyZoneClearTitle');
@@ -16932,9 +18066,12 @@
       updateQuotaUI() {
         const qEl = document.getElementById('atlantisQuotaBadge');
         if (qEl && typeof getRemainingAiQuota === 'function') {
+          const isVip = (typeof isUserVip === 'function' && isUserVip());
           const rem = getRemainingAiQuota();
-          const limit = (typeof getDailyAiQuotaLimit === 'function') ? getDailyAiQuotaLimit() : 5;
-          qEl.innerText = `今日可用對話: ${rem} / ${limit} 次`;
+          const limit = (typeof getDailyAiQuotaLimit === 'function') ? getDailyAiQuotaLimit() : 3;
+          qEl.innerText = isVip
+            ? `👑 VIP 今日對話: ${rem} / ${limit} 次`
+            : `🎟️ 新手 AI 魔法券: ${rem} / ${limit} 張`;
         }
       },
 
@@ -16998,6 +18135,10 @@
       // MODE A: LIVE AI ORAL INTERVIEW (DYNAMIC GEMINI MULTI-TURN)
       // ========================================================
       startOralInterview() {
+        if (typeof isUserVip === 'function' && !isUserVip() && window.KAIquestIslandTrial && window.KAIquestIslandTrial.hasUsed(5)) {
+          openVipUpgradeModal('island_lock', '第五島 · 亞特蘭提斯海皇 AI 口語面試');
+          return;
+        }
         if (typeof checkAndConsumeAiQuota === 'function') {
           const ok = checkAndConsumeAiQuota();
           if (!ok) return;
@@ -17435,6 +18576,10 @@ JSON Schema:
       // MODE B: 3-STAGE CORAL TEMPLE BOSS BATTLE
       // ========================================================
       startBossBattle() {
+        if (typeof isUserVip === 'function' && !isUserVip() && window.KAIquestIslandTrial && window.KAIquestIslandTrial.hasUsed(5)) {
+          openVipUpgradeModal('island_lock', '第五島 · 亞特蘭提斯海皇神殿決戰');
+          return;
+        }
         if (typeof applyDevSimulatorVisibility === 'function') applyDevSimulatorVisibility();
         this.bossPhase = 1;
         this.bossStep = 0;
@@ -17609,6 +18754,23 @@ JSON Schema:
         this.bossStep++;
 
         if (this.bossPhase === 1 && this.bossStep >= 3) {
+          if (window.KAIquestCDP) {
+            window.KAIquestCDP.track('island_progressed', {
+              island_id: 5,
+              stage: 'boss_phase_1_completed',
+              is_trial_preview: (typeof isUserVip === 'function' && !isUserVip())
+            });
+            window.KAIquestCDP.trackAhaOnce('island5_phase1_completed');
+          }
+          if (typeof isUserVip === 'function' && !isUserVip()) {
+            if (window.KAIquestIslandTrial) window.KAIquestIslandTrial.markUsed(5);
+            const fbEl = document.getElementById('atlantisBossFeedback');
+            if (fbEl) fbEl.innerHTML = '<span class="text-amber-300 font-black">🎉 第一階段聲納破盾體驗完成！開啟 VIP 挑戰第 2～3 階段與海皇雷達評測！</span>';
+            setTimeout(() => {
+              openVipUpgradeModal('island_trial_completed', '第五島 · 亞特蘭提斯海底城（第 2 階段起）');
+            }, 850);
+            return;
+          }
           this.bossPhase = 2;
           this.bossStep = 0;
         } else if (this.bossPhase === 2 && this.bossStep >= 3) {
@@ -17695,10 +18857,10 @@ JSON Schema:
         name: '第二島 · 摩天大樓建造島',
         enName: 'Skyscraper Builder Island',
         icon: '🏗️',
-        badge: '👑 VIP 專屬 · 經典工程',
+        badge: '🎁 第 1 關免費試玩 · VIP 全解鎖',
         image: 'images/ui/ISL-02.jpeg',
-        desc: '挑戰世界 5 大經典摩天大樓！句子語塊克漏字拼裝，50/25/25 黃金比例題庫，一磚一瓦親手砌出台北101與帝國大廈！',
-        features: ['🏗️ 2000題長線大樓', '🎯 50/25/25黃金出題', '👑 VIP 旗艦特權'],
+        desc: '挑戰世界 5 大經典摩天大樓！句子語塊克漏字拼裝，50/25/25 黃金比例題庫，先親手蓋出台北 101 第 1 層免費體驗！',
+        features: ['🏗️ 2000題長線大樓', '🎁 台北101第1層免費試玩', '👑 VIP 5大世界地標'],
         isVipOnly: true
       },
       {
@@ -17706,10 +18868,10 @@ JSON Schema:
         name: '第三島 · 巨獸語音連擊島',
         enName: 'Beast Resonance Battle Island',
         icon: '🦁',
-        badge: '👑 VIP 專屬 · 聲波破盾',
+        badge: '🎁 第 1 關免費試玩 · VIP 全解鎖',
         image: 'images/ui/ISL-03.jpeg',
-        desc: '整句流利大聲唸！聲波即時比對消除迷霧屏障，連擊暴擊特效觸發神獸覺醒與能量雙倍回饋。',
-        features: ['⚡ 整句流利詠唱', '🦁 神獸共鳴連擊', '👑 VIP 旗艦特權'],
+        desc: '整句流利大聲唸！聲波即時比對消除迷霧屏障，免費體驗 Stage 1 幼龍充能，升級 VIP 解鎖四大神獸完全體進化！',
+        features: ['⚡ 整句流利詠唱', '🎁 Stage 1 免費試玩', '👑 VIP 四大神獸'],
         isVipOnly: true
       },
       {
@@ -17717,10 +18879,10 @@ JSON Schema:
         name: '第四島 · 糖果聽音尋寶迷宮島',
         enName: 'Candy Listening Maze Island',
         icon: '🍬',
-        badge: '👑 VIP 專屬 · 最小對立體辨音',
+        badge: '🎁 第 1 關免費試玩 · VIP 全解鎖',
         image: 'images/ui/ISL-04.jpeg',
-        desc: '微小差異音 (Minimal Pairs) 辨音闖關！聽 Kai 語音指引在糖果迷宮岔路選出正確道具門與鑰匙，訓練聽力敏銳度與多步記憶。',
-        features: ['🎧 最小對立體辨音', '🍬 糖果迷宮探險', '🔑 四大區域金鑰收集'],
+        desc: '微小差異音 (Minimal Pairs) 辨音闖關！免費試玩第 1 區軟糖森林迷宮，升級 VIP 挑戰全部四大區域與金鑰收集。',
+        features: ['🎧 最小對立體辨音', '🎁 第 1 區免費試玩', '🔑 VIP 四大區域'],
         isVipOnly: true
       },
       {
@@ -17728,10 +18890,10 @@ JSON Schema:
         name: '第五島 · 亞特蘭提斯海底城',
         enName: 'Atlantis Coral Arena',
         icon: '🔱',
-        badge: '👑 VIP 專屬 · AI 即時口語面試',
+        badge: '🎁 第 1 關免費試玩 · VIP 全解鎖',
         image: 'images/ui/ISL-05.jpeg',
-        desc: '海皇 AI 即時口語面試決戰！透過 Gemini 擬真口語交談考核，即時語音辨識與發音流利度全方位雷達評測！',
-        features: ['🗣️ AI 即時口語面試', '🔱 海皇決戰考驗', '📊 五維口語雷達診斷'],
+        desc: '海皇 AI 即時口語面試決戰！免費試玩第 1 階段聲納破盾，升級 VIP 體驗完整三階段 Boss 決戰與五維口語雷達評測！',
+        features: ['🗣️ AI 即時口語面試', '🎁 第 1 階段免費試玩', '📊 五維口語雷達診斷'],
         isVipOnly: true
       }
     ];
@@ -17803,6 +18965,7 @@ JSON Schema:
 
       const isVip = (typeof isUserVip === 'function') && isUserVip();
       const isUnlocked = !isl.isVipOnly || isVip;
+      const canTrialL1 = !isVip && isl.id >= 2 && isl.id <= 5 && window.KAIquestIslandTrial && !window.KAIquestIslandTrial.hasUsed(isl.id);
 
       let btnHtml = '';
       if (isl.id === 1) {
@@ -17828,10 +18991,16 @@ JSON Schema:
               </button>
             </div>
           `;
+        } else if (canTrialL1) {
+          btnHtml = `
+            <button type="button" onclick="if (typeof SoundEffects !== 'undefined' && SoundEffects.playHammerMetal) SoundEffects.playHammerMetal(); tryEnterAdventureIsland(2, '第二島 · 摩天大樓建造島');" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 hover:from-emerald-300 text-slate-950 font-black text-xs sm:text-sm shadow-lg transition active:scale-95 flex items-center gap-2">
+              <span>🎁 免費試玩第 1 關（台北101）</span> <span>▶</span>
+            </button>
+          `;
         } else {
           btnHtml = `
             <button type="button" onclick="if (typeof SoundEffects !== 'undefined' && SoundEffects.playHammerMetal) SoundEffects.playHammerMetal(); tryEnterAdventureIsland(2, '第二島 · 摩天大樓建造島');" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 via-orange-400 to-yellow-400 hover:from-amber-300 text-slate-950 font-black text-xs sm:text-sm shadow-lg transition active:scale-95 flex items-center gap-2">
-              <span>👑 升級 VIP 開啟</span> <span>▶</span>
+              <span>👑 升級 VIP 繼續建造</span> <span>▶</span>
             </button>
           `;
         }
@@ -17844,6 +19013,17 @@ JSON Schema:
               </button>
               <button type="button" onclick="if (typeof SoundEffects !== 'undefined' && SoundEffects.playBeastRoar) SoundEffects.playBeastRoar(); tryEnterAdventureIsland(3, '第三島 · 巨獸語音連擊島');" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 text-white font-black text-xs sm:text-sm shadow-lg transition active:scale-95 flex items-center gap-2">
                 <span>🦁 進入神獸聖域破盾</span> <span>▶</span>
+              </button>
+            </div>
+          `;
+        } else if (canTrialL1) {
+          btnHtml = `
+            <div class="flex items-center gap-2 flex-wrap">
+              <button type="button" onclick="openCinematicVideo('islands', 3)" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 hover:from-purple-500 text-white font-black text-xs sm:text-sm shadow-lg transition active:scale-95 flex items-center gap-1.5" title="觀看第 3 島終極大捷 15 秒動畫">
+                <span>🎬 終極大捷動畫</span>
+              </button>
+              <button type="button" onclick="if (typeof SoundEffects !== 'undefined' && SoundEffects.playBeastRoar) SoundEffects.playBeastRoar(); tryEnterAdventureIsland(3, '第三島 · 巨獸語音連擊島');" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 hover:from-emerald-300 text-slate-950 font-black text-xs sm:text-sm shadow-lg transition active:scale-95 flex items-center gap-2">
+                <span>🎁 免費試玩第 1 關（幼龍覺醒）</span> <span>▶</span>
               </button>
             </div>
           `;
@@ -17871,6 +19051,17 @@ JSON Schema:
               </button>
             </div>
           `;
+        } else if (canTrialL1) {
+          btnHtml = `
+            <div class="flex items-center gap-2 flex-wrap">
+              <button type="button" onclick="openCinematicVideo('islands', ${isl.id})" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 hover:from-purple-500 text-white font-black text-xs sm:text-sm shadow-lg transition active:scale-95 flex items-center gap-1.5" title="觀看第 ${isl.id} 島終極大捷 15 秒動畫">
+                <span>🎬 終極大捷動畫</span>
+              </button>
+              <button type="button" onclick="if (typeof SoundEffects !== 'undefined' && SoundEffects.playIslandSelect) SoundEffects.playIslandSelect(); tryEnterAdventureIsland(${isl.id}, '${isl.name}');" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 hover:from-emerald-300 text-slate-950 font-black text-xs sm:text-sm shadow-lg transition active:scale-95 flex items-center gap-2">
+                <span>🎁 免費試玩第 1 關</span> <span>▶</span>
+              </button>
+            </div>
+          `;
         } else {
           btnHtml = `
             <div class="flex items-center gap-2 flex-wrap">
@@ -17890,19 +19081,25 @@ JSON Schema:
         statusBadgeHtml = `
           <span class="text-xs text-emerald-400 font-bold flex items-center gap-1.5">
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
-            隨時可開啟戰鬥（首發防衛線）
+            100% 免費全開（首發防衛線）
           </span>
         `;
       } else if (isUnlocked) {
         statusBadgeHtml = `
           <span class="text-xs text-emerald-400 font-bold flex items-center gap-1.5">
-            <span>✨ VIP 尊享特權已解鎖</span>
+            <span>✨ VIP / Family Pass 已全關卡解鎖</span>
+          </span>
+        `;
+      } else if (canTrialL1) {
+        statusBadgeHtml = `
+          <span class="text-xs text-emerald-300 font-bold flex items-center gap-1.5">
+            <span>🎁 開放第 1 關免費試玩 1 次（第 2 關起需 VIP）</span>
           </span>
         `;
       } else {
         statusBadgeHtml = `
           <span class="text-xs text-amber-300 font-bold flex items-center gap-1.5">
-            <span>🔒 需升級 VIP 旗艦解鎖</span>
+            <span>🔒 第 1 關試玩已完成 · 開啟 7 天免費 VIP 解鎖全關卡</span>
           </span>
         `;
       }
@@ -18065,38 +19262,61 @@ JSON Schema:
 
     function tryEnterAdventureIsland(islandNumber, islandName) {
       if (islandNumber === 1) {
+        if (window.KAIquestCDP) {
+          window.KAIquestCDP.track('island_progressed', { island_id: 1, stage: 'entered', is_trial_preview: false });
+        }
         enterMeteorIsland(1, true);
         return;
       }
-      if (islandNumber === 2) {
-        if (!isUserVip()) {
-          openVipUpgradeModal('island_lock', '第二島 · 摩天大樓建造島');
+
+      const islandLabels = {
+        2: '第二島 · 摩天大樓建造島',
+        3: '第三島 · 巨獸語音連擊島',
+        4: '第四島 · 糖果聽音尋寶迷宮島',
+        5: '第五島 · 亞特蘭提斯海底城'
+      };
+      const label = islandName || islandLabels[islandNumber] || `第 ${islandNumber} 島`;
+
+      if (!isUserVip()) {
+        // Free Tier Policy: Allow Level 1 / first-stage trial preview ONCE per island (Zeigarnik cliffhanger), then lock re-entry
+        const hasUsedTrial = window.KAIquestIslandTrial && window.KAIquestIslandTrial.hasUsed(islandNumber);
+        if (hasUsedTrial) {
+          openVipUpgradeModal('island_lock', label);
           return;
         }
+        if (window.KAIquestCDP) {
+          window.KAIquestCDP.track('island_progressed', {
+            island_id: islandNumber,
+            stage: 'trial_l1_entered',
+            is_trial_preview: true
+          });
+        }
+        if (typeof showToastNotification === 'function') {
+          showToastNotification(`🎁 已開啟【${label}】第 1 關免費試玩體驗！通關第 1 關後可升級 VIP 解鎖後續關卡。`, 4500);
+        }
+      } else {
+        if (window.KAIquestCDP) {
+          window.KAIquestCDP.track('island_progressed', {
+            island_id: islandNumber,
+            stage: 'entered',
+            is_trial_preview: false
+          });
+        }
+      }
+
+      if (islandNumber === 2) {
         enterSkyscraperIsland();
         return;
       }
       if (islandNumber === 3) {
-        if (!isUserVip()) {
-          openVipUpgradeModal('island_lock', '第三島 · 巨獸語音連擊島');
-          return;
-        }
         enterBeastIsland();
         return;
       }
       if (islandNumber === 4) {
-        if (!isUserVip()) {
-          openVipUpgradeModal('island_lock', '第四島 · 糖果聽音尋寶迷宮島');
-          return;
-        }
         enterCandyIsland();
         return;
       }
       if (islandNumber === 5) {
-        if (!isUserVip()) {
-          openVipUpgradeModal('island_lock', '第五島 · 亞特蘭提斯海底城');
-          return;
-        }
         enterAtlantisIsland();
         return;
       }
@@ -19716,12 +20936,31 @@ JSON Schema:
       // Update student profile's weak / mastered lists
       if (!p.weakWords) p.weakWords = [];
       if (!p.masteredWords) p.masteredWords = [];
+      const wasWeak = p.weakWords.includes(word);
+      const wasFamiliar = p.masteredWords.includes(word);
+      const reviewTier = wasWeak ? 'weak_review' : (wasFamiliar ? 'familiar_review' : 'new');
+      let promotedToFamiliar = false;
       if (numScore < 75) {
         if (!p.weakWords.includes(word)) p.weakWords.unshift(word);
         p.masteredWords = p.masteredWords.filter(w => w !== word);
       } else if (numScore >= 85) {
-        if (!p.masteredWords.includes(word)) p.masteredWords.unshift(word);
+        if (!p.masteredWords.includes(word)) {
+          p.masteredWords.unshift(word);
+          promotedToFamiliar = true;
+        }
         p.weakWords = p.weakWords.filter(w => w !== word);
+      }
+
+      if (window.KAIquestCDP) {
+        window.KAIquestCDP.track('pronunciation_scored', {
+          accuracy_score: numScore,
+          review_tier: reviewTier,
+          word_promoted_to_familiar: promotedToFamiliar,
+          mode: mode || 'quest'
+        });
+        if (numScore >= 75) {
+          window.KAIquestCDP.trackAhaOnce('first_pronunciation_scored');
+        }
       }
 
       saveProfilesToStorage();
@@ -21090,7 +22329,7 @@ JSON Schema:
     // ========================================================
     // 💡 App Store 開箱即用架構（商業發行標準）：
     // 透過 Cloudflare Worker 官方安全閘道器，免掃碼、免設定、0 秒直連 Google 官方 AI！
-    // 同時由每日額度計數器嚴格防護（免費 5 次封頂，VIP 50 次封頂）
+    // 同時由 AI 額度計數器嚴格防護（免費終身 3 張新手 AI 魔法體驗券，VIP 每日 30 次封頂）
     const KAISPEAK_OFFICIAL_GATEWAY_CONFIG = {
       // 官方 Cloudflare Worker 安全閘道器（金鑰儲存於 Cloudflare 保險箱，前端完全不暴露）
       gatewayUrl: "https://kaispeak-ai-gateway.honga-ggai.workers.dev/",
@@ -21624,6 +22863,7 @@ JSON Schema:
       const modal = document.getElementById('kaiVoicePlannerModal');
       if (!modal) return;
       modal.classList.remove('hidden');
+      if (typeof updateAiQuotaUI === 'function') updateAiQuotaUI();
       SoundEffects.playClick('open');
 
       // 1. Prime Web Speech API immediately during user gesture (mandatory on iPad/iOS Safari)
@@ -21890,14 +23130,28 @@ JSON Schema:
           });
 
           // FAIRNESS RULE: ONLY consume quota when successfully generated by genuine Google Gemini AI!
+          const passSource = isUserVip() ? 'vip_daily_30' : 'free_lifetime_3';
           if (plan.source === 'gemini') {
             recordAiUsage();
             updateAiQuotaUI();
             const newRemaining = getRemainingAiQuota();
-            showToastNotification(`✨ Google Gemini 旗艦大模型生成成功！（已消耗 1 次額度 · 今日剩餘 ${newRemaining} 次）`, 4000);
+            const quotaMsg = isUserVip()
+              ? `✨ Google Gemini 生成成功！（VIP 今日剩餘 ${newRemaining}/30 次）`
+              : `✨ Google Gemini 生成成功！（已使用 1 張新手 AI 魔法體驗券 · 剩餘 ${newRemaining}/3 張）`;
+            showToastNotification(quotaMsg, 4000);
           } else {
             // Local fallback / offline mode: 0 quota consumed!
-            showToastNotification("📦 本課堂由離線情境備援庫提供，未消耗任何每日 AI 額度（額度保留）", 4500);
+            showToastNotification("📦 本課堂由離線情境備援庫提供，未消耗新手 AI 魔法體驗券（額度保留）", 4500);
+          }
+
+          if (window.KAIquestCDP) {
+            window.KAIquestCDP.track('ai_scenario_generated', {
+              scenario_topic_tag: (plan.title || userText || 'custom').slice(0, 40),
+              source: plan.source === 'gemini' ? 'gemini' : 'local_fallback',
+              pass_source: passSource,
+              free_tickets_remaining: getRemainingAiQuota()
+            });
+            window.KAIquestCDP.trackAhaOnce('first_ai_scenario_generated');
           }
 
           renderPlannedResults(plan, adaptive);
@@ -25200,11 +26454,15 @@ ${existingSnippet || "無"}
       switchAppMode('quest');
       updateStreakAndEnergyUI();
       updateLogUI();
+      updateVipUI();
       initQRCode();
       updateVocabCountersUI();
       checkUrlParamKeySync();
       updateGeminiApiKeyUI();
       initServerBackendSync();
+      if (window.KAIquestCDP) {
+        window.KAIquestCDP.trackAppFirstOpen();
+      }
       if (typeof MeteorLeaderboardEngine !== 'undefined') {
         MeteorLeaderboardEngine.init();
       }
