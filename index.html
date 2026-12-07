@@ -4508,10 +4508,10 @@
           <div class="pt-1.5">
             <div id="tierTitleFamily" class="text-xs sm:text-sm font-black text-amber-950">KAIquest Family Pass 全家桶</div>
             <div class="flex items-baseline gap-1 mt-1">
-              <span id="tierPriceFamily" class="text-xl font-black text-amber-800 font-mono">NT$1,690</span>
+              <span id="tierPriceFamily" class="text-xl font-black text-amber-800 font-mono">NT$2,190</span>
               <span id="tierUnitFamily" class="text-[10px] font-bold text-amber-700">/ 年</span>
             </div>
-            <div id="tierSubFamily" class="text-[10px] font-bold text-emerald-700 mt-0.5">不到 NT$5/天 · 含 7 天免費試用</div>
+            <div id="tierSubFamily" class="text-[10px] font-bold text-emerald-700 mt-0.5">平均 NT$6/天 · 含 7 天免費試用</div>
             <ul id="tierPerksFamily" class="mt-2 space-y-1 text-[10px] text-slate-700 font-semibold">
               <li>✅ 解鎖 <strong>KaiSpeak</strong> + <strong>KaiDance</strong></li>
               <li>✅ 最多 <strong>5 位孩子檔案</strong> · 跨 iOS / Android</li>
@@ -4523,15 +4523,15 @@
         <!-- Tier 2: Single App Annual VIP -->
         <button type="button" id="paywallTierCard_single_annual" onclick="selectPaywallPlan('single_annual')" class="relative p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-300 flex flex-col justify-between gap-2 text-left transition active:scale-[0.99] cursor-pointer">
           <span id="tierBadgeAnnual" class="absolute -top-2.5 left-3 text-[10px] bg-indigo-600 text-white px-2 py-0.5 rounded-full font-black shadow-xs">
-            🎯 單品省 65%
+            🎯 單品省 59%
           </span>
           <div class="pt-1.5">
             <div id="tierTitleAnnual" class="text-xs sm:text-sm font-black text-slate-900">單品年費 VIP</div>
             <div class="flex items-baseline gap-1 mt-1">
-              <span id="tierPriceAnnual" class="text-xl font-black text-slate-900 font-mono">NT$1,190</span>
+              <span id="tierPriceAnnual" class="text-xl font-black text-slate-900 font-mono">NT$1,590</span>
               <span id="tierUnitAnnual" class="text-[10px] font-bold text-slate-500">/ 年</span>
             </div>
-            <div id="tierSubAnnual" class="text-[10px] font-bold text-indigo-600 mt-0.5">平均 NT$99/月 · 含 7 天免費試用</div>
+            <div id="tierSubAnnual" class="text-[10px] font-bold text-indigo-600 mt-0.5">平均 NT$133/月 · 含 7 天免費試用</div>
             <ul id="tierPerksAnnual" class="mt-2 space-y-1 text-[10px] text-slate-600 font-semibold">
               <li>✅ KaiSpeak 5 大島嶼無限暢玩</li>
               <li>✅ 每日 <strong>30 次</strong> AI 情境微課堂</li>
@@ -4545,7 +4545,7 @@
           <div class="pt-1.5">
             <div id="tierTitleMonthly" class="text-xs sm:text-sm font-black text-slate-700">單品月費方案</div>
             <div class="flex items-baseline gap-1 mt-1">
-              <span id="tierPriceMonthly" class="text-xl font-black text-slate-800 font-mono">NT$290</span>
+              <span id="tierPriceMonthly" class="text-xl font-black text-slate-800 font-mono">NT$320</span>
               <span id="tierUnitMonthly" class="text-[10px] font-bold text-slate-500">/ 月</span>
             </div>
             <div id="tierSubMonthly" class="text-[10px] font-bold text-slate-500 mt-0.5">按月扣款 · 無免費試用</div>
@@ -4580,7 +4580,7 @@
 
       <!-- Primary Subscription CTA -->
       <button type="button" id="paywallPrimaryCtaBtn" onclick="startSelectedPaywallPlan()" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 hover:from-amber-600 hover:to-rose-600 text-white font-black text-sm sm:text-base shadow-lg shadow-amber-200 active:scale-[0.98] transition flex items-center justify-center gap-2 cursor-pointer">
-        <span id="paywallPrimaryCtaText">開始 7 天免費試用（今日 NT$0，之後每年 NT$1,690）</span>
+        <span id="paywallPrimaryCtaText">開始 7 天免費試用（今日 NT$0，之後每年 NT$2,190）</span>
       </button>
 
       <!-- Offer Code / Promo Code Redemption (Behind Parental Gate) -->
@@ -5650,7 +5650,7 @@
         entitlementId: 'family_pass',
         days: 365,
         trialDays: 7,
-        twd: 1690,
+        twd: 2190,
         usd: 69.99,
         titleTw: 'KAIquest Family Pass 全家桶',
         titleEn: 'KAIquest Family Pass',
@@ -5663,7 +5663,7 @@
         entitlementId: 'kaispeak_vip',
         days: 365,
         trialDays: 7,
-        twd: 1190,
+        twd: 1590,
         usd: 49.99,
         titleTw: 'KaiSpeak 單品年費 VIP',
         titleEn: 'KaiSpeak Single Annual VIP',
@@ -5676,7 +5676,7 @@
         entitlementId: 'kaispeak_vip',
         days: 30,
         trialDays: 0,
-        twd: 290,
+        twd: 320,
         usd: 9.99,
         titleTw: 'KaiSpeak 單品月費方案',
         titleEn: 'KaiSpeak Single Monthly',
@@ -6111,7 +6111,7 @@
         if (monthlyNoticeText) {
           monthlyNoticeText.textContent = isEn
             ? 'Monthly plan bills $9.99/mo with no free trial. Switch to Annual or Family Pass for a 7-day free trial!'
-            : '單品月費方案按月計費（NT$290/月），不含免費試用；改選年費或 Family Pass 立即享 7 天免費試用！';
+            : '單品月費方案按月計費（NT$320/月），不含免費試用；改選年費或 Family Pass 立即享 7 天免費試用！';
         }
       }
 
@@ -6128,7 +6128,7 @@
       setTxt('tierUnitFamily', isEn ? '/ yr' : '/ 年');
       setTxt('tierSubFamily', isEn
         ? (famDisc ? `${famDisc}% OFF 1st yr (was $69.99) · 7-day trial` : '$5.83/mo · 7-day free trial')
-        : (famDisc ? `首年 ${formatTwDiscount(famDisc)} 折（原價 NT$1,690）· 含 7 天試用` : '不到 NT$5/天 · 含 7 天免費試用'));
+        : (famDisc ? `首年 ${formatTwDiscount(famDisc)} 折（原價 NT$2,190）· 含 7 天試用` : '平均 NT$6/天 · 含 7 天免費試用'));
       setHtml('tierPerksFamily', isEn
         ? `<li>✅ Unlocks <strong>KaiSpeak</strong> + <strong>KaiDance</strong></li>
            <li>✅ Up to <strong>5 kids</strong> · Cross iOS & Android</li>
@@ -6137,13 +6137,13 @@
            <li>✅ 最多 <strong>5 位孩子檔案</strong> · 跨 iOS / Android</li>
            <li class="text-indigo-700 font-black bg-indigo-50/90 border border-indigo-200 rounded-lg px-2 py-1 mt-1">🎨 Coming Next: KaiDraw 🎨 未來免加價解鎖</li>`);
 
-      setTxt('tierBadgeAnnual', isEn ? '🎯 Save 58%' : '🎯 單品省 65%');
+      setTxt('tierBadgeAnnual', isEn ? '🎯 Save 58%' : '🎯 單品省 59%');
       setTxt('tierTitleAnnual', isEn ? 'Single Annual VIP' : '單品年費 VIP');
       setTxt('tierPriceAnnual', formatLocalPrice(PAYWALL_PLANS.single_annual, annDisc, currentPaywallLocale));
       setTxt('tierUnitAnnual', isEn ? '/ yr' : '/ 年');
       setTxt('tierSubAnnual', isEn
         ? (annDisc ? `${annDisc}% OFF 1st yr (was $49.99) · 7-day trial` : '$4.16/mo · 7-day free trial')
-        : (annDisc ? `首年 ${formatTwDiscount(annDisc)} 折（原價 NT$1,190）· 含 7 天試用` : '平均 NT$99/月 · 含 7 天免費試用'));
+        : (annDisc ? `首年 ${formatTwDiscount(annDisc)} 折（原價 NT$1,590）· 含 7 天試用` : '平均 NT$133/月 · 含 7 天免費試用'));
       setHtml('tierPerksAnnual', isEn
         ? `<li>✅ All 5 KaiSpeak Islands unlocked</li>
            <li>✅ <strong>30/day</strong> AI Voice Micro-Lessons</li>
@@ -6583,7 +6583,7 @@
     function contactVipSales() {
       const mailTo = 'honga.ggai@gmail.com';
       const mailSubject = encodeURIComponent('KAIquest Family Pass / KaiSpeak VIP 諮詢');
-      const mailBody = encodeURIComponent(`您好！我想了解並訂閱 KAIquest Family Pass 全家桶（NT$1,690/年）或 KaiSpeak 單品年費 VIP（NT$1,190/年）：\n\n- 當前裝置：${navigator.userAgent.slice(0, 70)}\n- 諮詢時間：${new Date().toLocaleString()}`);
+      const mailBody = encodeURIComponent(`您好！我想了解並訂閱 KaiQuest Family Pass 全家桶（NT$2,190/年）或 KaiSpeak 單品年費 VIP（NT$1,590/年）：\n\n- 當前裝置：${navigator.userAgent.slice(0, 70)}\n- 諮詢時間：${new Date().toLocaleString()}`);
       
       try {
         window.open(`mailto:${mailTo}?subject=${mailSubject}&body=${mailBody}`, '_blank');
