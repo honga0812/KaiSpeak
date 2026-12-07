@@ -212,6 +212,222 @@
     .beast-lightning-glow {
       animation: beastLightningGlow 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
     }
+
+    /* ======================================================== */
+    /* MOBILE (iPhone <= 640px) RESPONSIVE LAYOUT & CLIP FIXES  */
+    /* Preserves iPad (>= 768px) & Desktop 100% intact          */
+    /* ======================================================== */
+    @media (max-width: 640px) {
+      /* 1. Unstick & compact global header so gameplay controls stay unobstructed */
+      header.jelly-header {
+        position: static !important;
+        padding: 0.4rem 0.55rem !important;
+        margin-bottom: 0.45rem !important;
+        border-radius: 1rem !important;
+      }
+      header.jelly-header > div:first-child {
+        padding-bottom: 0.35rem !important;
+        gap: 0.25rem !important;
+      }
+      header.jelly-header img[alt="KaiSpeak"] {
+        height: 1.85rem !important;
+      }
+      header.jelly-header nav {
+        padding-top: 0.35rem !important;
+        gap: 0.35rem !important;
+      }
+      header.jelly-header nav > div:first-child {
+        min-width: 0 !important;
+        width: 100% !important;
+      }
+      header.jelly-header nav > div:last-child {
+        width: 100% !important;
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 0.35rem !important;
+      }
+      header.jelly-header nav > div:last-child > button {
+        justify-content: center !important;
+        padding-top: 0.35rem !important;
+        padding-bottom: 0.35rem !important;
+      }
+
+      /* Compact top-level section spacing */
+      #viewDailyQuest,
+      #viewFreePractice,
+      #viewAdventure,
+      #advMeteorIslandView,
+      #advSkyscraperIslandView,
+      #advBeastIslandView,
+      #advCandyIslandView,
+      #advAtlantisIslandView {
+        gap: 0.55rem !important;
+      }
+
+      /* 2. Fixed modals: guarantee scrollable & unobstructed bottom CTAs on iPhone */
+      #honorHallModal > div,
+      #kaiVoicePlannerModal > div,
+      #speechDiagModal > div,
+      #meteorResultModal > div,
+      #skyFullTowerModal > div,
+      #beastVictoryModal > div,
+      #vipUpgradeModal > div,
+      #profileModal > div,
+      #streakShieldModal > div,
+      #parentalGateModal > div,
+      #adminCenterModal > div,
+      #advChallengeModal > div,
+      #advIslandExamModal > div {
+        max-height: 92dvh !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      /* 3. Island 1: Meteor Battle full-screen dvh & safe-area fit */
+      #meteorBattleModal {
+        height: 100dvh !important;
+      }
+      #meteorBattleModal > div > div:first-child {
+        padding: 0.45rem 0.6rem !important;
+        gap: 0.35rem !important;
+      }
+      #meteorBattleStageTitle + div {
+        display: none !important;
+      }
+      #dragonSprite {
+        width: 9.5rem !important;
+        height: 5.5rem !important;
+      }
+      #meteorBattleModal > div > div:last-child {
+        padding: 0.45rem 0.6rem max(0.55rem, env(safe-area-inset-bottom)) 0.6rem !important;
+        gap: 0.3rem !important;
+      }
+
+      /* 4. Island 2: Skyscraper crane stage, engineer bubble & tower widget overlap fix */
+      #skyConstructionScreen {
+        gap: 0.55rem !important;
+      }
+      #skySceneBackdrop {
+        height: 14.25rem !important;
+        padding: 0.5rem !important;
+      }
+      #skyCraneAssembly .w-32 {
+        width: 4.5rem !important;
+      }
+      #skyCraneAssembly .w-28 {
+        width: 4rem !important;
+      }
+      #skyTrolleyAndHook {
+        margin-left: 3.25rem !important;
+      }
+      #skyCraneCable {
+        height: 1rem !important;
+      }
+      #skyKaiCheerBubble {
+        white-space: normal !important;
+        line-height: 1.25 !important;
+      }
+      #skySceneBackdrop > div:nth-child(2) > div:last-child {
+        max-width: 48% !important;
+        padding: 0.3rem 0.5rem !important;
+        gap: 0.35rem !important;
+        flex-shrink: 1 !important;
+      }
+      #skyTowerProgressWidget {
+        width: 4.5rem !important;
+        height: 8.75rem !important;
+        right: 0.4rem !important;
+        bottom: 0.4rem !important;
+      }
+      #sky3TierScaffold {
+        max-width: 14.5rem !important;
+        margin-left: 0 !important;
+      }
+      #skyScaffoldTopTier {
+        width: 13rem !important;
+      }
+      #skyActiveFloorPlatform {
+        width: 14rem !important;
+        height: 2.25rem !important;
+        padding-left: 0.45rem !important;
+        padding-right: 0.45rem !important;
+      }
+      #skyScaffoldBottomTier {
+        width: 13.5rem !important;
+        height: 1.75rem !important;
+        padding-left: 0.45rem !important;
+        padding-right: 0.45rem !important;
+      }
+      #skyConstructionScreen > div:nth-last-child(2) {
+        padding: 0.85rem !important;
+        gap: 0.5rem !important;
+      }
+      #skyConstructionScreen > div:last-child {
+        padding: 0.75rem !important;
+      }
+
+      /* 5. Island 3: Beast Sanctuary compact stage so English prompt & mic stay above fold */
+      #beastIslandTopHeader {
+        padding: 0.65rem 0.75rem !important;
+        gap: 0.45rem !important;
+      }
+      #beastBattleArenaScreen {
+        gap: 0.55rem !important;
+      }
+      #beastBattleArenaScreen > div:first-child {
+        padding: 0.6rem 0.75rem !important;
+        gap: 0.4rem !important;
+      }
+      #beastStageContainer {
+        height: 11.5rem !important;
+      }
+
+      /* 6. Island 4: Candy Maze compact audio & maze so 3 choice doors stay accessible */
+      #candyMazePlayScreen {
+        gap: 0.55rem !important;
+      }
+      #candyMazePlayScreen > div:nth-child(2) {
+        padding: 0.85rem 0.75rem !important;
+      }
+      #candyMazePlayScreen > div:nth-child(2) button.w-20 {
+        width: 3.75rem !important;
+        height: 3.75rem !important;
+        font-size: 1.5rem !important;
+      }
+      #candyVisualMazeGrid {
+        max-height: 10.5rem !important;
+      }
+      #candyDoorsContainer {
+        gap: 0.55rem !important;
+      }
+      #candyDoorsContainer .candy-door-btn {
+        padding: 0.75rem !important;
+        gap: 0.35rem !important;
+      }
+
+      /* 7. Island 5: Atlantis Interview & Boss Battle compact headers & arena */
+      #atlantisInterviewScreen,
+      #atlantisBossBattleScreen {
+        gap: 0.55rem !important;
+      }
+      #atlantisChatThread {
+        max-height: 34dvh !important;
+        padding: 0.65rem !important;
+      }
+      #atlantisBossBattleScreen > div:nth-child(2) {
+        padding: 0.85rem 0.75rem !important;
+        gap: 0.6rem !important;
+      }
+      #atlantisBossAvatar {
+        font-size: 2.75rem !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+      }
+      #atlantisBossPromptBox {
+        padding: 0.65rem !important;
+        gap: 0.35rem !important;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen text-slate-800 flex flex-col items-center p-2 sm:p-3 md:p-4 pb-20 overflow-x-hidden w-full max-w-full">
@@ -505,10 +721,10 @@
         <div class="flex flex-col justify-center text-left leading-none">
           <div class="flex items-center gap-1">
             <span class="text-xs sm:text-sm font-black text-indigo-500 tracking-wider select-none flex items-center gap-0.5 leading-none">
-              <span class="text-[9px] text-amber-500">✨</span>
+              <span class="hidden sm:inline text-[9px] text-amber-500">✨</span>
               <span>奇妙星語言</span>
             </span>
-            <span class="text-[9px] font-black font-mono px-1.5 py-0.2 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider inline-block" title="版本 26.12.0（KAIquest Unified Family Pass）">26.12.0</span>
+            <span class="hidden sm:inline-block text-[9px] font-black font-mono px-1.5 py-0.2 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider" title="版本 26.12.0（KAIquest Unified Family Pass）">26.12.0</span>
           </div>
           <!-- Mini Unlocked Badges Ribbon below Logo -->
           <div id="logoHonorBadgesBar" onclick="event.stopPropagation(); openHonorHallModal();" class="mt-1 cursor-pointer hidden sm:flex items-center gap-0.5 bg-amber-50/90 hover:bg-amber-100 border border-amber-300/80 rounded-full px-1.5 py-0.2 transition shadow-2xs group-hover:border-amber-400 max-w-[130px] truncate" title="點擊開啟「榮譽殿堂」查看全部獎盃與寶藏">
@@ -542,7 +758,7 @@
             <span class="text-xs">🔥</span>
             <span class="hidden xl:inline text-[10px] text-amber-600 font-bold">連續</span>
             <span id="headerStreakNum" class="font-mono text-xs text-amber-600 font-extrabold">3</span>
-            <span class="text-[10px] text-amber-600 font-bold">天</span>
+            <span class="hidden sm:inline text-[10px] text-amber-600 font-bold">天</span>
             <span id="mobileStreakNum" class="hidden">3</span>
           </div>
           <div class="w-px h-3 bg-amber-200/90"></div>
@@ -550,7 +766,7 @@
             <span class="text-xs text-indigo-500">⚡</span>
             <span class="hidden xl:inline text-[10px] text-indigo-500 font-bold">能量</span>
             <span id="headerEnergyNum" class="font-mono text-xs text-indigo-600 font-extrabold">1101</span>
-            <span class="text-[10px] text-indigo-500 font-bold">點</span>
+            <span class="hidden sm:inline text-[10px] text-indigo-500 font-bold">點</span>
             <span id="mobileEnergyNum" class="hidden">1101</span>
           </div>
         </button>
@@ -559,7 +775,7 @@
         <div class="relative shrink-0">
           <button id="headerMoreMenuBtn" onclick="toggleHeaderMoreMenu(event)" class="jelly-btn-3d px-2 sm:px-2.5 py-1 sm:py-1.2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 border-b-2 border-b-slate-300 text-xs font-black transition flex items-center gap-0.5 active:translate-y-0.5 shadow-xs" title="更多功能選單">
             <span class="text-sm leading-none">⋯</span>
-            <span class="text-[11px] font-bold">更多</span>
+            <span class="hidden sm:inline text-[11px] font-bold">更多</span>
           </button>
 
           <!-- Dropdown Flyout Panel -->
