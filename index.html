@@ -11,7 +11,7 @@
     (function() {
       try {
         const KAI_BUILD_CHANNEL = "APPSTORE_PROD";
-        const LATEST_VER = "A.26.12.14.03";
+        const LATEST_VER = "A.26.12.14.04";
         const urlParams = new URLSearchParams(window.location.search);
         if (urlParams.get("v") !== LATEST_VER) {
           urlParams.set("v", LATEST_VER);
@@ -494,8 +494,8 @@
               <span>奇妙星語言</span>
             </span>
             <div class="mt-2 flex items-center">
-              <span class="text-[10px] font-black font-mono px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider inline-flex items-center" title="版本 A.26.12.14.03（KaiQuest Unified Family Pass）">
-                A.26.12.14.03
+              <span class="text-[10px] font-black font-mono px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider inline-flex items-center" title="版本 A.26.12.14.04（KaiQuest Unified Family Pass）">
+                A.26.12.14.04
               </span>
             </div>
           </div>
@@ -743,7 +743,7 @@
               <span class="hidden sm:inline text-[9px] text-amber-500">✨</span>
               <span>奇妙星語言</span>
             </span>
-            <span class="hidden sm:inline-block text-[9px] font-black font-mono px-1.5 py-0.2 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider" title="版本 A.26.12.14.03（KaiQuest Unified Family Pass）">A.26.12.14.03</span>
+            <span class="hidden sm:inline-block text-[9px] font-black font-mono px-1.5 py-0.2 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider" title="版本 A.26.12.14.04（KaiQuest Unified Family Pass）">A.26.12.14.04</span>
           </div>
           <!-- Mini Unlocked Badges Ribbon below Logo -->
           <div id="logoHonorBadgesBar" onclick="event.stopPropagation(); openHonorHallModal();" class="mt-1 cursor-pointer hidden sm:flex items-center gap-0.5 bg-amber-50/90 hover:bg-amber-100 border border-amber-300/80 rounded-full px-1.5 py-0.2 transition shadow-2xs group-hover:border-amber-400 max-w-[130px] truncate" title="點擊開啟「榮譽殿堂」查看全部獎盃與寶藏">
@@ -5218,7 +5218,7 @@
   <!-- JAVASCRIPT APPLICATION CORE LOGIC                        -->
   <!-- ======================================================== -->
   <script>
-    const APP_VERSION = "A.26.12.14.03";
+    const APP_VERSION = "A.26.12.14.04";
     console.log("%c KaiSpeak " + APP_VERSION + " Active ", "background: #4F46E5; color: #fff; font-weight: bold; border-radius: 4px; padding: 2px 8px; font-size: 12px;");
 
     // ========================================================
@@ -5473,6 +5473,28 @@
       return 'daily_body';
     }
 
+    function ensureCardScenarios(card) {
+      if (!card) return [];
+      if (Array.isArray(card.scenarios) && card.scenarios.length >= 3 && card.scenarios[0] && Array.isArray(card.scenarios[0].sentences) && card.scenarios[0].sentences.length > 0) {
+        return card.scenarios;
+      }
+      const g = Array.isArray(card.gradedSentences) ? card.gradedSentences : [];
+      const w = (card.word || 'word').trim();
+      const m = (card.meaning || w).trim();
+      const s1 = (g[0] && g[0].text) ? g[0].text : (card.sentence || `I like ${w}.`);
+      const t1 = (g[0] && g[0].translation) ? g[0].translation : `我喜歡 ${m}。`;
+      const s2 = (g[1] && g[1].text) ? g[1].text : `We use ${w} every day.`;
+      const t2 = (g[1] && g[1].translation) ? g[1].translation : `我們每天都會使用 ${m}。`;
+      const s3 = (g[2] && g[2].text) ? g[2].text : `Let us talk about ${w} together today!`;
+      const t3 = (g[2] && g[2].translation) ? g[2].translation : `今天我們一起聊聊 ${m} 吧！`;
+      card.scenarios = [
+        { tag: (g[0] && g[0].tag) ? `難度 1 · ${g[0].tag}` : "難度 1 · 簡單初階", desc: "基礎入門短句（適合低年級/初學啟蒙）", sentences: [s1], translations: [t1] },
+        { tag: (g[1] && g[1].tag) ? `難度 2 · ${g[1].tag}` : "難度 2 · 中等日常", desc: "生活日常情境（適合鞏固日常口語表達）", sentences: [s2], translations: [t2] },
+        { tag: (g[2] && g[2].tag) ? `難度 3 · ${g[2].tag}` : "難度 3 · 熟練挑戰", desc: "拓展思維進階（建議連續登錄多日後挑戰）", sentences: [s3], translations: [t3] }
+      ];
+      return card.scenarios;
+    }
+
     // Load dynamically generated vocab from localStorage
     try {
       const savedCustom = localStorage.getItem('kaispeak_custom_vocab');
@@ -5492,6 +5514,7 @@
                   if (gs && gs.audioSrc && (gs.audioSrc.startsWith('blob:') || gs.audioSrc.includes('/api/tts'))) gs.audioSrc = '';
                 });
               }
+              ensureCardScenarios(item);
               MASTER_VOCAB.push(item);
               existingWords.add(item.word.toLowerCase());
             }
@@ -12327,7 +12350,9 @@
     }
 
     function currentFreeCard() {
-      return MASTER_VOCAB[freeCardIndex] || MASTER_VOCAB[0];
+      const card = MASTER_VOCAB[freeCardIndex] || MASTER_VOCAB[0];
+      if (card) ensureCardScenarios(card);
+      return card;
     }
 
     function setFreeTargetToWord() {
@@ -24508,6 +24533,7 @@ JSON Schema:
               { level: 3, levelLabel: "進階 · 熟練挑戰", tag: "進階", text: nw.s3, translation: nw.t3, sentenceCode: `${code}_S3`, audioSrc: "", audioSrcCanonical: "" }
             ]
           };
+          ensureCardScenarios(matched);
           MASTER_VOCAB.push(matched);
           newlyCreatedItems.push(matched);
           existingWords.add(lowerW);
@@ -24517,6 +24543,7 @@ JSON Schema:
             { level: 2, levelLabel: "中等 · 生活日常", tag: "中等", text: nw.s2, translation: nw.t2, sentenceCode: `${matched.wordCode || 'EN'}_S2`, audioSrc: "" },
             { level: 3, levelLabel: "進階 · 熟練挑戰", tag: "進階", text: nw.s3, translation: nw.t3, sentenceCode: `${matched.wordCode || 'EN'}_S3`, audioSrc: "" }
           ];
+          ensureCardScenarios(matched);
         }
         return matched;
       });
@@ -24553,6 +24580,7 @@ JSON Schema:
               { level: 3, levelLabel: "進階 · 熟練拓展", tag: "進階", text: np.s3, translation: np.t3, sentenceCode: `${code}_S3`, audioSrc: "", audioSrcCanonical: "" }
             ]
           };
+          ensureCardScenarios(matched);
           MASTER_VOCAB.push(matched);
           newlyCreatedItems.push(matched);
           existingWords.add(lowerP);
@@ -24562,6 +24590,7 @@ JSON Schema:
             { level: 2, levelLabel: "中等 · 生活日常", tag: "中等", text: np.s2, translation: np.t2, sentenceCode: `${matched.wordCode || 'EN'}_S2`, audioSrc: "" },
             { level: 3, levelLabel: "進階 · 熟練拓展", tag: "進階", text: np.s3, translation: np.t3, sentenceCode: `${matched.wordCode || 'EN'}_S3`, audioSrc: "" }
           ];
+          ensureCardScenarios(matched);
         }
         return matched;
       });
@@ -25843,6 +25872,7 @@ ${existingSnippet || "無"}
               return gc;
             });
           }
+          ensureCardScenarios(clone);
           return clone;
         });
         const saved = JSON.parse(localStorage.getItem('kaispeak_custom_vocab') || '[]');
