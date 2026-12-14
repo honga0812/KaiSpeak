@@ -10,7 +10,8 @@
     // Automatic cache busting for GitHub Pages CDN
     (function() {
       try {
-        const LATEST_VER = "26.12.0";
+        const KAI_BUILD_CHANNEL = "BETA";
+        const LATEST_VER = "B.26.12.14.01";
         const urlParams = new URLSearchParams(window.location.search);
         if (urlParams.get("v") !== LATEST_VER) {
           urlParams.set("v", LATEST_VER);
@@ -475,8 +476,8 @@
               <span>奇妙星語言</span>
             </span>
             <div class="mt-2 flex items-center">
-              <span class="text-[10px] font-black font-mono px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider inline-flex items-center" title="版本 26.12.0（KAIquest Unified Family Pass & Monetization）">
-                26.12.0
+              <span class="text-[10px] font-black font-mono px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider inline-flex items-center" title="版本 B.26.12.14.01（KaiQuest Unified Family Pass）">
+                B.26.12.14.01
               </span>
             </div>
           </div>
@@ -724,7 +725,7 @@
               <span class="hidden sm:inline text-[9px] text-amber-500">✨</span>
               <span>奇妙星語言</span>
             </span>
-            <span class="hidden sm:inline-block text-[9px] font-black font-mono px-1.5 py-0.2 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider" title="版本 26.12.0（KAIquest Unified Family Pass）">26.12.0</span>
+            <span class="hidden sm:inline-block text-[9px] font-black font-mono px-1.5 py-0.2 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider" title="版本 B.26.12.14.01（KaiQuest Unified Family Pass）">B.26.12.14.01</span>
           </div>
           <!-- Mini Unlocked Badges Ribbon below Logo -->
           <div id="logoHonorBadgesBar" onclick="event.stopPropagation(); openHonorHallModal();" class="mt-1 cursor-pointer hidden sm:flex items-center gap-0.5 bg-amber-50/90 hover:bg-amber-100 border border-amber-300/80 rounded-full px-1.5 py-0.2 transition shadow-2xs group-hover:border-amber-400 max-w-[130px] truncate" title="點擊開啟「榮譽殿堂」查看全部獎盃與寶藏">
@@ -4722,12 +4723,13 @@
             ⭐ 最超值推薦 · 全家桶
           </span>
           <div class="pt-1.5">
-            <div id="tierTitleFamily" class="text-xs sm:text-sm font-black text-amber-950">KAIquest Family Pass 全家桶</div>
-            <div class="flex items-baseline gap-1 mt-1">
-              <span id="tierPriceFamily" class="text-xl font-black text-amber-800 font-mono">NT$2,190</span>
+            <div id="tierTitleFamily" class="text-xs sm:text-sm font-black text-amber-950">KaiQuest Family Pass（創始鎖價）</div>
+            <div class="flex items-baseline gap-1.5 mt-1">
+              <span id="tierPriceFamily" class="text-xl font-black text-amber-800 font-mono">NT$1,890</span>
               <span id="tierUnitFamily" class="text-[10px] font-bold text-amber-700">/ 年</span>
+              <span class="text-[10px] font-bold text-slate-400 line-through font-mono">NT$3,290</span>
             </div>
-            <div id="tierSubFamily" class="text-[10px] font-bold text-emerald-700 mt-0.5">平均 NT$6/天 · 含 7 天免費試用</div>
+            <div id="tierSubFamily" class="text-[10px] font-bold text-emerald-700 mt-0.5">🔒 創始價終身鎖定 · 平均 NT$5.2/天 · 7 天試用</div>
             <ul id="tierPerksFamily" class="mt-2 space-y-1 text-[10px] text-slate-700 font-semibold">
               <li>✅ 解鎖 <strong>KaiSpeak</strong> + <strong>KaiDance</strong></li>
               <li>✅ 最多 <strong>5 位孩子檔案</strong> · 跨 iOS / Android</li>
@@ -4796,7 +4798,7 @@
 
       <!-- Primary Subscription CTA -->
       <button type="button" id="paywallPrimaryCtaBtn" onclick="startSelectedPaywallPlan()" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 hover:from-amber-600 hover:to-rose-600 text-white font-black text-sm sm:text-base shadow-lg shadow-amber-200 active:scale-[0.98] transition flex items-center justify-center gap-2 cursor-pointer">
-        <span id="paywallPrimaryCtaText">開始 7 天免費試用（今日 NT$0，之後每年 NT$2,190）</span>
+        <span id="paywallPrimaryCtaText">鎖定創始價 · 7 天免費試用（今日 NT$0，之後每年 NT$1,890）</span>
       </button>
 
       <!-- Offer Code / Promo Code Redemption (Behind Parental Gate) -->
@@ -5198,7 +5200,7 @@
   <!-- JAVASCRIPT APPLICATION CORE LOGIC                        -->
   <!-- ======================================================== -->
   <script>
-    const APP_VERSION = "26.12.0";
+    const APP_VERSION = "B.26.12.14.01";
     console.log("%c KaiSpeak " + APP_VERSION + " Active ", "background: #4F46E5; color: #fff; font-weight: bold; border-radius: 4px; padding: 2px 8px; font-size: 12px;");
 
     // ========================================================
@@ -5866,8 +5868,8 @@
         entitlementId: 'family_pass',
         days: 365,
         trialDays: 7,
-        twd: 2190,
-        usd: 69.99,
+        twd: 1890,
+        usd: 59.99,
         titleTw: 'KAIquest Family Pass 全家桶',
         titleEn: 'KAIquest Family Pass',
         unitTw: '/ 年',
@@ -6343,8 +6345,8 @@
       setTxt('tierPriceFamily', formatLocalPrice(PAYWALL_PLANS.family_annual, famDisc, currentPaywallLocale));
       setTxt('tierUnitFamily', isEn ? '/ yr' : '/ 年');
       setTxt('tierSubFamily', isEn
-        ? (famDisc ? `${famDisc}% OFF 1st yr (was $69.99) · 7-day trial` : '$5.83/mo · 7-day free trial')
-        : (famDisc ? `首年 ${formatTwDiscount(famDisc)} 折（原價 NT$2,190）· 含 7 天試用` : '平均 NT$6/天 · 含 7 天免費試用'));
+        ? (famDisc ? `${famDisc}% OFF 1st yr (was $59.99) · 7-day trial` : '🔒 $4.99/mo · Founder Lock · 7-day trial')
+        : (famDisc ? `首年 ${formatTwDiscount(famDisc)} 折（創始價 NT$1,890）· 含 7 天試用` : '🔒 創始價終身鎖定 · 平均 NT$5.2/天 · 7 天試用'));
       setHtml('tierPerksFamily', isEn
         ? `<li>✅ Unlocks <strong>KaiSpeak</strong> + <strong>KaiDance</strong></li>
            <li>✅ Up to <strong>5 kids</strong> · Cross iOS & Android</li>
@@ -6799,7 +6801,7 @@
     function contactVipSales() {
       const mailTo = 'honga.ggai@gmail.com';
       const mailSubject = encodeURIComponent('KAIquest Family Pass / KaiSpeak VIP 諮詢');
-      const mailBody = encodeURIComponent(`您好！我想了解並訂閱 KaiQuest Family Pass 全家桶（NT$2,190/年）或 KaiSpeak 單品年費 VIP（NT$1,590/年）：\n\n- 當前裝置：${navigator.userAgent.slice(0, 70)}\n- 諮詢時間：${new Date().toLocaleString()}`);
+      const mailBody = encodeURIComponent(`您好！我想了解並訂閱 KaiQuest Family Pass 創始早鳥鎖價（NT$1,890/年，原價 NT$3,290）或 KaiSpeak 單品年費 VIP（NT$1,590/年）：\n\n- 當前裝置：${navigator.userAgent.slice(0, 70)}\n- 諮詢時間：${new Date().toLocaleString()}`);
       
       try {
         window.open(`mailto:${mailTo}?subject=${mailSubject}&body=${mailBody}`, '_blank');
