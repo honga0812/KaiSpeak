@@ -10,8 +10,8 @@
     // Automatic cache busting for GitHub Pages CDN
     (function() {
       try {
-        const KAI_BUILD_CHANNEL = "BETA";
-        const LATEST_VER = "B.26.12.14.01";
+        const KAI_BUILD_CHANNEL = "APPSTORE_PROD";
+        const LATEST_VER = "A.26.12.14.01";
         const urlParams = new URLSearchParams(window.location.search);
         if (urlParams.get("v") !== LATEST_VER) {
           urlParams.set("v", LATEST_VER);
@@ -430,6 +430,24 @@
       }
     }
   </style>
+
+  <!-- KAI_APPSTORE_PROD_LOCKDOWN_CSS -->
+  <style id="kai-appstore-lockdown-css">
+    .dev-simulate-btn,
+    [onclick*="openAdminCenterModal"],
+    [onclick*="simulateQuestEval"],
+    [onclick*="simulateMissedDays"],
+    [onclick*="simulateEnergy"],
+    [onclick*="addTestEnergy"],
+    #adminCenterModal,
+    #btnToggleLogAdminMode,
+    #geminiApiKeyInput {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+  </style>
+
 </head>
 <body class="min-h-screen text-slate-800 flex flex-col items-center p-2 sm:p-3 md:p-4 pb-20 overflow-x-hidden w-full max-w-full">
   <!-- ======================================================== -->
@@ -476,8 +494,8 @@
               <span>奇妙星語言</span>
             </span>
             <div class="mt-2 flex items-center">
-              <span class="text-[10px] font-black font-mono px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider inline-flex items-center" title="版本 B.26.12.14.01（KaiQuest Unified Family Pass）">
-                B.26.12.14.01
+              <span class="text-[10px] font-black font-mono px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider inline-flex items-center" title="版本 A.26.12.14.01（KaiQuest Unified Family Pass）">
+                A.26.12.14.01
               </span>
             </div>
           </div>
@@ -725,7 +743,7 @@
               <span class="hidden sm:inline text-[9px] text-amber-500">✨</span>
               <span>奇妙星語言</span>
             </span>
-            <span class="hidden sm:inline-block text-[9px] font-black font-mono px-1.5 py-0.2 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider" title="版本 B.26.12.14.01（KaiQuest Unified Family Pass）">B.26.12.14.01</span>
+            <span class="hidden sm:inline-block text-[9px] font-black font-mono px-1.5 py-0.2 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider" title="版本 A.26.12.14.01（KaiQuest Unified Family Pass）">A.26.12.14.01</span>
           </div>
           <!-- Mini Unlocked Badges Ribbon below Logo -->
           <div id="logoHonorBadgesBar" onclick="event.stopPropagation(); openHonorHallModal();" class="mt-1 cursor-pointer hidden sm:flex items-center gap-0.5 bg-amber-50/90 hover:bg-amber-100 border border-amber-300/80 rounded-full px-1.5 py-0.2 transition shadow-2xs group-hover:border-amber-400 max-w-[130px] truncate" title="點擊開啟「榮譽殿堂」查看全部獎盃與寶藏">
@@ -5200,7 +5218,7 @@
   <!-- JAVASCRIPT APPLICATION CORE LOGIC                        -->
   <!-- ======================================================== -->
   <script>
-    const APP_VERSION = "B.26.12.14.01";
+    const APP_VERSION = "A.26.12.14.01";
     console.log("%c KaiSpeak " + APP_VERSION + " Active ", "background: #4F46E5; color: #fff; font-weight: bold; border-radius: 4px; padding: 2px 8px; font-size: 12px;");
 
     // ========================================================
@@ -26927,6 +26945,70 @@ ${existingSnippet || "無"}
 
     </div>
   </div>
+
+
+  <!-- KAI_APPSTORE_PROD_LOCKDOWN_JS -->
+  <script id="kai-appstore-lockdown-js">
+    (function () {
+      if (typeof window === 'undefined') return;
+      window.KAI_BUILD_CHANNEL = 'APPSTORE_PROD';
+      var noop = function () { return false; };
+      function lockAllDevHooks() {
+        try {
+          var selectors = [
+            '.dev-simulate-btn',
+            '[onclick*="openAdminCenterModal"]',
+            '[onclick*="simulateQuestEval"]',
+            '[onclick*="simulateMissedDays"]',
+            '#adminCenterModal',
+            '#btnToggleLogAdminMode'
+          ];
+          selectors.forEach(function (sel) {
+            document.querySelectorAll(sel).forEach(function (el) { el.remove(); });
+          });
+          document.querySelectorAll('button').forEach(function (btn) {
+            var txt = (btn.textContent || '').trim();
+            if (txt.indexOf('模擬獲得 50 能量') !== -1 || txt.indexOf('管理員登入後台') !== -1 || txt.indexOf('模擬通關') !== -1) {
+              btn.remove();
+            }
+          });
+          document.querySelectorAll('div, span').forEach(function (el) {
+            if (el.children.length === 0 && (el.textContent || '').trim() === '模擬測試：' && el.parentElement) {
+              el.parentElement.remove();
+            }
+          });
+        } catch (e) {}
+        window.openAdminCenterModal = noop;
+        window.simulateQuestEval = noop;
+        window.simulateMissedDays = noop;
+        window.toggleLogAdminMode = noop;
+        if (window.SkyscraperGameEngine) {
+          window.SkyscraperGameEngine.simulatePassCurrentFloor = noop;
+          window.SkyscraperGameEngine.simulatePassAllFloors = noop;
+        }
+        if (window.BeastGameEngine) {
+          window.BeastGameEngine.simulateAdvanceStage = noop;
+          window.BeastGameEngine.simulateFinalAwakening = noop;
+        }
+        if (window.CandyMazeGameEngine) {
+          window.CandyMazeGameEngine.simulatePassCurrentZone = noop;
+        }
+        if (window.AtlantisBossGameEngine) {
+          window.AtlantisBossGameEngine.simulatePassInterview = noop;
+          window.AtlantisBossGameEngine.simulatePassBoss = noop;
+        }
+        if (window.MeteorGameEngine) {
+          window.MeteorGameEngine.simulatePassCurrentStage = noop;
+        }
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', lockAllDevHooks);
+      } else {
+        lockAllDevHooks();
+      }
+      window.addEventListener('load', lockAllDevHooks);
+    })();
+  </script>
 
 </body>
 </html>
