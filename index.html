@@ -11,7 +11,7 @@
     (function() {
       try {
         const KAI_BUILD_CHANNEL = "APPSTORE_PROD";
-        const LATEST_VER = "A.26.12.14.02";
+        const LATEST_VER = "A.26.12.14.03";
         const urlParams = new URLSearchParams(window.location.search);
         if (urlParams.get("v") !== LATEST_VER) {
           urlParams.set("v", LATEST_VER);
@@ -494,8 +494,8 @@
               <span>奇妙星語言</span>
             </span>
             <div class="mt-2 flex items-center">
-              <span class="text-[10px] font-black font-mono px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider inline-flex items-center" title="版本 A.26.12.14.02（KaiQuest Unified Family Pass）">
-                A.26.12.14.02
+              <span class="text-[10px] font-black font-mono px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider inline-flex items-center" title="版本 A.26.12.14.03（KaiQuest Unified Family Pass）">
+                A.26.12.14.03
               </span>
             </div>
           </div>
@@ -743,7 +743,7 @@
               <span class="hidden sm:inline text-[9px] text-amber-500">✨</span>
               <span>奇妙星語言</span>
             </span>
-            <span class="hidden sm:inline-block text-[9px] font-black font-mono px-1.5 py-0.2 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider" title="版本 A.26.12.14.02（KaiQuest Unified Family Pass）">A.26.12.14.02</span>
+            <span class="hidden sm:inline-block text-[9px] font-black font-mono px-1.5 py-0.2 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider" title="版本 A.26.12.14.03（KaiQuest Unified Family Pass）">A.26.12.14.03</span>
           </div>
           <!-- Mini Unlocked Badges Ribbon below Logo -->
           <div id="logoHonorBadgesBar" onclick="event.stopPropagation(); openHonorHallModal();" class="mt-1 cursor-pointer hidden sm:flex items-center gap-0.5 bg-amber-50/90 hover:bg-amber-100 border border-amber-300/80 rounded-full px-1.5 py-0.2 transition shadow-2xs group-hover:border-amber-400 max-w-[130px] truncate" title="點擊開啟「榮譽殿堂」查看全部獎盃與寶藏">
@@ -5218,7 +5218,7 @@
   <!-- JAVASCRIPT APPLICATION CORE LOGIC                        -->
   <!-- ======================================================== -->
   <script>
-    const APP_VERSION = "A.26.12.14.02";
+    const APP_VERSION = "A.26.12.14.03";
     console.log("%c KaiSpeak " + APP_VERSION + " Active ", "background: #4F46E5; color: #fff; font-weight: bold; border-radius: 4px; padding: 2px 8px; font-size: 12px;");
 
     // ========================================================
@@ -11549,43 +11549,37 @@
       const card = currentQuestCard();
       if (!card) return "";
 
-      // AI-generated cards: return "" so playQuestDemoAudio speaks synchronously via KaiSpeechEngine inside the user gesture
+      // AI-generated cards or legacy pcm_s16be .m4a files: return "" so playQuestDemoAudio speaks synchronously via KaiSpeechEngine
       if (isAiSyntheticCard(card)) {
         return "";
       }
 
+      let candidate = "";
       if (questSubStep === 0) {
-        // Step 0: Single Word or Phrase
-        // Priority 1: Instant Preloaded Memory Blob URL
-        if (card.audioBlobUrl) return card.audioBlobUrl;
-        if (card.audioWord && typeof card.audioWord === 'string' && !card.audioWord.includes('undefined') && !card.audioWord.includes('/api/tts')) {
-          return card.audioWord;
+        if (card.audioWord && typeof card.audioWord === 'string' && !card.audioWord.includes('undefined') && !card.audioWord.includes('/api/tts') && !card.audioWord.startsWith('blob:')) {
+          candidate = card.audioWord;
+        } else if (card.audioWordCanonical && typeof card.audioWordCanonical === 'string' && !card.audioWordCanonical.includes('undefined') && !card.audioWordCanonical.startsWith('blob:')) {
+          candidate = card.audioWordCanonical;
+        } else if (!(card.isPhrase || (typeof card.id === 'string' && (card.id.includes('_') || card.id.includes(' '))))) {
+          candidate = `audio/word_${card.id}.m4a`;
         }
-        if (card.audioWordCanonical && typeof card.audioWordCanonical === 'string' && !card.audioWordCanonical.includes('undefined')) {
-          return card.audioWordCanonical;
-        }
-        // If newly generated and no blob, return empty string so playQuestDemoAudio triggers KaiSpeechEngine.speak synchronously!
-        if (card.isNewlyGenerated || card.isPhrase || (typeof card.id === 'string' && (card.id.startsWith('cust_') || card.id.startsWith('gen_') || card.id.includes('_') || card.id.includes(' ')))) {
-          return "";
-        }
-        return `audio/word_${card.id}.m4a`;
       } else {
-        // Step 1 or 2: Graded Sentences
         const sentItem = (card._dailySentences && card._dailySentences[questSubStep - 1]);
         if (sentItem) {
-          if (sentItem.audioBlobUrl) return sentItem.audioBlobUrl;
-          if (sentItem.audioSrc && typeof sentItem.audioSrc === 'string' && !sentItem.audioSrc.includes('undefined') && !sentItem.audioSrc.includes('/api/tts')) {
-            return sentItem.audioSrc;
-          }
-          if (sentItem.audioSrcCanonical && typeof sentItem.audioSrcCanonical === 'string' && !sentItem.audioSrcCanonical.includes('undefined')) {
-            return sentItem.audioSrcCanonical;
+          if (sentItem.audioSrc && typeof sentItem.audioSrc === 'string' && !sentItem.audioSrc.includes('undefined') && !sentItem.audioSrc.includes('/api/tts') && !sentItem.audioSrc.startsWith('blob:')) {
+            candidate = sentItem.audioSrc;
+          } else if (sentItem.audioSrcCanonical && typeof sentItem.audioSrcCanonical === 'string' && !sentItem.audioSrcCanonical.includes('undefined') && !sentItem.audioSrcCanonical.startsWith('blob:')) {
+            candidate = sentItem.audioSrcCanonical;
           }
         }
-        if (card.isNewlyGenerated || card.isPhrase || (typeof card.id === 'string' && (card.id.startsWith('cust_') || card.id.startsWith('gen_') || card.id.includes('_') || card.id.includes(' ')))) {
-          return "";
+        if (!candidate && !(card.isPhrase || (typeof card.id === 'string' && (card.id.includes('_') || card.id.includes(' '))))) {
+          candidate = `audio/sentence_${card.id}_0_0.m4a`;
         }
-        return `audio/sentence_${card.id}_0_0.m4a`;
       }
+      if (!candidate || KaiSpeechEngine.shouldBypassLegacyM4a(candidate)) {
+        return "";
+      }
+      return candidate;
     }
 
     let currentDemoAudioPlayId = 0;
@@ -11637,7 +11631,7 @@
           return;
         }
 
-        KaiSpeechEngine.speak(targetText, 0.92, finish);
+        KaiSpeechEngine.speak(targetText, 0.90, finish, { role: 'teacher' });
       };
 
       if (!audioSrc) {
@@ -12719,8 +12713,8 @@
         audioPath = `audio/sentence_${card.id}_${scIdx}_0.m4a`;
       }
 
-      // AI-generated cards (or invalid/blob paths): speak synchronously inside the click gesture so iOS/Safari never silences it
-      if (isAiSyntheticCard(card) || !audioPath || audioPath.startsWith('blob:') || audioPath.includes('/api/tts')) {
+      // AI-generated cards or legacy pcm_s16be .m4a files: speak synchronously inside click gesture
+      if (isAiSyntheticCard(card) || KaiSpeechEngine.shouldBypassLegacyM4a(audioPath)) {
         KaiSpeechEngine.speak(targetText, 0.90, finish, { role: 'teacher', pitch: 1.0 });
         return;
       }
@@ -12771,6 +12765,10 @@
         return;
       }
       let audioPath = `audio/sentence_${cardId}_${scIdx}_0.m4a`;
+      if (KaiSpeechEngine.shouldBypassLegacyM4a(audioPath)) {
+        KaiSpeechEngine.speak(text, 0.90, null, { role: 'teacher', pitch: 1.0 });
+        return;
+      }
 
       let fallbackDone = false;
       const doFallback = () => {
@@ -20951,7 +20949,7 @@ JSON Schema:
         if (onEndCb) onEndCb();
         return;
       }
-      KaiSpeechEngine.speak(text, 0.92, onEndCb);
+      KaiSpeechEngine.speak(text, 0.90, onEndCb, { role: 'teacher' });
     }
 
     // ========================================================
@@ -25006,10 +25004,28 @@ JSON Schema:
     const KaiSpeechEngine = {
       preferredVoice: null,
       preferredKaiVoice: null,
+      voiceCast: {},
       activeUtterance: null,
       singletonPlayer: null,
       heartbeatTimer: null,
       watchdogTimer: null,
+
+      ROLE_PROFILES: {
+        teacher: { pitch: 1.00, rate: 0.90, prefs: ['samantha', 'karen', 'allison', 'serena', 'google us english', 'ava', 'victoria'] },
+        mom:     { pitch: 1.05, rate: 0.92, prefs: ['ava', 'victoria', 'aria', 'jenny', 'zoe', 'samantha', 'karen'] },
+        dad:     { pitch: 0.90, rate: 0.91, prefs: ['evan', 'nathan', 'alex', 'aaron', 'daniel', 'guy', 'david', 'google uk english male'] },
+        grandpa: { pitch: 0.78, rate: 0.83, prefs: ['arthur', 'oliver', 'gordon', 'daniel', 'alex', 'david', 'guy'] },
+        grandma: { pitch: 0.92, rate: 0.84, prefs: ['moira', 'tessa', 'kate', 'martha', 'fiona', 'susan', 'serena'] },
+        kai:     { pitch: 1.18, rate: 0.96, prefs: ['nicky', 'zoe', 'flo', 'ana', 'eddy', 'samantha', 'ava'] }
+      },
+
+      shouldBypassLegacyM4a(audioUrl) {
+        if (!audioUrl || typeof audioUrl !== 'string') return true;
+        if (audioUrl.startsWith('blob:') || audioUrl.includes('/api/tts')) return true;
+        // Phrase audio (audio/phrases/*.m4a) is AAC; legacy word_*.m4a / sentence_*.m4a / audio/words/* / audio/sentences/* are pcm_s16be (fails in Chrome)
+        if (audioUrl.endsWith('.m4a') && !audioUrl.includes('audio/phrases/')) return true;
+        return false;
+      },
 
       pickVoice() {
         try {
@@ -25017,77 +25033,60 @@ JSON Schema:
           const voices = window.speechSynthesis.getVoices();
           if (!voices || voices.length === 0) return;
 
-          // ABSOLUTE BLACKLIST: Purge all 1991 retro Apple novelty synthetic robotic sound effects!
           const NOVELTY_ROBOT_NAMES = [
             'junior', 'fred', 'albert', 'ralph', 'zarvox', 'trinoids', 'whisper',
             'bad news', 'bahh', 'bells', 'boing', 'bubbles', 'cellos', 'deranged',
-            'good news', 'hysterical', 'pipe organ', 'wobble', 'jester', 'organ', 'superstar'
+            'good news', 'hysterical', 'pipe organ', 'wobble', 'jester', 'organ', 'superstar',
+            'eloquence', 'reed', 'rocko', 'sandy', 'shelley', 'grandma', 'grandpa'
           ];
+          const NATURAL_KEYWORDS = ['premium', 'enhanced', 'natural', 'siri', 'neural', 'google us english', 'google uk english'];
 
-          const isSafeHumanVoice = (vo) => {
+          const safeEn = voices.filter(vo => {
             if (!vo || !vo.name) return false;
             const n = vo.name.toLowerCase();
-            return !NOVELTY_ROBOT_NAMES.some(r => n.includes(r));
+            if (NOVELTY_ROBOT_NAMES.some(r => n.includes(r))) return false;
+            return !vo.lang || vo.lang.toLowerCase().startsWith('en');
+          });
+          if (safeEn.length === 0) return;
+
+          const scoreVoice = (vo) => {
+            const n = vo.name.toLowerCase();
+            let s = 0;
+            NATURAL_KEYWORDS.forEach((kw, idx) => { if (n.includes(kw)) s += 100 - idx * 5; });
+            if (vo.lang && vo.lang.toLowerCase().includes('us')) s += 10;
+            if (!vo.localService) s += 5;
+            return s;
           };
+          const ranked = [...safeEn].sort((a, b) => scoreVoice(b) - scoreVoice(a));
 
-          const safeVoices = voices.filter(isSafeHumanVoice);
-          if (safeVoices.length === 0) return;
-
-          // 2. ADULT MALE VOICES: STRICTLY BANNED FOR KAI! (Kai is a 5-year-old child, NEVER a mature adult man!)
-          const ADULT_MALE_NAMES = [
-            'alex', 'daniel', 'oliver', 'ralph', 'tom', 'bruce', 'david', 'george', 
-            'guy', 'rishi', 'aman', 'lee', 'nathan', 'aaron', 'liam', 'evan', 'jack'
-          ];
-
-          // 1. High priority for Kai (5-year-old child / boy):
-          const trueChildNames = ['flo', 'eddy', 'rocko', 'sandy', 'shelley', 'ana', 'maia', 'child', 'kid', 'boy'];
-          let foundKai = null;
-          for (const name of trueChildNames) {
-            const kv = safeVoices.find(vo => vo.name.toLowerCase().includes(name) && (!vo.lang || vo.lang.startsWith('en')));
-            if (kv) {
-              foundKai = kv;
-              break;
+          const cast = {};
+          const usedNames = new Set();
+          const roleOrder = ['teacher', 'mom', 'dad', 'grandpa', 'grandma', 'kai'];
+          roleOrder.forEach(role => {
+            const prof = this.ROLE_PROFILES[role];
+            let chosen = null;
+            for (const kw of prof.prefs) {
+              chosen = ranked.find(v => !usedNames.has(v.name) && v.name.toLowerCase().includes(kw));
+              if (chosen) break;
             }
-          }
-
-          if (!foundKai) {
-            const friendlyFemaleNames = ['samantha', 'ava', 'allison', 'karen', 'jenny', 'victoria', 'serena', 'susan', 'kate', 'zoe', 'zira', 'aria', 'natasha'];
-            for (const name of friendlyFemaleNames) {
-              const kv = safeVoices.find(vo => vo.name.toLowerCase().includes(name) && (!vo.lang || vo.lang.startsWith('en')));
-              if (kv) {
-                foundKai = kv;
-                break;
+            if (!chosen) {
+              for (const kw of prof.prefs) {
+                chosen = ranked.find(v => v.name.toLowerCase().includes(kw));
+                if (chosen) break;
               }
             }
-          }
-
-          if (!foundKai) {
-            foundKai = safeVoices.find(vo => {
-              const n = vo.name.toLowerCase();
-              return !ADULT_MALE_NAMES.some(m => n.includes(m)) && (!vo.lang || vo.lang.startsWith('en'));
-            });
-          }
-
-          if (foundKai) {
-            this.preferredKaiVoice = foundKai;
-          }
-
-          // 2. Standard Adult English Teacher voice (Samantha / Ava / Alex / Natural)
-          const teacherNames = ['samantha', 'ava', 'allison', 'alex', 'daniel', 'karen', 'serena', 'oliver', 'victoria', 'google us english', 'microsoft zira'];
-          let foundTeacher = null;
-          for (const name of teacherNames) {
-            const tv = safeVoices.find(vo => vo.name.toLowerCase().includes(name) && (!vo.lang || vo.lang.startsWith('en')));
-            if (tv) {
-              foundTeacher = tv;
-              break;
+            if (!chosen) {
+              chosen = ranked.find(v => !usedNames.has(v.name)) || ranked[0];
             }
-          }
-          if (!foundTeacher) {
-            foundTeacher = safeVoices.find(vo => !vo.lang || vo.lang.startsWith('en') || vo.lang.includes('US') || vo.lang.includes('GB'));
-          }
-          if (foundTeacher) {
-            this.preferredVoice = foundTeacher;
-          }
+            if (chosen) {
+              cast[role] = chosen;
+              usedNames.add(chosen.name);
+            }
+          });
+
+          this.voiceCast = cast;
+          this.preferredVoice = cast.teacher || ranked[0];
+          this.preferredKaiVoice = cast.kai || ranked[0];
         } catch(e) {}
       },
 
@@ -25134,11 +25133,19 @@ JSON Schema:
           } catch(e){}
         }
 
-        const role = (options && options.role) ? options.role : 'kai';
-        const isKai = role === 'kai' || role === 'kid';
-        const targetPitch = (options && options.pitch !== undefined) ? options.pitch : (isKai ? 1.45 : (role === 'dad' ? 0.92 : 1.0));
-        const effectiveRate = isKai ? Math.max(1.02, rate) : rate;
-        const cleanText = text.trim();
+        const role = (options && options.role && this.ROLE_PROFILES[options.role]) ? options.role : 'teacher';
+        const prof = this.ROLE_PROFILES[role];
+        const targetPitch = (options && options.pitch !== undefined) ? options.pitch : prof.pitch;
+        const effectiveRate = rate !== undefined && rate !== 0.90 ? rate : prof.rate;
+        const cleanText = text
+          .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')
+          .replace(/[*_#`~]+/g, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+        if (!cleanText) {
+          if (onEndCallback) onEndCallback();
+          return;
+        }
 
         // 1. Direct Zero-Latency Synchronous Web Speech API
         if ('speechSynthesis' in window) {
@@ -25147,8 +25154,8 @@ JSON Schema:
               try { window.speechSynthesis.resume(); } catch(e){}
             }
 
-            // Live voice pick if unassigned
-            if (!this.preferredKaiVoice || !this.preferredVoice) {
+            // Live voice cast build if unassigned
+            if (!this.voiceCast || !this.voiceCast[role]) {
               this.pickVoice();
             }
 
@@ -25157,28 +25164,7 @@ JSON Schema:
             u.rate = effectiveRate;
             u.pitch = targetPitch;
 
-            // Dynamic live voice assignment (Ensures strict English voice, avoids Chinese fallback)
-            const liveVoices = window.speechSynthesis.getVoices() || [];
-            const englishVoices = liveVoices.filter(v => v.lang && (v.lang.startsWith('en') || v.lang.includes('US') || v.lang.includes('GB')));
-
-            let chosenVoice = null;
-            if (isKai) {
-              chosenVoice = this.preferredKaiVoice || englishVoices.find(v => {
-                const n = v.name.toLowerCase();
-                return n.includes('samantha') || n.includes('ava') || n.includes('nicky') || n.includes('flo') || n.includes('eddy') || n.includes('karen') || n.includes('jenny');
-              }) || this.preferredVoice || englishVoices[0];
-            } else if (role === 'dad') {
-              chosenVoice = englishVoices.find(v => {
-                const n = v.name.toLowerCase();
-                return n.includes('alex') || n.includes('daniel') || n.includes('guy') || n.includes('david');
-              }) || this.preferredVoice || englishVoices[0];
-            } else {
-              chosenVoice = this.preferredVoice || englishVoices.find(v => {
-                const n = v.name.toLowerCase();
-                return n.includes('samantha') || n.includes('ava') || n.includes('alex');
-              }) || englishVoices[0];
-            }
-
+            const chosenVoice = (this.voiceCast && this.voiceCast[role]) || this.preferredVoice || null;
             if (chosenVoice) {
               u.voice = chosenVoice;
             }
@@ -25318,7 +25304,7 @@ JSON Schema:
       const cleanFallback = (fallbackText || '').trim();
 
       // If valid preloaded Blob URL or local file: play directly!
-      if (audioUrl && (audioUrl.startsWith('blob:') || audioUrl.startsWith('audio/'))) {
+      if (!KaiSpeechEngine.shouldBypassLegacyM4a(audioUrl)) {
         const a = new Audio(audioUrl);
         let hasStarted = false;
         let fallbackDone = false;
@@ -25385,11 +25371,11 @@ JSON Schema:
         }
       }
 
-      // 2. Check if matches pre-recorded studio audio in MASTER_VOCAB (EXCLUDING newly generated / synthetic items)
+      // 2. Check if matches pre-recorded playable studio audio in MASTER_VOCAB (skipping AI synthetic & legacy pcm_s16be .m4a)
       const matched = MASTER_VOCAB.find(v => v.word.toLowerCase() === cleanWord.toLowerCase());
       if (matched && !matched.isNewlyGenerated) {
         const audioPath = matched.audioWordCanonical || matched.audioWord;
-        if (audioPath && !audioPath.startsWith('/api/') && !audioPath.includes('/api/tts') && !audioPath.startsWith('blob:')) {
+        if (!KaiSpeechEngine.shouldBypassLegacyM4a(audioPath)) {
           playAudioFile(audioPath, cleanWord, { role: 'teacher', pitch: 1.0, rate: 0.88 });
           return;
         }
@@ -25404,16 +25390,25 @@ JSON Schema:
       playStudioWordAudio(cleanWord, el);
     }
 
+    function resolveSpeakerRole(turn) {
+      if (!turn) return 'teacher';
+      const s = ((turn.speaker || '') + ' ' + (turn.speakerLabel || '')).toLowerCase();
+      if (s.includes('grandpa') || s.includes('grandfather') || s.includes('阿公') || s.includes('爺爺') || s.includes('外公')) return 'grandpa';
+      if (s.includes('grandma') || s.includes('grandmother') || s.includes('阿嬤') || s.includes('奶奶') || s.includes('外婆')) return 'grandma';
+      if (s.includes('dad') || s.includes('father') || s.includes('爸爸') || s.includes('爸')) return 'dad';
+      if (s.includes('mom') || s.includes('mother') || s.includes('媽媽') || s.includes('媽')) return 'mom';
+      if (s.includes('teacher') || s.includes('導師') || s.includes('老師') || s.includes('miss') || s.includes('ms.') || s.includes('mr.')) return 'teacher';
+      if (s.includes('kai') || s.includes('kid') || s.includes('child') || s.includes('小凱') || s.includes('小朋友') || s.includes('小孩')) return 'kai';
+      return 'teacher';
+    }
+
     function playDialogueLine(lineIdx) {
       if (!currentPlannedPlan || !currentPlannedPlan.dialogue) return;
       const turn = currentPlannedPlan.dialogue[lineIdx];
       if (!turn) return;
 
       highlightDialogueBubble(lineIdx);
-      const isKaiTurn = (turn.speaker || '').toLowerCase().includes('kai');
-      const isDadTurn = (turn.speaker || '').toLowerCase().includes('dad') || (turn.speakerLabel || '').includes('爸');
-      const isMomTurn = (turn.speaker || '').toLowerCase().includes('mom') || (turn.speakerLabel || '').includes('媽');
-      const role = isKaiTurn ? 'kai' : (isDadTurn ? 'dad' : (isMomTurn ? 'mom' : 'teacher'));
+      const role = resolveSpeakerRole(turn);
 
       const finishCb = () => {
         unhighlightDialogueBubble(lineIdx);
@@ -25483,10 +25478,7 @@ JSON Schema:
       const turn = currentPlannedPlan.dialogue[idx];
 
       highlightDialogueBubble(idx);
-      const isKaiTurn = (turn.speaker || '').toLowerCase().includes('kai');
-      const isDadTurn = (turn.speaker || '').toLowerCase().includes('dad') || (turn.speakerLabel || '').includes('爸');
-      const isMomTurn = (turn.speaker || '').toLowerCase().includes('mom') || (turn.speakerLabel || '').includes('媽');
-      const role = isKaiTurn ? 'kai' : (isDadTurn ? 'dad' : (isMomTurn ? 'mom' : 'teacher'));
+      const role = resolveSpeakerRole(turn);
 
       const onTurnFinished = () => {
         unhighlightDialogueBubble(idx);
@@ -26541,10 +26533,7 @@ ${existingSnippet || "無"}
       if (!turn) return;
 
       highlightUnitDialogueBubble(lineIdx);
-      const isKaiTurn = (turn.speaker || '').toLowerCase().includes('kai');
-      const isDadTurn = (turn.speaker || '').toLowerCase().includes('dad') || (turn.speakerLabel || '').includes('爸');
-      const isMomTurn = (turn.speaker || '').toLowerCase().includes('mom') || (turn.speakerLabel || '').includes('媽');
-      const role = isKaiTurn ? 'kai' : (isDadTurn ? 'dad' : (isMomTurn ? 'mom' : 'teacher'));
+      const role = resolveSpeakerRole(turn);
 
       const effectiveRate = unitDialogueSpeechRate === 1.0 ? 0.92 : 0.82;
       const finishCb = () => {
@@ -26610,10 +26599,7 @@ ${existingSnippet || "無"}
       const turn = currentPlannedPlan.dialogue[idx];
 
       highlightUnitDialogueBubble(idx);
-      const isKaiTurn = (turn.speaker || '').toLowerCase().includes('kai');
-      const isDadTurn = (turn.speaker || '').toLowerCase().includes('dad') || (turn.speakerLabel || '').includes('爸');
-      const isMomTurn = (turn.speaker || '').toLowerCase().includes('mom') || (turn.speakerLabel || '').includes('媽');
-      const role = isKaiTurn ? 'kai' : (isDadTurn ? 'dad' : (isMomTurn ? 'mom' : 'teacher'));
+      const role = resolveSpeakerRole(turn);
 
       const effectiveRate = unitDialogueSpeechRate === 1.0 ? 0.92 : 0.82;
       const onTurnFinished = () => {
