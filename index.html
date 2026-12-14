@@ -11,7 +11,7 @@
     (function() {
       try {
         const KAI_BUILD_CHANNEL = "BETA";
-        const LATEST_VER = "B.26.12.14.01";
+        const LATEST_VER = "B.26.12.14.02";
         const urlParams = new URLSearchParams(window.location.search);
         if (urlParams.get("v") !== LATEST_VER) {
           urlParams.set("v", LATEST_VER);
@@ -476,8 +476,8 @@
               <span>奇妙星語言</span>
             </span>
             <div class="mt-2 flex items-center">
-              <span class="text-[10px] font-black font-mono px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider inline-flex items-center" title="版本 B.26.12.14.01（KaiQuest Unified Family Pass）">
-                B.26.12.14.01
+              <span class="text-[10px] font-black font-mono px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider inline-flex items-center" title="版本 B.26.12.14.02（KaiQuest Unified Family Pass）">
+                B.26.12.14.02
               </span>
             </div>
           </div>
@@ -725,7 +725,7 @@
               <span class="hidden sm:inline text-[9px] text-amber-500">✨</span>
               <span>奇妙星語言</span>
             </span>
-            <span class="hidden sm:inline-block text-[9px] font-black font-mono px-1.5 py-0.2 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider" title="版本 B.26.12.14.01（KaiQuest Unified Family Pass）">B.26.12.14.01</span>
+            <span class="hidden sm:inline-block text-[9px] font-black font-mono px-1.5 py-0.2 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider" title="版本 B.26.12.14.02（KaiQuest Unified Family Pass）">B.26.12.14.02</span>
           </div>
           <!-- Mini Unlocked Badges Ribbon below Logo -->
           <div id="logoHonorBadgesBar" onclick="event.stopPropagation(); openHonorHallModal();" class="mt-1 cursor-pointer hidden sm:flex items-center gap-0.5 bg-amber-50/90 hover:bg-amber-100 border border-amber-300/80 rounded-full px-1.5 py-0.2 transition shadow-2xs group-hover:border-amber-400 max-w-[130px] truncate" title="點擊開啟「榮譽殿堂」查看全部獎盃與寶藏">
@@ -5200,7 +5200,7 @@
   <!-- JAVASCRIPT APPLICATION CORE LOGIC                        -->
   <!-- ======================================================== -->
   <script>
-    const APP_VERSION = "B.26.12.14.01";
+    const APP_VERSION = "B.26.12.14.02";
     console.log("%c KaiSpeak " + APP_VERSION + " Active ", "background: #4F46E5; color: #fff; font-weight: bold; border-radius: 4px; padding: 2px 8px; font-size: 12px;");
 
     // ========================================================
@@ -5466,6 +5466,14 @@
             if (!existingWords.has(item.word.toLowerCase())) {
               item.isNewlyGenerated = true;
               item.category = normalizeCategory(item.category);
+              if (item.audioBlobUrl) delete item.audioBlobUrl;
+              if (item.audioWord && (item.audioWord.startsWith('blob:') || item.audioWord.includes('/api/tts'))) item.audioWord = '';
+              if (Array.isArray(item.gradedSentences)) {
+                item.gradedSentences.forEach(gs => {
+                  if (gs && gs.audioBlobUrl) delete gs.audioBlobUrl;
+                  if (gs && gs.audioSrc && (gs.audioSrc.startsWith('blob:') || gs.audioSrc.includes('/api/tts'))) gs.audioSrc = '';
+                });
+              }
               MASTER_VOCAB.push(item);
               existingWords.add(item.word.toLowerCase());
             }
@@ -9604,50 +9612,55 @@
         pIdx++;
       }
 
-      // --- 2. Guaranteed 8 Words: 4 New + 3 Weak + 1 Consolidate ---
-      const wNew = sortedWords.filter(w => !weakWordsSet.has(w.word) && !masteredWordsSet.has(w.word));
+      // --- 2. Guaranteed 8 Words: up to 2 unmastered AI-generated + New + Weak + Consolidate ---
+      const wAiNew = sortedWords.filter(w => w.isNewlyGenerated && !masteredWordsSet.has(w.word));
+      const wNew = sortedWords.filter(w => !w.isNewlyGenerated && !weakWordsSet.has(w.word) && !masteredWordsSet.has(w.word));
       const wWeak = sortedWords.filter(w => weakWordsSet.has(w.word) || w.role === 'review');
       const wCons = sortedWords.filter(w => masteredWordsSet.has(w.word) || w.role === 'consolidate');
 
-      const pickedWords = [
-        ...wNew.slice(0, 4),
-        ...wWeak.slice(0, 3),
-        ...wCons.slice(0, 1)
-      ];
+      const pickedWords = [];
+      const pushUniqueWord = (item) => {
+        if (item && !pickedWords.includes(item) && pickedWords.length < 8) pickedWords.push(item);
+      };
+      wAiNew.slice(0, 2).forEach(pushUniqueWord);
+      wNew.slice(0, Math.max(2, 4 - pickedWords.length)).forEach(pushUniqueWord);
+      wWeak.slice(0, 3).forEach(pushUniqueWord);
+      wCons.slice(0, 1).forEach(pushUniqueWord);
 
       // Backfill words to 8 if needed
       let wIdx = 0;
       while (pickedWords.length < 8 && wIdx < sortedWords.length) {
-        if (!pickedWords.includes(sortedWords[wIdx])) {
-          pickedWords.push(sortedWords[wIdx]);
-        }
+        pushUniqueWord(sortedWords[wIdx]);
         wIdx++;
       }
 
       // Combine to exactly 10 items (8 words + 2 phrases) and shuffle order
       const final10 = shuf([...pickedWords, ...pickedPhrases]);
 
-      // Assign 2 age-appropriate sentences according to adaptive level and streak!
+      // Assign 2 age-appropriate sentences (crash-proof for AI-generated cards)
       questQueue = final10.map(itemObj => {
-        const g = itemObj.gradedSentences;
+        const rawG = Array.isArray(itemObj.gradedSentences) && itemObj.gradedSentences.length > 0 ? itemObj.gradedSentences : [];
+        const fallbackMeaning = itemObj.meaning || itemObj.word;
+        const g0 = rawG[0] || { text: itemObj.sentence || `I like ${itemObj.word}.`, translation: fallbackMeaning, audioSrc: '' };
+        const g1 = rawG[1] || { text: `We use ${itemObj.word} every day.`, translation: `我們每天都會用到 ${itemObj.word}。`, audioSrc: '' };
+        const g2 = rawG[2] || g1;
+        const safeAudio = (src) => (itemObj.isNewlyGenerated || !src || src.startsWith('blob:') || src.includes('/api/tts')) ? '' : src;
+        const g = [g0, g1, g2];
         let picked = [];
         if (userLevel === 1 || userStreak < 5) {
-          // 初期入門 (連續天數 < 5 或初階)：嚴格鎖定 Level 1 + Level 2，絕不出現 Level 3 拓展句！
           picked = [
-            { text: g[0].text, translation: g[0].translation, level: 1, levelLabel: "簡單 · 初階短句", audioSrc: g[0].audioSrc },
-            { text: g[1].text, translation: g[1].translation, level: 2, levelLabel: "中等 · 生活日常", audioSrc: g[1].audioSrc }
+            { text: g[0].text, translation: g[0].translation || fallbackMeaning, level: 1, levelLabel: "簡單 · 初階短句", audioSrc: safeAudio(g[0].audioSrc) },
+            { text: g[1].text, translation: g[1].translation || fallbackMeaning, level: 2, levelLabel: "中等 · 生活日常", audioSrc: safeAudio(g[1].audioSrc) }
           ];
         } else if (userLevel === 2 || userStreak < 14) {
-          // 中期生活日常 (5 <= streak < 14)：Level 1 + Level 2 鞏固日常
           picked = [
-            { text: g[0].text, translation: g[0].translation, level: 1, levelLabel: "簡單 · 初階短句", audioSrc: g[0].audioSrc },
-            { text: g[1].text, translation: g[1].translation, level: 2, levelLabel: "中等 · 生活日常", audioSrc: g[1].audioSrc }
+            { text: g[0].text, translation: g[0].translation || fallbackMeaning, level: 1, levelLabel: "簡單 · 初階短句", audioSrc: safeAudio(g[0].audioSrc) },
+            { text: g[1].text, translation: g[1].translation || fallbackMeaning, level: 2, levelLabel: "中等 · 生活日常", audioSrc: safeAudio(g[1].audioSrc) }
           ];
         } else {
-          // 連續登錄 14+ 天且表現優異者：解鎖 Level 2 + Level 3 熟練挑戰！
           picked = [
-            { text: g[1].text, translation: g[1].translation, level: 2, levelLabel: "中等 · 生活日常", audioSrc: g[1].audioSrc },
-            { text: g[2].text, translation: g[2].translation, level: 3, levelLabel: "進階 · 熟練挑戰", audioSrc: g[2].audioSrc }
+            { text: g[1].text, translation: g[1].translation || fallbackMeaning, level: 2, levelLabel: "中等 · 生活日常", audioSrc: safeAudio(g[1].audioSrc) },
+            { text: g[2].text, translation: g[2].translation || fallbackMeaning, level: 3, levelLabel: "進階 · 熟練挑戰", audioSrc: safeAudio(g[2].audioSrc) }
           ];
         }
 
@@ -11507,9 +11520,21 @@
       });
     }
 
+    function isAiSyntheticCard(card) {
+      if (!card) return true;
+      if (card.isNewlyGenerated || card.isAiGenerated || card.category === 'ai_scenario') return true;
+      const cid = typeof card.id === 'string' ? card.id : '';
+      return cid.startsWith('cust_') || cid.startsWith('gen_') || cid.startsWith('ai_');
+    }
+
     function getQuestAudioSrc() {
       const card = currentQuestCard();
       if (!card) return "";
+
+      // AI-generated cards: return "" so playQuestDemoAudio speaks synchronously via KaiSpeechEngine inside the user gesture
+      if (isAiSyntheticCard(card)) {
+        return "";
+      }
 
       if (questSubStep === 0) {
         // Step 0: Single Word or Phrase
@@ -12676,6 +12701,12 @@
         audioPath = `audio/sentence_${card.id}_${scIdx}_0.m4a`;
       }
 
+      // AI-generated cards (or invalid/blob paths): speak synchronously inside the click gesture so iOS/Safari never silences it
+      if (isAiSyntheticCard(card) || !audioPath || audioPath.startsWith('blob:') || audioPath.includes('/api/tts')) {
+        KaiSpeechEngine.speak(targetText, 0.90, finish, { role: 'teacher', pitch: 1.0 });
+        return;
+      }
+
       let freeFallbackDone = false;
       const doFreeFallback = (reason) => {
         if (freeFallbackDone) return;
@@ -12716,14 +12747,12 @@
 
       const card = MASTER_VOCAB.find(c => c.id === cardId);
       const text = exactText || (card && card.scenarios && card.scenarios[scIdx] ? card.scenarios[scIdx].sentences[sentIdx] : "");
-      let audioPath = `audio/sentence_${cardId}_${scIdx}_0.m4a`;
-      if (card && card.audioBlobUrl) {
-        audioPath = card.audioBlobUrl;
-      } else if (!card || card.isNewlyGenerated || !text) {
-        // If newly generated and no blob, directly invoke bulletproof KaiSpeechEngine synchronously
-        KaiSpeechEngine.speak(text, 0.92, null, { role: 'teacher', pitch: 1.0 });
+      if (!text) return;
+      if (!card || isAiSyntheticCard(card)) {
+        KaiSpeechEngine.speak(text, 0.90, null, { role: 'teacher', pitch: 1.0 });
         return;
       }
+      let audioPath = `audio/sentence_${cardId}_${scIdx}_0.m4a`;
 
       let fallbackDone = false;
       const doFallback = () => {
@@ -25074,14 +25103,15 @@ JSON Schema:
           } catch(e){}
         }
 
+        let needCancelDelay = false;
         if ('speechSynthesis' in window) {
           try {
             if (window.speechSynthesis.paused) {
               window.speechSynthesis.resume();
             }
-            // CRITICAL FIX: Only cancel if currently speaking, and NEVER cancel when idle (prevents swallowing next utterance)
-            if (window.speechSynthesis.speaking) {
+            if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
               window.speechSynthesis.cancel();
+              needCancelDelay = true;
             }
           } catch(e){}
         }
@@ -25154,9 +25184,26 @@ JSON Schema:
               if (onEndCallback) onEndCallback();
             };
 
+            let hasStarted = false;
+            let retriedDefaultVoice = false;
+            u.onstart = () => { hasStarted = true; };
             u.onend = finish;
             u.onerror = (e) => {
               console.warn("[WebSpeech] Utterance error:", e);
+              if (!hasStarted && !retriedDefaultVoice && u.voice) {
+                retriedDefaultVoice = true;
+                try {
+                  const u2 = new SpeechSynthesisUtterance(cleanText);
+                  u2.lang = 'en-US';
+                  u2.rate = effectiveRate;
+                  u2.pitch = 1.0;
+                  u2.onend = finish;
+                  u2.onerror = finish;
+                  window._activeUtterances.push(u2);
+                  window.speechSynthesis.speak(u2);
+                  return;
+                } catch(e2) {}
+              }
               finish();
             };
 
@@ -25179,7 +25226,38 @@ JSON Schema:
               }
             }, 8000);
 
-            window.speechSynthesis.speak(u);
+            const fireSpeak = () => {
+              if (hasEnded || this.activeUtterance !== u) return;
+              try {
+                if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+                window.speechSynthesis.speak(u);
+                // Silent-drop recovery: if nothing started within 700ms, retry once with the system default en-US voice
+                setTimeout(() => {
+                  if (!hasStarted && !hasEnded && this.activeUtterance === u && !window.speechSynthesis.speaking && !retriedDefaultVoice) {
+                    retriedDefaultVoice = true;
+                    try {
+                      window.speechSynthesis.cancel();
+                      const uFallback = new SpeechSynthesisUtterance(cleanText);
+                      uFallback.lang = 'en-US';
+                      uFallback.rate = effectiveRate;
+                      uFallback.pitch = 1.0;
+                      uFallback.onend = finish;
+                      uFallback.onerror = finish;
+                      window._activeUtterances.push(uFallback);
+                      window.speechSynthesis.speak(uFallback);
+                    } catch(e3) {}
+                  }
+                }, 700);
+              } catch(eSpeak) {
+                finish();
+              }
+            };
+
+            if (needCancelDelay) {
+              setTimeout(fireSpeak, 40);
+            } else {
+              fireSpeak();
+            }
             return;
           } catch(err) {
             console.error("[WebSpeech] Speak error:", err);
@@ -25743,10 +25821,24 @@ ${existingSnippet || "無"}
 
     function persistNewItemsToDatabase(newItems) {
       try {
+        const sanitized = (newItems || []).map(item => {
+          const clone = { ...item, isNewlyGenerated: true };
+          delete clone.audioBlobUrl;
+          if (clone.audioWord && (clone.audioWord.startsWith('blob:') || clone.audioWord.includes('/api/tts'))) clone.audioWord = '';
+          if (Array.isArray(clone.gradedSentences)) {
+            clone.gradedSentences = clone.gradedSentences.map(gs => {
+              const gc = { ...gs };
+              delete gc.audioBlobUrl;
+              if (gc.audioSrc && (gc.audioSrc.startsWith('blob:') || gc.audioSrc.includes('/api/tts'))) gc.audioSrc = '';
+              return gc;
+            });
+          }
+          return clone;
+        });
         const saved = JSON.parse(localStorage.getItem('kaispeak_custom_vocab') || '[]');
-        const combined = [...saved, ...newItems];
+        const combined = [...saved, ...sanitized];
         localStorage.setItem('kaispeak_custom_vocab', JSON.stringify(combined));
-        console.log(`Saved ${newItems.length} new items to localStorage.`);
+        console.log(`Saved ${sanitized.length} sanitized AI items to localStorage.`);
       } catch(e) {
         console.warn("localStorage save failed:", e);
       }
