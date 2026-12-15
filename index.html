@@ -11,7 +11,7 @@
     (function() {
       try {
         const KAI_BUILD_CHANNEL = "BETA";
-        const LATEST_VER = "B.26.12.15.03";
+        const LATEST_VER = "B.26.12.15.04";
         const urlParams = new URLSearchParams(window.location.search);
         if (urlParams.get("v") !== LATEST_VER) {
           urlParams.set("v", LATEST_VER);
@@ -476,8 +476,8 @@
               <span>奇妙星語言</span>
             </span>
             <div class="mt-2 flex items-center">
-              <span class="text-[10px] font-black font-mono px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider inline-flex items-center" title="版本 B.26.12.15.03（KaiQuest Unified Family Pass）">
-                B.26.12.15.03
+              <span class="text-[10px] font-black font-mono px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider inline-flex items-center" title="版本 B.26.12.15.04（KaiQuest Unified Family Pass）">
+                B.26.12.15.04
               </span>
             </div>
           </div>
@@ -725,7 +725,7 @@
               <span class="hidden sm:inline text-[9px] text-amber-500">✨</span>
               <span>奇妙星語言</span>
             </span>
-            <span class="hidden sm:inline-block text-[9px] font-black font-mono px-1.5 py-0.2 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider" title="版本 B.26.12.15.03（KaiQuest Unified Family Pass）">B.26.12.15.03</span>
+            <span class="hidden sm:inline-block text-[9px] font-black font-mono px-1.5 py-0.2 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider" title="版本 B.26.12.15.04（KaiQuest Unified Family Pass）">B.26.12.15.04</span>
           </div>
           <!-- Mini Unlocked Badges Ribbon below Logo -->
           <div id="logoHonorBadgesBar" onclick="event.stopPropagation(); openHonorHallModal();" class="mt-1 cursor-pointer hidden sm:flex items-center gap-0.5 bg-amber-50/90 hover:bg-amber-100 border border-amber-300/80 rounded-full px-1.5 py-0.2 transition shadow-2xs group-hover:border-amber-400 max-w-[130px] truncate" title="點擊開啟「榮譽殿堂」查看全部獎盃與寶藏">
@@ -5200,7 +5200,7 @@
   <!-- JAVASCRIPT APPLICATION CORE LOGIC                        -->
   <!-- ======================================================== -->
   <script>
-    const APP_VERSION = "B.26.12.15.03";
+    const APP_VERSION = "B.26.12.15.04";
     console.log("%c KaiSpeak " + APP_VERSION + " Active ", "background: #4F46E5; color: #fff; font-weight: bold; border-radius: 4px; padding: 2px 8px; font-size: 12px;");
 
     // ========================================================
@@ -25098,10 +25098,10 @@ JSON Schema:
       ROLE_PROFILES: {
         teacher: { pitch: 1.08, rate: 0.98, prefs: ['samantha', 'karen', 'allison', 'serena', 'ava', 'victoria', 'kathy', 'google us english'] },
         mom:     { pitch: 1.12, rate: 1.00, prefs: ['ava', 'victoria', 'aria', 'jenny', 'zoe', 'samantha', 'karen', 'kathy'] },
-        dad:     { pitch: 1.06, rate: 1.00, prefs: ['aaron', 'evan', 'alex', 'nathan', 'daniel', 'guy', 'david', 'google uk english male'] },
+        dad:     { pitch: 1.15, rate: 1.04, prefs: ['eddy', 'aaron', 'evan', 'liam', 'nathan', 'alex', 'guy', 'daniel'] },
         grandpa: { pitch: 0.92, rate: 0.93, prefs: ['oliver', 'arthur', 'gordon', 'daniel', 'alex', 'david', 'guy'] },
         grandma: { pitch: 1.04, rate: 0.94, prefs: ['moira', 'tessa', 'kate', 'martha', 'fiona', 'susan', 'serena', 'karen'] },
-        kai:     { pitch: 1.24, rate: 1.04, prefs: ['nicky', 'zoe', 'flo', 'ana', 'eddy', 'samantha', 'ava'] }
+        kai:     { pitch: 1.24, rate: 1.04, prefs: ['nicky', 'zoe', 'flo', 'ana', 'samantha', 'ava'] }
       },
 
       shouldBypassLegacyM4a(audioUrl) {
