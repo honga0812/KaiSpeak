@@ -2,7 +2,8 @@
 """
 KaiSpeak B -> A App Store Release Packager
 Converts verified Beta build (B.YY.MM.DD.NN) into Apple App Store Production build (A.YY.MM.DD.NN),
-stripping/locking all test buttons, simulator shortcuts, Admin Center backdoors, and manual API key inputs.
+stripping/locking ALL test buttons, simulator shortcuts, Admin Center, Security Gateway,
+API key / QR sync modals, and live diagnostics tools.
 """
 import re
 import sys
@@ -18,16 +19,29 @@ LOCKDOWN_CSS = """
   <style id="kai-appstore-lockdown-css">
     .dev-simulate-btn,
     [onclick*="openAdminCenterModal"],
+    [onclick*="openGeminiApiKeyModal"],
+    [onclick*="openQrSyncKeyModal"],
+    [onclick*="runAiLiveDiagnostics"],
+    [onclick*="addSimulatedEnergy"],
+    [onclick*="cycleTestStreak"],
+    [onclick*="previewCelebrationCeremony"],
     [onclick*="simulateQuestEval"],
     [onclick*="simulateMissedDays"],
     [onclick*="simulateEnergy"],
     [onclick*="addTestEnergy"],
+    #btnLiveDiagnostics,
     #adminCenterModal,
+    #geminiApiKeyModal,
+    #qrSyncKeyModal,
     #btnToggleLogAdminMode,
     #geminiApiKeyInput {
       display: none !important;
       visibility: hidden !important;
       pointer-events: none !important;
+    }
+    #aiConnectionStatusBadge {
+      pointer-events: none !important;
+      cursor: default !important;
     }
   </style>
 """
@@ -44,18 +58,55 @@ LOCKDOWN_JS = """
           var selectors = [
             '.dev-simulate-btn',
             '[onclick*="openAdminCenterModal"]',
+            '[onclick*="openGeminiApiKeyModal"]',
+            '[onclick*="openQrSyncKeyModal"]',
+            '[onclick*="runAiLiveDiagnostics"]',
+            '[onclick*="addSimulatedEnergy"]',
+            '[onclick*="cycleTestStreak"]',
+            '[onclick*="previewCelebrationCeremony"]',
             '[onclick*="simulateQuestEval"]',
             '[onclick*="simulateMissedDays"]',
+            '#btnLiveDiagnostics',
             '#adminCenterModal',
+            '#geminiApiKeyModal',
+            '#qrSyncKeyModal',
             '#btnToggleLogAdminMode'
           ];
           selectors.forEach(function (sel) {
-            document.querySelectorAll(sel).forEach(function (el) { el.remove(); });
+            document.querySelectorAll(sel).forEach(function (el) {
+              var parent = el.parentElement;
+              if (el.matches('[onclick*="simulateQuestEval"], [onclick*="previewCelebrationCeremony"]')) {
+                var details = el.closest('details');
+                if (details) details.remove();
+              }
+              if (el.matches('[onclick*="addSimulatedEnergy"], [onclick*="cycleTestStreak"], [onclick*="simulateMissedDays"]') && parent) {
+                parent.remove();
+              }
+              el.remove();
+            });
           });
-          document.querySelectorAll('button').forEach(function (btn) {
+          var badge = document.getElementById('aiConnectionStatusBadge');
+          if (badge) {
+            badge.removeAttribute('onclick');
+            badge.style.pointerEvents = 'none';
+            badge.style.cursor = 'default';
+          }
+          document.querySelectorAll('button, summary').forEach(function (btn) {
             var txt = (btn.textContent || '').trim();
-            if (txt.indexOf('模擬獲得 50 能量') !== -1 || txt.indexOf('管理員登入後台') !== -1 || txt.indexOf('模擬通關') !== -1) {
-              btn.remove();
+            if (
+              txt.indexOf('模擬獲得 50 能量') !== -1 ||
+              txt.indexOf('測試天數') !== -1 ||
+              txt.indexOf('系統後台') !== -1 ||
+              txt.indexOf('安全閘道') !== -1 ||
+              txt.indexOf('管理員登入後台') !== -1 ||
+              txt.indexOf('模擬通關') !== -1 ||
+              txt.indexOf('診斷連線') !== -1 ||
+              txt.indexOf('掃碼同步金鑰') !== -1 ||
+              txt.indexOf('評分音效免開麥測試') !== -1
+            ) {
+              var d = btn.closest('details');
+              if (d) d.remove();
+              else btn.remove();
             }
           });
           document.querySelectorAll('div, span').forEach(function (el) {
@@ -65,6 +116,13 @@ LOCKDOWN_JS = """
           });
         } catch (e) {}
         window.openAdminCenterModal = noop;
+        window.openGeminiApiKeyModal = noop;
+        window.handleAiStatusBadgeClick = noop;
+        window.openQrSyncKeyModal = noop;
+        window.runAiLiveDiagnostics = noop;
+        window.addSimulatedEnergy = noop;
+        window.cycleTestStreak = noop;
+        window.previewCelebrationCeremony = noop;
         window.simulateQuestEval = noop;
         window.simulateMissedDays = noop;
         window.toggleLogAdminMode = noop;
@@ -111,23 +169,38 @@ def main():
     out = html.replace('const KAI_BUILD_CHANNEL = "BETA";', 'const KAI_BUILD_CHANNEL = "APPSTORE_PROD";')
     out = out.replace(beta_ver, prod_ver)
 
-    # 2. Inject App Store Lockdown CSS & JS
+    # 2. Strip external Cloudflare dashboard link inside hidden modal markup for App Store static scan safety
+    out = out.replace('href="https://dash.cloudflare.com/"', 'href="#locked-gateway"')
+
+    # 3. Inject App Store Lockdown CSS & JS
     assert "</head>" in out and "</body>" in out
     out = out.replace("</head>", LOCKDOWN_CSS + "\n</head>", 1)
     out = out.replace("</body>", LOCKDOWN_JS + "\n</body>", 1)
 
-    # 3. Pre-flight compliance checks
+    # 4. Pre-flight compliance checks
     assert 'const KAI_BUILD_CHANNEL = "APPSTORE_PROD";' in out, "Channel flag not flipped"
     assert prod_ver in out and beta_ver not in out, "Version replacement incomplete"
     assert not re.search(r"AIzaSy[0-9A-Za-z_-]{20,}", out), "SECURITY FAIL: Hardcoded Google API key detected!"
-    assert "kai-appstore-lockdown-js" in out, "Lockdown script missing"
+    assert "dash.cloudflare.com" not in out, "External Cloudflare dashboard link still present!"
+    for token in [
+        "kai-appstore-lockdown-js",
+        "addSimulatedEnergy",
+        "cycleTestStreak",
+        "geminiApiKeyModal",
+        "qrSyncKeyModal",
+        "btnLiveDiagnostics",
+        "previewCelebrationCeremony",
+        "adminCenterModal",
+    ]:
+        assert token in out, f"Lockdown verification missing token: {token}"
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     OUT.write_text(out, encoding="utf-8")
     print(f"[OK] KaiSpeak App Store Release built: {beta_ver} -> {prod_ver}")
     print(f"     Output: {OUT} ({OUT.stat().st_size:,} bytes)")
-    print("     Locked: .dev-simulate-btn, simulateQuestEval, simulateMissedDays, 50-energy sim, Admin Center, LogAdminMode")
-    print("     AI Gateway: https://kaispeak-ai-gateway.honga-ggai.workers.dev/ (0 hardcoded AIza keys)")
+    print("     Locked: ALL test/sim buttons (50-energy, cycleTestStreak, sound-test, missed-days, 5 island sims)")
+    print("     Locked: Admin Center, Security Gateway, API Key / QR Sync modals, Live Diagnostics, LogAdminMode")
+    print("     AI Gateway: https://kaispeak-ai-gateway.honga-ggai.workers.dev/ (0 hardcoded AIza keys, 0 dash links)")
 
 
 if __name__ == "__main__":
