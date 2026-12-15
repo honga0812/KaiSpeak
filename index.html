@@ -11,7 +11,7 @@
     (function() {
       try {
         const KAI_BUILD_CHANNEL = "APPSTORE_PROD";
-        const LATEST_VER = "A.26.12.14.04";
+        const LATEST_VER = "A.26.12.15.01";
         const urlParams = new URLSearchParams(window.location.search);
         if (urlParams.get("v") !== LATEST_VER) {
           urlParams.set("v", LATEST_VER);
@@ -494,8 +494,8 @@
               <span>奇妙星語言</span>
             </span>
             <div class="mt-2 flex items-center">
-              <span class="text-[10px] font-black font-mono px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider inline-flex items-center" title="版本 A.26.12.14.04（KaiQuest Unified Family Pass）">
-                A.26.12.14.04
+              <span class="text-[10px] font-black font-mono px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider inline-flex items-center" title="版本 A.26.12.15.01（KaiQuest Unified Family Pass）">
+                A.26.12.15.01
               </span>
             </div>
           </div>
@@ -743,7 +743,7 @@
               <span class="hidden sm:inline text-[9px] text-amber-500">✨</span>
               <span>奇妙星語言</span>
             </span>
-            <span class="hidden sm:inline-block text-[9px] font-black font-mono px-1.5 py-0.2 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider" title="版本 A.26.12.14.04（KaiQuest Unified Family Pass）">A.26.12.14.04</span>
+            <span class="hidden sm:inline-block text-[9px] font-black font-mono px-1.5 py-0.2 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider" title="版本 A.26.12.15.01（KaiQuest Unified Family Pass）">A.26.12.15.01</span>
           </div>
           <!-- Mini Unlocked Badges Ribbon below Logo -->
           <div id="logoHonorBadgesBar" onclick="event.stopPropagation(); openHonorHallModal();" class="mt-1 cursor-pointer hidden sm:flex items-center gap-0.5 bg-amber-50/90 hover:bg-amber-100 border border-amber-300/80 rounded-full px-1.5 py-0.2 transition shadow-2xs group-hover:border-amber-400 max-w-[130px] truncate" title="點擊開啟「榮譽殿堂」查看全部獎盃與寶藏">
@@ -5218,7 +5218,7 @@
   <!-- JAVASCRIPT APPLICATION CORE LOGIC                        -->
   <!-- ======================================================== -->
   <script>
-    const APP_VERSION = "A.26.12.14.04";
+    const APP_VERSION = "A.26.12.15.01";
     console.log("%c KaiSpeak " + APP_VERSION + " Active ", "background: #4F46E5; color: #fff; font-weight: bold; border-radius: 4px; padding: 2px 8px; font-size: 12px;");
 
     // ========================================================
@@ -25040,12 +25040,12 @@ JSON Schema:
       watchdogTimer: null,
 
       ROLE_PROFILES: {
-        teacher: { pitch: 1.00, rate: 0.90, prefs: ['samantha', 'karen', 'allison', 'serena', 'google us english', 'ava', 'victoria'] },
-        mom:     { pitch: 1.05, rate: 0.92, prefs: ['ava', 'victoria', 'aria', 'jenny', 'zoe', 'samantha', 'karen'] },
-        dad:     { pitch: 0.90, rate: 0.91, prefs: ['evan', 'nathan', 'alex', 'aaron', 'daniel', 'guy', 'david', 'google uk english male'] },
-        grandpa: { pitch: 0.78, rate: 0.83, prefs: ['arthur', 'oliver', 'gordon', 'daniel', 'alex', 'david', 'guy'] },
-        grandma: { pitch: 0.92, rate: 0.84, prefs: ['moira', 'tessa', 'kate', 'martha', 'fiona', 'susan', 'serena'] },
-        kai:     { pitch: 1.18, rate: 0.96, prefs: ['nicky', 'zoe', 'flo', 'ana', 'eddy', 'samantha', 'ava'] }
+        teacher: { pitch: 1.08, rate: 0.98, prefs: ['samantha', 'karen', 'allison', 'serena', 'google us english', 'ava', 'victoria'] },
+        mom:     { pitch: 1.12, rate: 1.00, prefs: ['ava', 'victoria', 'aria', 'jenny', 'zoe', 'samantha', 'karen'] },
+        dad:     { pitch: 1.06, rate: 1.00, prefs: ['aaron', 'evan', 'alex', 'nathan', 'daniel', 'guy', 'david', 'google uk english male'] },
+        grandpa: { pitch: 0.92, rate: 0.93, prefs: ['oliver', 'arthur', 'gordon', 'daniel', 'alex', 'david', 'guy'] },
+        grandma: { pitch: 1.04, rate: 0.94, prefs: ['moira', 'tessa', 'kate', 'martha', 'fiona', 'susan', 'serena'] },
+        kai:     { pitch: 1.24, rate: 1.04, prefs: ['nicky', 'zoe', 'flo', 'ana', 'eddy', 'samantha', 'ava'] }
       },
 
       shouldBypassLegacyM4a(audioUrl) {
@@ -25165,7 +25165,7 @@ JSON Schema:
         const role = (options && options.role && this.ROLE_PROFILES[options.role]) ? options.role : 'teacher';
         const prof = this.ROLE_PROFILES[role];
         const targetPitch = (options && options.pitch !== undefined) ? options.pitch : prof.pitch;
-        const effectiveRate = rate !== undefined && rate !== 0.90 ? rate : prof.rate;
+        const effectiveRate = (typeof rate === 'number' && rate > 0 && rate !== 0.90 && rate !== 0.92) ? rate : prof.rate;
         const cleanText = text
           .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')
           .replace(/[*_#`~]+/g, '')
