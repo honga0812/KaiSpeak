@@ -11,7 +11,7 @@
     (function() {
       try {
         const KAI_BUILD_CHANNEL = "BETA";
-        const LATEST_VER = "B.26.12.15.01";
+        const LATEST_VER = "B.26.12.15.02";
         const urlParams = new URLSearchParams(window.location.search);
         if (urlParams.get("v") !== LATEST_VER) {
           urlParams.set("v", LATEST_VER);
@@ -476,8 +476,8 @@
               <span>奇妙星語言</span>
             </span>
             <div class="mt-2 flex items-center">
-              <span class="text-[10px] font-black font-mono px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider inline-flex items-center" title="版本 B.26.12.15.01（KaiQuest Unified Family Pass）">
-                B.26.12.15.01
+              <span class="text-[10px] font-black font-mono px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider inline-flex items-center" title="版本 B.26.12.15.02（KaiQuest Unified Family Pass）">
+                B.26.12.15.02
               </span>
             </div>
           </div>
@@ -725,7 +725,7 @@
               <span class="hidden sm:inline text-[9px] text-amber-500">✨</span>
               <span>奇妙星語言</span>
             </span>
-            <span class="hidden sm:inline-block text-[9px] font-black font-mono px-1.5 py-0.2 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider" title="版本 B.26.12.15.01（KaiQuest Unified Family Pass）">B.26.12.15.01</span>
+            <span class="hidden sm:inline-block text-[9px] font-black font-mono px-1.5 py-0.2 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider" title="版本 B.26.12.15.02（KaiQuest Unified Family Pass）">B.26.12.15.02</span>
           </div>
           <!-- Mini Unlocked Badges Ribbon below Logo -->
           <div id="logoHonorBadgesBar" onclick="event.stopPropagation(); openHonorHallModal();" class="mt-1 cursor-pointer hidden sm:flex items-center gap-0.5 bg-amber-50/90 hover:bg-amber-100 border border-amber-300/80 rounded-full px-1.5 py-0.2 transition shadow-2xs group-hover:border-amber-400 max-w-[130px] truncate" title="點擊開啟「榮譽殿堂」查看全部獎盃與寶藏">
@@ -5200,7 +5200,7 @@
   <!-- JAVASCRIPT APPLICATION CORE LOGIC                        -->
   <!-- ======================================================== -->
   <script>
-    const APP_VERSION = "B.26.12.15.01";
+    const APP_VERSION = "B.26.12.15.02";
     console.log("%c KaiSpeak " + APP_VERSION + " Active ", "background: #4F46E5; color: #fff; font-weight: bold; border-radius: 4px; padding: 2px 8px; font-size: 12px;");
 
     // ========================================================
@@ -7693,6 +7693,7 @@
     let enteredPin = "";
 
     function directLoginAsProfile(profileId) {
+      if (typeof KaiSpeechEngine !== 'undefined') KaiSpeechEngine.unlock();
       let target = profiles.find(p => p.id === profileId);
       if (!target && profiles.length > 0) target = profiles[0];
       if (!target) {
@@ -7716,8 +7717,12 @@
       if (adminModal) adminModal.classList.add('hidden');
       const profileModal = document.getElementById('profileModal');
       if (profileModal) profileModal.classList.add('hidden');
+      const speechDiagModal = document.getElementById('speechDiagModal');
+      if (speechDiagModal) speechDiagModal.classList.add('hidden');
       const gateOverlay = document.getElementById('profileGateOverlay');
       if (gateOverlay) gateOverlay.classList.add('hidden');
+
+      switchAppMode('quest', { skipAutoPlay: true });
 
       SoundEffects.playShield();
       const countBox = document.getElementById('overlayCountdownBox');
@@ -7889,11 +7894,6 @@
       }
     }
 
-    function selectGateAvatar(emo) {
-      selectedAvatarEmoji = emo;
-      renderGateScreen();
-    }
-
     function showGateAddChildForm() {
       // 🔒 Tier Check: Free plan strictly limited to 1 profile; VIP supports up to 5 profiles
       if (!isUserVip() && profiles && profiles.length >= 1) {
@@ -7925,6 +7925,7 @@
     }
 
     function confirmGateCreateProfile() {
+      if (typeof KaiSpeechEngine !== 'undefined') KaiSpeechEngine.unlock();
       // 🔒 Tier Check: Double-lock server / storage gate
       if (!isUserVip() && profiles && profiles.length >= 1) {
         cancelGateCreate();
@@ -7996,13 +7997,16 @@
       if (pinInput) pinInput.value = "";
 
       isUserLoggedIn = true;
-      // Hide Gate Screen
+      // Hide Gate Screen & stale modals
       document.getElementById('profileGateOverlay').classList.add('hidden');
+      const speechDiagModal = document.getElementById('speechDiagModal');
+      if (speechDiagModal) speechDiagModal.classList.add('hidden');
 
       initQuestQueue();
       questWordIdx = 0;
       questSubStep = 0;
       renderQuestCard();
+      switchAppMode('quest', { skipAutoPlay: true });
 
       SoundEffects.playShield();
       const countBox = document.getElementById('overlayCountdownBox');
@@ -8119,7 +8123,7 @@
       }
 
       // 4. Free Practice shortcuts
-      const freeSection = document.getElementById('viewFree');
+      const freeSection = document.getElementById('viewFreePractice');
       if (freeSection && !freeSection.classList.contains('hidden')) {
         if (e.key === 'ArrowRight') {
           e.preventDefault();
@@ -8148,6 +8152,7 @@
       const correctPin = selectedPinProfile.pin || "1234";
 
       if (enteredPin === correctPin || enteredPin === "8888") {
+        if (typeof KaiSpeechEngine !== 'undefined') KaiSpeechEngine.unlock();
         // Correct PIN
         [0, 1, 2, 3].forEach(i => {
           const dot = document.getElementById(`pdot_${i}`);
@@ -8169,6 +8174,10 @@
 
           document.getElementById('pinEntryModal').classList.add('hidden');
           document.getElementById('profileGateOverlay').classList.add('hidden');
+          const speechDiagModal = document.getElementById('speechDiagModal');
+          if (speechDiagModal) speechDiagModal.classList.add('hidden');
+
+          switchAppMode('quest', { skipAutoPlay: true });
 
           // Reset kickoff overlay buttons & show for this logged in child
           const countBox = document.getElementById('overlayCountdownBox');
@@ -8198,19 +8207,37 @@
     function logoutToGate() {
       isUserLoggedIn = false;
       questAutoPlay = false;
+      freeAutoShadowing = false;
       updatePauseUI();
       if (questAudioPlayer) questAudioPlayer.pause();
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      if (freeAudioPlayer) freeAudioPlayer.pause();
+      if (advAudioPlayer) advAudioPlayer.pause();
+      if (typeof KaiSpeechEngine !== 'undefined') {
+        KaiSpeechEngine.stop();
+      } else if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
       if (isRecording) stopRecording();
       if (questRecTimer) { clearInterval(questRecTimer); questRecTimer = null; }
       if (overlayTimer) { clearInterval(overlayTimer); overlayTimer = null; }
 
-      // Hide all inner overlays and show Gate
-      document.getElementById('questKickoffOverlay').classList.add('hidden');
-      document.getElementById('profileModal').classList.add('hidden');
-      document.getElementById('streakShieldModal').classList.add('hidden');
-      document.getElementById('pinEntryModal').classList.add('hidden');
-      document.getElementById('questCompleteModal').classList.add('hidden');
+      // Hide all inner overlays and modals, then show Gate
+      [
+        'questKickoffOverlay',
+        'profileModal',
+        'streakShieldModal',
+        'pinEntryModal',
+        'questCompleteModal',
+        'speechDiagModal',
+        'kaiVoicePlannerModal',
+        'dialogueStoryUnitModal',
+        'honorHallModal',
+        'vipUpgradeModal',
+        'parentalGateModal'
+      ].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
 
       renderGateScreen();
       document.getElementById('profileGateOverlay').classList.remove('hidden');
@@ -8793,6 +8820,15 @@
 
     function switchProfile(profileId) {
       if (profileId === currentProfileId) return;
+      if (questAudioPlayer) questAudioPlayer.pause();
+      if (freeAudioPlayer) freeAudioPlayer.pause();
+      if (advAudioPlayer) advAudioPlayer.pause();
+      if (typeof KaiSpeechEngine !== 'undefined') KaiSpeechEngine.stop();
+      if (isRecording) stopRecording();
+      if (typeof KaiSpeechEngine !== 'undefined') KaiSpeechEngine.unlock();
+      const speechDiagModal = document.getElementById('speechDiagModal');
+      if (speechDiagModal) speechDiagModal.classList.add('hidden');
+
       currentProfileId = profileId;
       localStorage.setItem('kai_last_logged_in_profile', profileId);
       saveProfilesToStorage();
@@ -8808,6 +8844,17 @@
 
       toggleProfileModal();
       SoundEffects.playShield();
+
+      if (appMode === 'quest') {
+        const kickoffEl = document.getElementById('questKickoffOverlay');
+        if (!kickoffEl || kickoffEl.classList.contains('hidden')) {
+          if (questAutoPlay) {
+            runQuestAutoStep();
+          } else {
+            playQuestDemoAudio(null);
+          }
+        }
+      }
     }
 
     function deleteProfileWithConfirmation(profileId) {
@@ -11295,6 +11342,7 @@
         renderGateScreen();
         return;
       }
+      if (typeof KaiSpeechEngine !== 'undefined') KaiSpeechEngine.unlock();
       SoundEffects.init();
       try {
         questAudioPlayer.src = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
@@ -11345,11 +11393,12 @@
     }
 
     // --- App Mode Switcher ---
-    function switchAppMode(mode) {
+    function switchAppMode(mode, opts = {}) {
       appMode = mode;
       if (questAudioPlayer) questAudioPlayer.pause();
       if (freeAudioPlayer) freeAudioPlayer.pause();
       if (advAudioPlayer) advAudioPlayer.pause();
+      if (typeof KaiSpeechEngine !== 'undefined') KaiSpeechEngine.stop();
       if (isRecording) stopRecording();
 
       const vQuest = document.getElementById('viewDailyQuest');
@@ -11373,6 +11422,14 @@
         vAdv.classList.add('hidden');
         bQuest.className = tabActive;
         renderQuestCard();
+        const kickoffEl = document.getElementById('questKickoffOverlay');
+        if (isUserLoggedIn && !opts.skipAutoPlay && (!kickoffEl || kickoffEl.classList.contains('hidden'))) {
+          if (questAutoPlay) {
+            runQuestAutoStep();
+          } else {
+            playQuestDemoAudio(null);
+          }
+        }
       } else if (mode === 'free') {
         vQuest.classList.add('hidden');
         vFree.classList.remove('hidden');
@@ -11561,7 +11618,9 @@
 
       let candidate = "";
       if (questSubStep === 0) {
-        if (card.audioWord && typeof card.audioWord === 'string' && !card.audioWord.includes('undefined') && !card.audioWord.includes('/api/tts') && !card.audioWord.startsWith('blob:')) {
+        if (card.audioWordCanonical && typeof card.audioWordCanonical === 'string' && card.audioWordCanonical.includes('audio/phrases/') && !card.audioWordCanonical.includes('undefined') && !card.audioWordCanonical.startsWith('blob:')) {
+          candidate = card.audioWordCanonical;
+        } else if (card.audioWord && typeof card.audioWord === 'string' && !card.audioWord.includes('undefined') && !card.audioWord.includes('/api/tts') && !card.audioWord.startsWith('blob:')) {
           candidate = card.audioWord;
         } else if (card.audioWordCanonical && typeof card.audioWordCanonical === 'string' && !card.audioWordCanonical.includes('undefined') && !card.audioWordCanonical.startsWith('blob:')) {
           candidate = card.audioWordCanonical;
@@ -12680,7 +12739,9 @@
         freeAudioPlayer.pause();
         freeAudioPlayer.currentTime = 0;
       }
-      if ('speechSynthesis' in window) {
+      if (typeof KaiSpeechEngine !== 'undefined') {
+        KaiSpeechEngine.stop();
+      } else if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
       }
 
@@ -12696,7 +12757,7 @@
           } else if (freeAutoShadowing && appMode === 'free') {
             // 主動念英文之後，像每日任務一樣自動開啟錄音判斷功能！
             setTimeout(() => {
-              if (appMode === 'free' && freeAutoShadowing && !isRecording) {
+              if (isUserLoggedIn && appMode === 'free' && freeAutoShadowing && !isRecording) {
                 startFreeListening();
               }
             }, 350);
@@ -12705,7 +12766,9 @@
       };
 
       let targetText = card.word;
-      let audioPath = card.audioWord || `audio/word_${card.id}.m4a`;
+      let audioPath = (card.audioWordCanonical && typeof card.audioWordCanonical === 'string' && card.audioWordCanonical.includes('audio/phrases/'))
+        ? card.audioWordCanonical
+        : (card.audioWord || `audio/word_${card.id}.m4a`);
 
       if (freeActiveTarget === 'sentence') {
         targetText = freeActiveSentenceText;
@@ -19639,7 +19702,15 @@ JSON Schema:
       }
       const g = document.getElementById('advGrandMapView');
       const m = document.getElementById('advMeteorIslandView');
+      const s = document.getElementById('advSkyscraperIslandView');
+      const b = document.getElementById('advBeastIslandView');
+      const c = document.getElementById('advCandyIslandView');
+      const a = document.getElementById('advAtlantisIslandView');
       if (g) g.classList.add('hidden');
+      if (s) s.classList.add('hidden');
+      if (b) b.classList.add('hidden');
+      if (c) c.classList.add('hidden');
+      if (a) a.classList.add('hidden');
       if (m) m.classList.remove('hidden');
       selectMeteorLevel(level);
       if (autoStart) {
@@ -20947,7 +21018,11 @@ JSON Schema:
       }
     }
     if ('speechSynthesis' in window) {
-      window.speechSynthesis.onvoiceschanged = refreshVoices;
+      if (typeof window.speechSynthesis.addEventListener === 'function') {
+        window.speechSynthesis.addEventListener('voiceschanged', refreshVoices);
+      } else {
+        window.speechSynthesis.onvoiceschanged = refreshVoices;
+      }
       refreshVoices();
     }
 
@@ -25020,6 +25095,8 @@ JSON Schema:
       singletonPlayer: null,
       heartbeatTimer: null,
       watchdogTimer: null,
+      lastCancelTs: 0,
+      _voicesBound: false,
 
       ROLE_PROFILES: {
         teacher: { pitch: 1.08, rate: 0.98, prefs: ['samantha', 'karen', 'allison', 'serena', 'google us english', 'ava', 'victoria'] },
@@ -25110,7 +25187,30 @@ JSON Schema:
 
         if (!('speechSynthesis' in window)) return;
         this.pickVoice();
-        window.speechSynthesis.onvoiceschanged = () => this.pickVoice();
+        if (!this._voicesBound) {
+          this._voicesBound = true;
+          if (typeof window.speechSynthesis.addEventListener === 'function') {
+            window.speechSynthesis.addEventListener('voiceschanged', () => this.pickVoice());
+          } else {
+            window.speechSynthesis.onvoiceschanged = () => this.pickVoice();
+          }
+        }
+      },
+
+      unlock() {
+        try {
+          if (!('speechSynthesis' in window)) return;
+          if (window.speechSynthesis.paused) {
+            window.speechSynthesis.resume();
+          }
+          if (!window.speechSynthesis.speaking) {
+            const u = new SpeechSynthesisUtterance(' ');
+            u.volume = 0;
+            u.rate = 2;
+            window.speechSynthesis.speak(u);
+          }
+          this.pickVoice();
+        } catch(e) {}
       },
 
       speak(text, rate = 0.90, onEndCallback = null, options = {}) {
@@ -25131,7 +25231,7 @@ JSON Schema:
           } catch(e){}
         }
 
-        let needCancelDelay = false;
+        let needCancelDelay = (Date.now() - (this.lastCancelTs || 0)) < 80;
         if ('speechSynthesis' in window) {
           try {
             if (window.speechSynthesis.paused) {
@@ -25139,6 +25239,7 @@ JSON Schema:
             }
             if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
               window.speechSynthesis.cancel();
+              this.lastCancelTs = Date.now();
               needCancelDelay = true;
             }
           } catch(e){}
@@ -25189,9 +25290,11 @@ JSON Schema:
             const finish = () => {
               if (hasEnded) return;
               hasEnded = true;
-              if (this.heartbeatTimer) { clearInterval(this.heartbeatTimer); this.heartbeatTimer = null; }
-              if (this.watchdogTimer) { clearTimeout(this.watchdogTimer); this.watchdogTimer = null; }
-              this.activeUtterance = null;
+              if (this.activeUtterance === u) {
+                if (this.heartbeatTimer) { clearInterval(this.heartbeatTimer); this.heartbeatTimer = null; }
+                if (this.watchdogTimer) { clearTimeout(this.watchdogTimer); this.watchdogTimer = null; }
+                this.activeUtterance = null;
+              }
               if (window._activeUtterances) {
                 const idx = window._activeUtterances.indexOf(u);
                 if (idx > -1) window._activeUtterances.splice(idx, 1);
@@ -25205,6 +25308,10 @@ JSON Schema:
             u.onend = finish;
             u.onerror = (e) => {
               console.warn("[WebSpeech] Utterance error:", e);
+              if (this.activeUtterance !== u) {
+                finish();
+                return;
+              }
               if (!hasStarted && !retriedDefaultVoice && u.voice) {
                 retriedDefaultVoice = true;
                 try {
@@ -25297,14 +25404,21 @@ JSON Schema:
             this.singletonPlayer.load();
           } catch(e){}
         }
+        if (this.activeUtterance) {
+          try {
+            this.activeUtterance.onend = null;
+            this.activeUtterance.onerror = null;
+          } catch(e){}
+          this.activeUtterance = null;
+        }
         if ('speechSynthesis' in window) {
           try {
             if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
               window.speechSynthesis.cancel();
+              this.lastCancelTs = Date.now();
             }
           } catch(e){}
         }
-        this.activeUtterance = null;
       }
     };
 
