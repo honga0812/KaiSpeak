@@ -11,7 +11,7 @@
     (function() {
       try {
         const KAI_BUILD_CHANNEL = "BETA";
-        const LATEST_VER = "B.26.12.15.05";
+        const LATEST_VER = "B.26.12.16.01";
         const urlParams = new URLSearchParams(window.location.search);
         if (urlParams.get("v") !== LATEST_VER) {
           urlParams.set("v", LATEST_VER);
@@ -476,8 +476,8 @@
               <span>奇妙星語言</span>
             </span>
             <div class="mt-2 flex items-center">
-              <span class="text-[10px] font-black font-mono px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider inline-flex items-center" title="版本 B.26.12.15.05（KaiQuest Unified Family Pass）">
-                B.26.12.15.05
+              <span class="text-[10px] font-black font-mono px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider inline-flex items-center" title="版本 B.26.12.16.01（KaiQuest Unified Family Pass）">
+                B.26.12.16.01
               </span>
             </div>
           </div>
@@ -725,7 +725,7 @@
               <span class="hidden sm:inline text-[9px] text-amber-500">✨</span>
               <span>奇妙星語言</span>
             </span>
-            <span class="hidden sm:inline-block text-[9px] font-black font-mono px-1.5 py-0.2 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider" title="版本 B.26.12.15.05（KaiQuest Unified Family Pass）">B.26.12.15.05</span>
+            <span class="hidden sm:inline-block text-[9px] font-black font-mono px-1.5 py-0.2 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider" title="版本 B.26.12.16.01（KaiQuest Unified Family Pass）">B.26.12.16.01</span>
           </div>
           <!-- Mini Unlocked Badges Ribbon below Logo -->
           <div id="logoHonorBadgesBar" onclick="event.stopPropagation(); openHonorHallModal();" class="mt-1 cursor-pointer hidden sm:flex items-center gap-0.5 bg-amber-50/90 hover:bg-amber-100 border border-amber-300/80 rounded-full px-1.5 py-0.2 transition shadow-2xs group-hover:border-amber-400 max-w-[130px] truncate" title="點擊開啟「榮譽殿堂」查看全部獎盃與寶藏">
@@ -4732,8 +4732,8 @@
             <div id="tierSubFamily" class="text-[10px] font-bold text-emerald-700 mt-0.5">🔒 創始價終身鎖定 · 平均 NT$5.2/天 · 7 天試用</div>
             <ul id="tierPerksFamily" class="mt-2 space-y-1 text-[10px] text-slate-700 font-semibold">
               <li>✅ 解鎖 <strong>KaiSpeak</strong> + <strong>KaiDance</strong></li>
-              <li>✅ 最多 <strong>5 位孩子檔案</strong> · 跨 iOS / Android</li>
-              <li class="text-indigo-700 font-black bg-indigo-50/90 border border-indigo-200 rounded-lg px-2 py-1 mt-1">🎨 Coming Next: KaiDraw 🎨 未來免加價解鎖</li>
+              <li>✅ 續約終身鎖價（原價 NT$3,290/年）· 跨裝置同步</li>
+              <li class="text-indigo-700 font-black bg-indigo-50/90 border border-indigo-200 rounded-lg px-2 py-1 mt-1">🌸 未來免加價解鎖 Wave 2–3（KaiDraw/Piano/Why/Music）＋ KaiStory（共 7 款）</li>
             </ul>
           </div>
         </button>
@@ -4782,7 +4782,7 @@
         <div class="flex items-center gap-2 text-left">
           <span class="text-lg shrink-0">🎨</span>
           <span id="paywallComingNextText" class="font-bold leading-snug">
-            <strong class="text-amber-300">Coming Next: KaiDraw 🎨</strong> — 拍照轉畫風＋AI 創意繪畫室，KAIquest Family Pass 全家桶會員未來免加價直接解鎖！
+            <strong class="text-amber-300">Wave 2–3 & Full (共 7 款宇宙)</strong> — KaiDraw 🎨、KaiPiano 🎹、KaiWhy 🔭、KaiMusic 🎵、KaiStory 📖，KaiQuest Family Pass 會員未來免加價直接解鎖！
           </span>
         </div>
       </div>
@@ -4823,7 +4823,7 @@
       <div id="paywallFooterText" class="text-[10px] text-slate-500 text-center flex items-center justify-center flex-wrap gap-x-2 gap-y-1">
         <span>🛡️ 100% 零廣告 · 零 IDFA 追蹤</span>
         <span>·</span>
-        <span>📅 第 5 天溫馨通知提醒</span>
+        <span>🔄 單品隨時升級全家桶（Apple/Google 自動按未用天數比例退還餘額）</span>
         <span>·</span>
         <span>隨時於 Apple ID / Google Play 取消</span>
         <span>·</span>
@@ -4839,6 +4839,70 @@
         <button type="button" onclick="setVipDirectly(false); closeVipUpgradeModal();" class="text-[10px] text-slate-500 hover:text-slate-700 underline shrink-0">切換回免費版測試</button>
       </div>
 
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- POST-PURCHASE FAMILY HUB & UPGRADE MODAL (v26.12.16)     -->
+  <!-- ======================================================== -->
+  <div id="postPurchaseFamilyHubModal" class="fixed inset-0 bg-slate-900/85 backdrop-blur-md z-[92] hidden flex items-center justify-center p-3 sm:p-5 overflow-y-auto" onclick="if(event.target && event.target.id==='postPurchaseFamilyHubModal') closePostPurchaseFamilyHub()">
+    <div class="bg-white rounded-3xl p-4 sm:p-6 max-w-2xl w-full shadow-2xl border-2 border-amber-300 flex flex-col gap-3.5 my-auto max-h-[92dvh] overflow-y-auto text-left">
+      <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-amber-100">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300 mb-1">🎉 訂閱開通成功</span>
+          <h3 id="ksPostHubTitle" class="text-base sm:text-lg font-black text-slate-900">歡迎加入 KaiQuest 奇妙星宇宙！</h3>
+          <p id="ksPostHubSub" class="text-xs text-slate-600 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closePostPurchaseFamilyHub()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-black text-sm flex items-center justify-center">✕</button>
+      </div>
+
+      <div id="ksPostHubFamilySection" class="hidden space-y-2.5">
+        <div class="p-3 rounded-2xl bg-indigo-50 border border-indigo-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-black text-indigo-950">🔑 第 1 步：確認 KaiQuest ID（跨 App / 跨設備自動認人）</div>
+            <div class="text-[11px] text-indigo-800 mt-0.5">同一個 Apple ID 下載其他 App 點「恢復購買」即可解鎖；跨 iOS/Android 請綁定家長雲端帳號。</div>
+          </div>
+          <button type="button" onclick="closePostPurchaseFamilyHub(); openParentAccountModal && openParentAccountModal();" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs shrink-0">👨‍👩‍👧‍👦 帳號同步</button>
+        </div>
+        <div class="p-3 rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-black text-amber-950">💃 Wave 1 已上線・免費暢玩：KaiDance 奇妙星律動</div>
+            <div class="text-[11px] text-amber-900 mt-0.5">您的 Family Pass 已同步包含 KaiDance 40 首舞曲與 AR 派對，下載後免再付費！</div>
+          </div>
+          <a href="https://honga0812.github.io/marketing/#kaidance" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-black text-xs text-center shrink-0">前往下載 KaiDance ↗</a>
+        </div>
+      </div>
+
+      <div id="ksPostHubUpgradeSection" class="hidden p-3.5 rounded-2xl bg-gradient-to-r from-amber-50 via-orange-50 to-rose-50 border border-amber-300 space-y-2">
+        <div class="text-xs sm:text-sm font-black text-amber-950">✨ 隨時無痛升級「KaiQuest Family Pass 全家桶（7 款宇宙）」</div>
+        <p class="text-[11px] text-slate-700 leading-relaxed">
+          現在升級創始鎖價 <b>NT$1,890/年（$59.99）</b>，立即多解鎖 <b>KaiDance AR 親子律動</b>＋未來 5 款新 App 免加價！<br>
+          🔄 <b>計費保障</b>：Apple / Google 會自動按您單品方案「未使用的剩餘天數比例」將餘額退回原卡片，絕不重複扣款。
+        </p>
+        <button type="button" onclick="closePostPurchaseFamilyHub(); openVipUpgradeModal('post_purchase_upgrade'); selectPaywallPlan('family_pass');" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white font-black text-xs">👑 查看 / 升級 Family Pass 創始鎖價</button>
+      </div>
+
+      <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+        <div class="text-xs font-black text-slate-800 mb-2">🚀 即將開放系列總覽（共 7 款宇宙・Family Pass 未來上架自動免費解鎖）</div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
+          <div class="p-2 rounded-xl bg-white border border-slate-200">
+            <div class="font-black text-pink-600">Wave 2 · 即將登場</div>
+            <div class="text-slate-700 mt-0.5">🎨 <b>KaiDraw</b> AI 創意畫室<br>🎹 <b>KaiPiano</b> 鋼琴冒險</div>
+          </div>
+          <div class="p-2 rounded-xl bg-white border border-slate-200">
+            <div class="font-black text-amber-600">Wave 3 · 擴充宇宙</div>
+            <div class="text-slate-700 mt-0.5">🔭 <b>KaiWhy</b> AI 探索百科<br>🎵 <b>KaiMusic</b> 兒童音樂</div>
+          </div>
+          <div class="p-2 rounded-xl bg-white border border-slate-200">
+            <div class="font-black text-emerald-600">Full Universe · 第 7 款</div>
+            <div class="text-slate-700 mt-0.5">📖 <b>KaiStory</b> AI 雙語品格繪本</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-end">
+        <button type="button" onclick="closePostPurchaseFamilyHub()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs">開始暢玩 KaiSpeak！ 🗣️</button>
+      </div>
     </div>
   </div>
 
@@ -5200,7 +5264,7 @@
   <!-- JAVASCRIPT APPLICATION CORE LOGIC                        -->
   <!-- ======================================================== -->
   <script>
-    const APP_VERSION = "B.26.12.15.05";
+    const APP_VERSION = "B.26.12.16.01";
     console.log("%c KaiSpeak " + APP_VERSION + " Active ", "background: #4F46E5; color: #fff; font-weight: bold; border-radius: 4px; padding: 2px 8px; font-size: 12px;");
 
     // ========================================================
@@ -6528,6 +6592,29 @@
         showToastNotification(`🎉 已成功啟用 ${vipData.title}！全 5 島與每日 30 次 AI 微課堂已解鎖！`, 5000);
       }
       closeVipUpgradeModal();
+      openPostPurchaseFamilyHub(plan.entitlementId, plan.id);
+    }
+
+    function openPostPurchaseFamilyHub(entitlementId, planType) {
+      const modal = document.getElementById('postPurchaseFamilyHubModal');
+      if (!modal) return;
+      const isFamily = entitlementId === 'family_pass' || (planType && planType.includes('family'));
+      const titleEl = document.getElementById('ksPostHubTitle');
+      const subEl = document.getElementById('ksPostHubSub');
+      const famSec = document.getElementById('ksPostHubFamilySection');
+      const upgSec = document.getElementById('ksPostHubUpgradeSection');
+      if (titleEl) titleEl.innerText = isFamily ? '🎉 Family Pass 全家桶已開通（7 款全宇宙）！' : '🎉 KaiSpeak 單品 VIP 已開通！';
+      if (subEl) subEl.innerText = isFamily
+        ? '您已鎖定 Wave 1 創始早鳥價！立即下載 KaiDance，並預覽即將免費解鎖的 5 款家族 App。'
+        : '全 5 座探險島與每日 30 次 AI 情境已解鎖！下方也為您準備了隨時無痛升級 7 款全家桶的說明。';
+      if (famSec) famSec.classList.toggle('hidden', !isFamily);
+      if (upgSec) upgSec.classList.toggle('hidden', isFamily);
+      modal.classList.remove('hidden');
+    }
+
+    function closePostPurchaseFamilyHub() {
+      const modal = document.getElementById('postPurchaseFamilyHubModal');
+      if (modal) modal.classList.add('hidden');
     }
 
     function restoreVipPurchases() {
