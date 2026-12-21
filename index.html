@@ -11,7 +11,7 @@
     (function() {
       try {
         const KAI_BUILD_CHANNEL = "BETA";
-        const LATEST_VER = "B.26.12.16.02";
+        const LATEST_VER = "B.26.12.16.03";
         const urlParams = new URLSearchParams(window.location.search);
         if (urlParams.get("v") !== LATEST_VER) {
           urlParams.set("v", LATEST_VER);
@@ -476,8 +476,8 @@
               <span>奇妙星語言</span>
             </span>
             <div class="mt-2 flex items-center">
-              <span class="text-[10px] font-black font-mono px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider inline-flex items-center" title="版本 B.26.12.16.02（KaiQuest Unified Family Pass）">
-                B.26.12.16.02
+              <span class="text-[10px] font-black font-mono px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider inline-flex items-center" title="版本 B.26.12.16.03（KaiQuest Unified Family Pass）">
+                B.26.12.16.03
               </span>
             </div>
           </div>
@@ -725,7 +725,7 @@
               <span class="hidden sm:inline text-[9px] text-amber-500">✨</span>
               <span>奇妙星語言</span>
             </span>
-            <span class="hidden sm:inline-block text-[9px] font-black font-mono px-1.5 py-0.2 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider" title="版本 B.26.12.16.02（KaiQuest Unified Family Pass）">B.26.12.16.02</span>
+            <span class="hidden sm:inline-block text-[9px] font-black font-mono px-1.5 py-0.2 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider" title="版本 B.26.12.16.03（KaiQuest Unified Family Pass）">B.26.12.16.03</span>
           </div>
           <!-- Mini Unlocked Badges Ribbon below Logo -->
           <div id="logoHonorBadgesBar" onclick="event.stopPropagation(); openHonorHallModal();" class="mt-1 cursor-pointer hidden sm:flex items-center gap-0.5 bg-amber-50/90 hover:bg-amber-100 border border-amber-300/80 rounded-full px-1.5 py-0.2 transition shadow-2xs group-hover:border-amber-400 max-w-[130px] truncate" title="點擊開啟「榮譽殿堂」查看全部獎盃與寶藏">
@@ -4696,8 +4696,8 @@
           <div class="p-2.5 rounded-xl bg-white/90 border border-teal-200 flex items-start gap-2">
             <span class="w-6 h-6 rounded-full bg-teal-500 text-white font-black text-[10px] flex items-center justify-center shrink-0">D5</span>
             <div>
-              <div id="tlStep1Title" class="font-black text-slate-900">第 5 天（Day 5）：成長提醒</div>
-              <div id="tlStep1Desc" class="text-[10px] text-slate-600 mt-0.5">寄送孩子成長週報 ＋ 到期溫馨提醒</div>
+              <div id="tlStep1Title" class="font-black text-slate-900">第 5 天（Day 5）：安心檢視</div>
+              <div id="tlStep1Desc" class="text-[10px] text-slate-600 mt-0.5">檢視孩子學習成果，隨時可於系統設定取消</div>
             </div>
           </div>
           <div class="p-2.5 rounded-xl bg-white/90 border border-indigo-200 flex items-start gap-2">
@@ -5268,7 +5268,7 @@
   <!-- JAVASCRIPT APPLICATION CORE LOGIC                        -->
   <!-- ======================================================== -->
   <script>
-    const APP_VERSION = "B.26.12.16.02";
+    const APP_VERSION = "B.26.12.16.03";
     console.log("%c KaiSpeak " + APP_VERSION + " Active ", "background: #4F46E5; color: #fff; font-weight: bold; border-radius: 4px; padding: 2px 8px; font-size: 12px;");
 
     // ========================================================
@@ -6415,8 +6415,8 @@
         const reminderDay = effectiveTrialDays >= 14 ? 12 : 5;
         if (s0t) s0t.textContent = isEn ? 'Today (Day 0): $0' : '今天（Day 0）：NT$0';
         if (s0d) s0d.textContent = isEn ? 'Full VIP access unlocked immediately' : '立即解鎖全部 VIP 功能與 5 島探險';
-        if (s1t) s1t.textContent = isEn ? `Day ${reminderDay}: Growth Report & Reminder` : `第 ${reminderDay} 天（Day ${reminderDay}）：成長提醒`;
-        if (s1d) s1d.textContent = isEn ? 'Weekly progress report + friendly trial alert' : '寄送孩子成長週報 ＋ 到期溫馨提醒';
+        if (s1t) s1t.textContent = isEn ? `Day ${reminderDay}: Check Progress` : `第 ${reminderDay} 天（Day ${reminderDay}）：安心檢視`;
+        if (s1d) s1d.textContent = isEn ? 'Review progress · manage or cancel anytime' : '檢視孩子學習成果，隨時可於系統設定取消';
         if (s2t) s2t.textContent = isEn ? `Day ${effectiveTrialDays}: Continue or 1-Tap Cancel` : `第 ${effectiveTrialDays} 天（Day ${effectiveTrialDays}）：自由決定`;
         if (s2d) s2d.textContent = isEn ? 'Keep growing or cancel anytime in 1 tap' : '喜歡再續約，不喜歡一鍵免費取消';
       } else {
