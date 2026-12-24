@@ -346,8 +346,14 @@ class NoCacheHandler(http.server.SimpleHTTPRequestHandler):
         self.end_headers()
 
     def do_HEAD(self):
-        if self.path.startswith('/api/'):
-            self.do_GET()
+        if self.path.startswith('/api/tts'):
+            self.send_response(200)
+            self.send_header('Content-Type', 'audio/mp4')
+            self.end_headers()
+        elif self.path.startswith('/api/'):
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json')
+            self.end_headers()
         else:
             super().do_HEAD()
 

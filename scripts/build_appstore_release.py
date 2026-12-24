@@ -165,8 +165,10 @@ def main():
     beta_ver = m.group(1)
     prod_ver = "A" + beta_ver[1:]
 
-    # 1. Flip channel flag and version B -> A
+    # 1. Flip channel flag, dev simulator/video-unlock flags, and version B -> A
     out = html.replace('const KAI_BUILD_CHANNEL = "BETA";', 'const KAI_BUILD_CHANNEL = "APPSTORE_PROD";')
+    out = out.replace('const DEV_SIMULATE_STAGE_CLEAR_ENABLED = true;', 'const DEV_SIMULATE_STAGE_CLEAR_ENABLED = false;')
+    out = out.replace('const DEV_PREVIEW_UNLOCK_ALL_VIDEOS = true;', 'const DEV_PREVIEW_UNLOCK_ALL_VIDEOS = false;')
     out = out.replace(beta_ver, prod_ver)
 
     # 2. Strip external Cloudflare dashboard link inside hidden modal markup for App Store static scan safety
@@ -179,6 +181,8 @@ def main():
 
     # 4. Pre-flight compliance checks
     assert 'const KAI_BUILD_CHANNEL = "APPSTORE_PROD";' in out, "Channel flag not flipped"
+    assert 'const DEV_SIMULATE_STAGE_CLEAR_ENABLED = false;' in out, "DEV_SIMULATE_STAGE_CLEAR_ENABLED not disabled"
+    assert 'const DEV_PREVIEW_UNLOCK_ALL_VIDEOS = false;' in out, "DEV_PREVIEW_UNLOCK_ALL_VIDEOS not disabled"
     assert prod_ver in out and beta_ver not in out, "Version replacement incomplete"
     assert not re.search(r"AIzaSy[0-9A-Za-z_-]{20,}", out), "SECURITY FAIL: Hardcoded Google API key detected!"
     assert "dash.cloudflare.com" not in out, "External Cloudflare dashboard link still present!"
