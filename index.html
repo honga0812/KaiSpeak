@@ -11,7 +11,7 @@
     (function() {
       try {
         const KAI_BUILD_CHANNEL = "APPSTORE_PROD";
-        const LATEST_VER = "A.26.12.16.03";
+        const LATEST_VER = "A.26.12.24.01";
         const urlParams = new URLSearchParams(window.location.search);
         if (urlParams.get("v") !== LATEST_VER) {
           urlParams.set("v", LATEST_VER);
@@ -212,6 +212,32 @@
     }
     .beast-lightning-glow {
       animation: beastLightningGlow 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Global Audio-Playing Visual Feedback (.kai-audio-playing) */
+    @keyframes kaiAudioPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.65), 0 0 0 2px rgba(79, 70, 229, 0.55);
+      }
+      50% {
+        box-shadow: 0 0 0 7px rgba(56, 189, 248, 0), 0 0 0 3px rgba(56, 189, 248, 0.9);
+      }
+    }
+    .kai-audio-playing {
+      animation: kaiAudioPulse 1.05s cubic-bezier(0.4, 0, 0.6, 1) infinite !important;
+      position: relative;
+      outline: 2px solid #38BDF8 !important;
+      outline-offset: 1px;
+    }
+    .kai-audio-playing::after {
+      content: " 🎶";
+      display: inline-block;
+      margin-left: 2px;
+      animation: kaiWaveBounce 0.65s ease-in-out infinite alternate;
+    }
+    @keyframes kaiWaveBounce {
+      0% { transform: scale(0.9) translateY(0px); opacity: 0.75; }
+      100% { transform: scale(1.15) translateY(-1.5px); opacity: 1; }
     }
 
     /* ======================================================== */
@@ -507,8 +533,8 @@
               <span>奇妙星語言</span>
             </span>
             <div class="mt-2 flex items-center">
-              <span class="text-[10px] font-black font-mono px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider inline-flex items-center" title="版本 A.26.12.16.03（KaiQuest Unified Family Pass）">
-                A.26.12.16.03
+              <span class="text-[10px] font-black font-mono px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider inline-flex items-center" title="版本 A.26.12.24.01（KaiQuest Unified Family Pass）">
+                A.26.12.24.01
               </span>
             </div>
           </div>
@@ -527,7 +553,7 @@
           <div>
             <div class="flex items-center gap-1.5 flex-wrap">
               <span class="text-xs font-black text-indigo-950">家長雲端主帳號</span>
-              <span id="gateParentAccountStatusBadge" class="text-[9px] px-2 py-0.2 rounded-full font-bold bg-slate-200 text-slate-700">未登入 (本機訪客)</span>
+              <span id="gateParentAccountStatusBadge" class="text-[9px] px-2 py-0.5 rounded-full font-bold bg-slate-200 text-slate-700">未登入 (本機訪客)</span>
             </div>
             <p id="gateParentAccountHint" class="text-[10px] text-slate-500 mt-0.5">綁定帳號即可跨 iPad/iPhone/電腦同步 VIP 購買狀態與小朋友進度</p>
           </div>
@@ -560,43 +586,36 @@
 
       <!-- State 2: When no profiles OR clicked Add Child -> Show Create Form -->
       <div id="gateCreateProfileView" class="w-full flex flex-col items-center hidden">
-        <div id="gateAvatarPreview" class="w-18 h-18 sm:w-20 sm:h-20 rounded-full bg-gradient-to-tr from-amber-400 to-orange-500 flex items-center justify-center text-4xl shadow-xl mb-3 border-4 border-white ring-4 ring-indigo-100 overflow-hidden">
-          👶
-        </div>
-        <h3 id="gateCreateTitle" class="text-base sm:text-lg font-black text-slate-800 mb-1">
-          建立小朋友學員檔案
-        </h3>
-        <p id="gateCreateSubtitle" class="text-xs text-slate-500 mb-3">
-          支援相機拍照或相簿上傳真實照片，設定年級即可開始英語冒險！
-        </p>
-
-        <!-- Quick Login Hint Banner for Existing Parents -->
-        <div class="w-full bg-purple-50 border border-purple-200 rounded-2xl p-2.5 mb-3 flex items-center justify-between text-left flex-wrap gap-2">
-          <div class="text-[11px] text-purple-950 leading-tight">
-            <span class="font-bold flex items-center gap-1"><span>🔑</span><span>已有家長帳號或曾在其他設備購買 VIP？</span></span>
-            <span class="text-slate-500 block text-[10px] mt-0.5">點此登入即可一鍵同步所有載具學員檔案與 VIP 旗艦權益！</span>
+        <div class="flex items-center gap-3 w-full mb-2.5 text-left">
+          <div id="gateAvatarPreview" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-tr from-amber-400 to-orange-500 flex items-center justify-center text-3xl shadow-lg border-4 border-white ring-2 ring-indigo-100 overflow-hidden shrink-0">
+            👶
           </div>
-          <button type="button" onclick="openParentAccountModal()" class="shrink-0 px-3 py-1.5 bg-purple-600 hover:bg-purple-700 text-white font-black text-xs rounded-xl shadow-xs active:scale-95 transition">
-            登入同步
-          </button>
+          <div class="min-w-0">
+            <h3 id="gateCreateTitle" class="text-base sm:text-lg font-black text-slate-800 leading-tight">
+              建立小朋友學員檔案
+            </h3>
+            <p id="gateCreateSubtitle" class="text-[11px] text-slate-500 mt-0.5">
+              可拍照、上傳照片或選吉祥物，填好暱稱與年級立即開始英語冒險！
+            </p>
+          </div>
         </div>
 
         <!-- Inline Error Banner -->
-        <div id="gateCreateErrorMsg" class="hidden w-full p-2 mb-3 bg-rose-50 border border-rose-200 text-rose-600 rounded-xl text-xs font-bold text-center"></div>
+        <div id="gateCreateErrorMsg" class="hidden w-full p-2 mb-2.5 bg-rose-50 border border-rose-200 text-rose-600 rounded-xl text-xs font-bold text-center"></div>
 
-        <div class="w-full text-left space-y-3.5 mb-4 bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200">
+        <div class="w-full text-left space-y-2.5 mb-3 bg-slate-50 p-3.5 sm:p-4 rounded-2xl border border-slate-200">
           <div>
             <label class="text-xs font-bold text-slate-700 mb-1.5 block">1. 設定學員專屬大頭相片：</label>
             
             <!-- Photo Upload & Camera Action Buttons -->
-            <div class="flex items-center gap-2 mb-2.5">
-              <button type="button" onclick="triggerGateCameraCapture()" class="flex-1 py-2 px-3 bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white rounded-xl text-xs font-black transition flex items-center justify-center gap-1.5 shadow-sm active:scale-95">
+            <div class="flex items-center gap-2 mb-2">
+              <button type="button" onclick="triggerGateCameraCapture()" class="flex-1 py-1.5 px-3 bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white rounded-xl text-xs font-black transition flex items-center justify-center gap-1.5 shadow-sm active:scale-95">
                 <span>📷 相機拍照</span>
               </button>
-              <button type="button" onclick="document.getElementById('gateAlbumFileInput').click()" class="flex-1 py-2 px-3 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-xl text-xs font-black transition flex items-center justify-center gap-1.5 shadow-xs active:scale-95">
+              <button type="button" onclick="document.getElementById('gateAlbumFileInput').click()" class="flex-1 py-1.5 px-3 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-xl text-xs font-black transition flex items-center justify-center gap-1.5 shadow-xs active:scale-95">
                 <span>🖼️ 相簿選相片</span>
               </button>
-              <button type="button" id="gateClearPhotoBtn" onclick="clearGateCustomPhoto()" class="hidden px-2.5 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-xl text-xs font-bold transition active:scale-95" title="清除相片換回卡通圖示">
+              <button type="button" id="gateClearPhotoBtn" onclick="clearGateCustomPhoto()" class="hidden px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-xl text-xs font-bold transition active:scale-95" title="清除相片換回卡通圖示">
                 ✕ 清除相片
               </button>
             </div>
@@ -606,48 +625,52 @@
             <input type="file" id="gateCameraMobileInput" accept="image/*" capture="user" class="hidden" onchange="handleGatePhotoFile(event)">
             <input type="file" id="globalChangeAvatarFileInput" accept="image/*" class="hidden" onchange="handleGlobalChangeAvatarFile(event)">
 
-            <div class="text-[11px] font-bold text-slate-500 mb-1.5">或點選吉祥物卡通圖示：</div>
-            <div id="gateAvatarPicker" class="flex items-center gap-2 flex-wrap">
+            <div class="text-[11px] font-bold text-slate-500 mb-1">或點選吉祥物卡通圖示：</div>
+            <div id="gateAvatarPicker" class="flex items-center gap-1.5 flex-wrap">
               <!-- Emojis injected by JS -->
             </div>
           </div>
 
-          <div>
-            <label class="text-xs font-bold text-slate-700 mb-1 block">2. 小朋友暱稱或英文名：</label>
-            <input type="text" id="gateInputName" placeholder="例如：Mia, Leo, 晨晨" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:border-indigo-600 font-bold bg-white">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="text-xs font-bold text-slate-700 mb-1 block">2. 小朋友暱稱或英文名：</label>
+              <input type="text" id="gateInputName" placeholder="例如：Mia, Leo, 晨晨" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:border-indigo-600 font-bold bg-white">
+            </div>
+
+            <div>
+              <label class="text-xs font-bold text-slate-700 mb-1 block">3. 年級程度（自適應起點）：</label>
+              <select id="gateSelectGrade" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:outline-none focus:border-indigo-600 font-bold bg-white">
+                <option value="幼兒園大班/國小低年級">幼兒園大班 / 國小低年級（初學 3~4 詞）</option>
+                <option value="國小二年級" selected>國小二年級（基礎穩固 5~6 詞）</option>
+                <option value="國小三年級">國小三年級（日常應用，循序漸進）</option>
+                <option value="國小中高年級">國小中高年級（進階拓展 7~9 詞）</option>
+              </select>
+            </div>
           </div>
 
-          <div>
-            <label class="text-xs font-bold text-slate-700 mb-1 block">3. 年級程度（智能自適應起點）：</label>
-            <select id="gateSelectGrade" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-300 focus:outline-none focus:border-indigo-600 font-bold bg-white">
-              <option value="幼兒園大班/國小低年級">幼兒園大班 / 國小低年級（初學啟蒙，以 3~4 詞短句為主）</option>
-              <option value="國小二年級" selected>國小二年級（基礎穩固，日常對話 5~6 詞）</option>
-              <option value="國小三年級">國小三年級（日常應用，循序漸進）</option>
-              <option value="國小中高年級">國小中高年級（進階拓展，挑戰 7~9 詞長句）</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="text-xs font-bold text-slate-700 mb-1 block">
-              4. 設定 4 位數安全密碼（PIN 碼，預設為 1234）：
-              <span class="text-[11px] text-slate-400 font-normal">（可留空自動使用 1234）</span>
-            </label>
-            <input type="password" maxlength="4" id="gateInputPin" placeholder="例如：1234（留空則自動設為 1234）" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:border-indigo-600 font-mono tracking-widest font-black bg-white">
-            <span class="text-[10px] text-indigo-600 font-bold mt-1 block">💡 提示：家長緊急萬能碼為 8888。</span>
-          </div>
+          <details class="rounded-xl bg-white/80 border border-slate-200/80 px-3 py-2">
+            <summary class="cursor-pointer text-xs font-bold text-slate-600 select-none flex items-center justify-between">
+              <span>🔐 進階安全設定：自訂 4 位數 PIN 碼（預設 1234）</span>
+              <span class="text-[10px] text-indigo-600 font-bold">選填 ▾</span>
+            </summary>
+            <div class="mt-2">
+              <input type="password" maxlength="4" id="gateInputPin" placeholder="留空則自動設為 1234" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:border-indigo-600 font-mono tracking-widest font-black bg-white">
+              <span class="text-[10px] text-indigo-600 font-bold mt-1 block">💡 提示：家長緊急萬能碼為 8888。</span>
+            </div>
+          </details>
         </div>
 
         <div class="flex items-center gap-2 w-full">
-          <button type="button" onclick="confirmGateCreateProfile()" class="flex-1 py-3 px-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-black text-xs sm:text-sm shadow-lg shadow-indigo-200 transition active:scale-95">
+          <button type="button" onclick="confirmGateCreateProfile()" class="flex-1 py-2.5 px-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-black text-xs sm:text-sm shadow-lg shadow-indigo-200 transition active:scale-95">
             🌟 立即建立並開始學習
           </button>
-          <button type="button" id="gateCancelCreateBtn" onclick="cancelGateCreate()" class="px-5 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs sm:text-sm transition">
+          <button type="button" id="gateCancelCreateBtn" onclick="cancelGateCreate()" class="px-5 py-2.5 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs sm:text-sm transition">
             返回
           </button>
         </div>
 
         <!-- Quick Demo Button on Create View if empty -->
-        <button id="gateQuickDemoBtn" type="button" onclick="resetToDemoProfiles()" class="mt-3 text-xs text-indigo-600 hover:text-indigo-800 underline font-bold">
+        <button id="gateQuickDemoBtn" type="button" onclick="resetToDemoProfiles()" class="mt-2.5 text-xs text-indigo-600 hover:text-indigo-800 underline font-bold">
           ⚡ 快速體驗：一鍵載入示範學員（Kai 525天 / PIN: 1234）
         </button>
       </div>
@@ -707,8 +730,8 @@
   <!-- ======================================================== -->
   <!-- WEBCAM CAMERA SNAPSHOT MODAL                             -->
   <!-- ======================================================== -->
-  <div id="cameraCaptureModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-[80] hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl p-5 sm:p-6 max-w-sm w-full shadow-2xl border border-indigo-100 flex flex-col items-center text-center">
+  <div id="cameraCaptureModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-[80] hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl p-5 sm:p-6 max-w-sm w-full shadow-2xl border border-indigo-100 flex flex-col items-center text-center my-auto max-h-[92dvh] overflow-y-auto">
       <div class="flex items-center justify-between w-full mb-3">
         <h4 class="text-sm sm:text-base font-black text-indigo-950 flex items-center gap-2">
           <span>📷</span> 拍攝學員大頭相片
@@ -756,10 +779,10 @@
               <span class="hidden sm:inline text-[9px] text-amber-500">✨</span>
               <span>奇妙星語言</span>
             </span>
-            <span class="hidden sm:inline-block text-[9px] font-black font-mono px-1.5 py-0.2 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider" title="版本 A.26.12.16.03（KaiQuest Unified Family Pass）">A.26.12.16.03</span>
+            <span class="hidden sm:inline-block text-[9px] font-black font-mono px-2 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider" title="版本 A.26.12.24.01（KaiQuest Unified Family Pass）">A.26.12.24.01</span>
           </div>
           <!-- Mini Unlocked Badges Ribbon below Logo -->
-          <div id="logoHonorBadgesBar" onclick="event.stopPropagation(); openHonorHallModal();" class="mt-1 cursor-pointer hidden sm:flex items-center gap-0.5 bg-amber-50/90 hover:bg-amber-100 border border-amber-300/80 rounded-full px-1.5 py-0.2 transition shadow-2xs group-hover:border-amber-400 max-w-[130px] truncate" title="點擊開啟「榮譽殿堂」查看全部獎盃與寶藏">
+          <div id="logoHonorBadgesBar" onclick="event.stopPropagation(); openHonorHallModal();" class="mt-1 cursor-pointer hidden sm:inline-flex items-center gap-1 bg-amber-50/90 hover:bg-amber-100 border border-amber-300/80 rounded-full px-2 py-0.5 transition shadow-2xs group-hover:border-amber-400 whitespace-nowrap" title="點擊開啟「榮譽殿堂」查看全部獎盃與寶藏">
             <!-- Injected by JS: renderLogoHonorBadges() -->
           </div>
         </div>
@@ -774,8 +797,8 @@
           <div class="text-left leading-tight">
             <div class="flex items-center gap-1">
               <span id="headerProfileName" class="font-black text-xs text-violet-950">Kai</span>
-              <span id="headerProfileGrade" class="hidden xl:inline-block text-[9px] bg-violet-200 text-violet-800 px-1.5 py-0.2 rounded-full font-bold">國小二年級</span>
-              <span id="headerVipBadge" onclick="event.stopPropagation(); openVipUpgradeModal('header_pill');" class="text-[9px] font-black px-1.5 py-0.2 rounded-md bg-amber-100 text-amber-800 border border-amber-300 hover:bg-amber-200 cursor-pointer shadow-2xs active:scale-95 transition" title="查看 VIP 權益或兌換啟動碼">🌿 Free</span>
+              <span id="headerProfileGrade" class="hidden xl:inline-block text-[9px] bg-violet-200 text-violet-800 px-1.5 py-0.5 rounded-full font-bold">國小二年級</span>
+              <span id="headerVipBadge" onclick="event.stopPropagation(); openVipUpgradeModal('header_pill');" class="text-[9px] font-black px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-300 hover:bg-amber-200 cursor-pointer shadow-2xs active:scale-95 transition" title="查看 VIP 權益或兌換啟動碼">🌿 Free</span>
             </div>
             <div class="text-[9px] text-violet-600 font-bold hidden xl:flex items-center gap-1">
               <span id="headerProfileLevelBadge">🟢 程度: 基礎入門</span>
@@ -841,17 +864,17 @@
       <div class="flex-1 min-w-[270px] max-w-xl grid grid-cols-3 gap-1 sm:gap-2 bg-slate-100/90 p-0.5 sm:p-1 rounded-xl border border-slate-200/80 shadow-inner">
         <button id="navQuestBtn" onclick="switchAppMode('quest')" class="flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-black shadow-[0_4px_12px_rgba(79,70,229,0.30)] border-b-2 border-indigo-900 transition active:scale-95 whitespace-nowrap select-none">
           <span class="text-xs sm:text-sm font-extrabold whitespace-nowrap">🎯 每日任務</span>
-          <span class="text-[9px] bg-amber-400 text-amber-950 px-1.5 py-0.2 rounded-full font-black shadow-xs shrink-0 hidden sm:inline-block whitespace-nowrap">10詞動態</span>
+          <span class="text-[9px] bg-amber-400 text-amber-950 px-1.5 py-0.5 rounded-full font-black shadow-xs shrink-0 hidden sm:inline-block whitespace-nowrap">10詞動態</span>
         </button>
 
         <button id="navFreeBtn" onclick="switchAppMode('free')" class="flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg sm:rounded-xl text-slate-600 hover:text-indigo-900 hover:bg-white/80 font-bold transition active:scale-95 whitespace-nowrap select-none">
           <span class="text-xs sm:text-sm font-extrabold whitespace-nowrap">📚 自由練習</span>
-          <span class="text-[9px] bg-slate-200 text-slate-600 px-1 py-0.2 rounded-full font-bold shrink-0 hidden sm:inline-block whitespace-nowrap">字卡·糾音</span>
+          <span class="text-[9px] bg-slate-200 text-slate-600 px-1.5 py-0.5 rounded-full font-bold shrink-0 hidden sm:inline-block whitespace-nowrap">字卡·糾音</span>
         </button>
 
         <button id="navAdventureBtn" onclick="switchAppMode('adventure')" class="flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg sm:rounded-xl text-slate-600 hover:text-indigo-900 hover:bg-white/80 font-bold transition active:scale-95 whitespace-nowrap select-none">
           <span class="text-xs sm:text-sm font-extrabold whitespace-nowrap">🗺️ 探險島</span>
-          <span class="text-[9px] bg-indigo-100 text-indigo-700 px-1 py-0.2 rounded-full font-bold shrink-0 hidden sm:inline-block whitespace-nowrap">迷霧闖關</span>
+          <span class="text-[9px] bg-indigo-100 text-indigo-700 px-1.5 py-0.5 rounded-full font-bold shrink-0 hidden sm:inline-block whitespace-nowrap">迷霧闖關</span>
         </button>
       </div>
 
@@ -861,7 +884,7 @@
         <button onclick="openKaiVoicePlannerModal()" title="AI 語音聊學 · 跟 Kai 說說今天想學什麼？" class="jelly-btn-3d px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 hover:from-emerald-600 hover:to-teal-600 text-white border border-teal-300 border-b-2 border-b-teal-700 text-xs sm:text-sm font-black transition flex items-center gap-1.5 shadow-sm active:translate-y-0.5 whitespace-nowrap">
           <span class="text-sm sm:text-base animate-pulse">🎙️</span>
           <span>語音聊學</span>
-          <span class="text-[9px] bg-white/30 text-white px-1.5 py-0.2 rounded-full font-extrabold hidden xs:inline-block">AI規劃</span>
+          <span class="text-[9px] bg-white/30 text-white px-1.5 py-0.5 rounded-full font-extrabold hidden xs:inline-block">AI規劃</span>
         </button>
 
         <!-- Honor Hall Dedicated Button -->
@@ -1163,8 +1186,8 @@
   <!-- ======================================================== -->
   <!-- STREAK SHIELD & ENERGY CENTER MODAL                      -->
   <!-- ======================================================== -->
-  <div id="streakShieldModal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto hidden">
-    <div class="bg-white rounded-3xl p-4 sm:p-5 max-w-sm sm:max-w-md w-full shadow-2xl border border-amber-100 text-center flex flex-col items-center my-auto">
+  <div id="streakShieldModal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-[86] flex items-center justify-center p-3 sm:p-4 overflow-y-auto hidden">
+    <div class="bg-white rounded-3xl p-4 sm:p-5 max-w-sm sm:max-w-md w-full shadow-2xl border border-amber-100 text-center flex flex-col items-center my-auto max-h-[92dvh] overflow-y-auto">
       
       <div class="flex items-center justify-between w-full pb-2 border-b border-slate-100 mb-2.5">
         <div class="flex items-center gap-2">
@@ -1218,8 +1241,6 @@
 
       <div class="w-full bg-slate-50 rounded-xl p-2 text-left text-[10px] text-slate-600 mb-2.5 border border-slate-200/70 space-y-0.5">
         <div class="font-bold text-slate-700">⚡ 能量規則：每日任務 +50 點 · 優秀發音 +5 點 · 補簽 -100 點</div>
-      </div>
-        </div>
       </div>
 
       <div class="w-full flex flex-col gap-2">
@@ -1384,10 +1405,10 @@
         <div>
           <div class="flex items-center gap-2 flex-wrap">
             <h2 class="text-xs sm:text-sm md:text-base font-extrabold">今日打卡任務 (動態 10 詞流)</h2>
-            <button onclick="toggleStreakShieldModal()" class="text-[9px] sm:text-[10px] bg-amber-400 hover:bg-amber-300 text-amber-950 font-black px-2 py-0.2 rounded-full shadow-xs flex items-center gap-1 transition">
+            <button onclick="toggleStreakShieldModal()" class="text-[9px] sm:text-[10px] bg-amber-400 hover:bg-amber-300 text-amber-950 font-black px-2 py-0.5 rounded-full shadow-xs flex items-center gap-1 transition">
               🔥 連續 <span id="questStreakDays">525</span> 天
             </button>
-            <button onclick="toggleStreakShieldModal()" class="text-[9px] sm:text-[10px] bg-white/20 hover:bg-white/30 text-white font-extrabold px-2 py-0.2 rounded-full flex items-center gap-1 transition">
+            <button onclick="toggleStreakShieldModal()" class="text-[9px] sm:text-[10px] bg-white/20 hover:bg-white/30 text-white font-extrabold px-2 py-0.5 rounded-full flex items-center gap-1 transition">
               ⚡ <span id="bannerEnergyNum">350</span> 點
             </button>
           </div>
@@ -1434,7 +1455,7 @@
       <div class="md:col-span-7 flex flex-col gap-2 sm:gap-2.5">
         <div id="questStateBanner" class="w-full py-1.5 px-3 rounded-xl bg-indigo-50 border border-indigo-100 text-center font-bold text-indigo-800 text-xs flex items-center justify-center gap-2 shadow-inner transition-all duration-300">
           <span id="questStateIcon" class="text-base">🔊</span>
-          <span id="questStateText">點選上方「開始挑戰」或播放範讀</span>
+          <span id="questStateText">點選「🔊 聽示範」或麥克風開始挑戰</span>
         </div>
 
         <div class="flex-1 bg-white rounded-3xl p-3.5 sm:p-4 md:p-5 shadow-lg shadow-indigo-100/60 border border-indigo-50 flex flex-col items-center justify-center text-center relative min-h-[220px] sm:min-h-[250px] md:min-h-[270px]">
@@ -1527,14 +1548,14 @@
             <span>⚡ 我念完了，立即評分！</span>
           </button>
 
-          <div class="flex items-center gap-1 sm:gap-1.5 flex-wrap justify-center w-full">
-            <button onclick="replayQuestDemoAudio()" class="flex-1 py-1.5 px-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-100 transition flex items-center justify-center gap-1 shadow-2xs active:scale-95">
-              <span>🔊 聽範讀</span>
+          <div class="flex items-center gap-1.5 flex-wrap justify-center w-full">
+            <button id="questReplayAudioBtn" type="button" onclick="replayQuestDemoAudio(this)" class="flex-1 min-h-[44px] py-2 px-3 rounded-xl bg-indigo-50 border-2 border-indigo-200 text-indigo-800 text-xs sm:text-sm font-black hover:bg-indigo-100 transition flex items-center justify-center gap-1 shadow-xs active:scale-95">
+              <span>🔊 聽示範</span>
             </button>
-            <button onclick="retryQuestCurrentStep()" class="flex-1 py-1.5 px-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-100 transition flex items-center justify-center gap-1 shadow-2xs active:scale-95">
+            <button type="button" onclick="retryQuestCurrentStep()" class="flex-1 min-h-[44px] py-2 px-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-100 transition flex items-center justify-center gap-1 shadow-2xs active:scale-95">
               <span>🔄 重讀</span>
             </button>
-            <button onclick="skipQuestStep()" class="flex-1 py-1.5 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center justify-center gap-1 shadow-2xs active:scale-95">
+            <button type="button" onclick="skipQuestStep()" class="flex-1 min-h-[44px] py-2 px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center justify-center gap-1 shadow-2xs active:scale-95">
               <span>⏭️ 跳過</span>
             </button>
           </div>
@@ -1590,8 +1611,10 @@
       </div>
     </div>
 
-    <!-- Category Filter Pills with Kai Story Integration -->
-    <div class="flex items-center gap-1.5 overflow-x-auto hide-scrollbar text-xs w-full py-1">
+    <!-- Category Filter Pills with Scroll Arrows & Kai Story Integration -->
+    <div class="relative flex items-center gap-1 w-full">
+      <button type="button" onclick="const r=document.getElementById('freeCategoryScrollRow'); if(r) r.scrollBy({left:-260,behavior:'smooth'});" class="shrink-0 w-7 h-7 rounded-full bg-white hover:bg-indigo-50 border border-slate-200 text-slate-600 hover:text-indigo-700 font-black text-xs shadow-xs flex items-center justify-center active:scale-95 transition" title="向左捲動分類" aria-label="向左捲動分類">◀</button>
+      <div id="freeCategoryScrollRow" class="flex-1 flex items-center gap-1.5 overflow-x-auto hide-scrollbar text-xs py-1 scroll-smooth">
       <button onclick="setFreeCategory('all')" class="free-cat-btn active px-3.5 py-1.5 rounded-xl font-bold bg-indigo-600 text-white shadow-sm whitespace-nowrap" data-cat="all">全部單字 (800)</button>
       <button onclick="setFreeCategory('phrases')" class="free-cat-btn px-3.5 py-1.5 rounded-xl font-black bg-gradient-to-r from-emerald-100 via-teal-100 to-cyan-100 text-emerald-950 border border-emerald-300 hover:from-emerald-200 hover:to-teal-200 whitespace-nowrap shadow-sm flex items-center gap-1.5 active:scale-95 transition" data-cat="phrases">
         <span class="text-sm">🌟</span>
@@ -1618,6 +1641,8 @@
       <button onclick="setFreeCategory('clothes')" class="free-cat-btn px-3.5 py-1.5 rounded-xl font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 whitespace-nowrap" data-cat="clothes">👗 服飾 (80)</button>
       <button onclick="setFreeCategory('colors_shapes')" class="free-cat-btn px-3.5 py-1.5 rounded-xl font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 whitespace-nowrap" data-cat="colors_shapes">🎨 色彩 (80)</button>
       <button onclick="setFreeCategory('actions')" class="free-cat-btn px-3.5 py-1.5 rounded-xl font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 whitespace-nowrap" data-cat="actions">🏃 律動 (80)</button>
+      </div>
+      <button type="button" onclick="const r=document.getElementById('freeCategoryScrollRow'); if(r) r.scrollBy({left:260,behavior:'smooth'});" class="shrink-0 w-7 h-7 rounded-full bg-white hover:bg-indigo-50 border border-slate-200 text-slate-600 hover:text-indigo-700 font-black text-xs shadow-xs flex items-center justify-center active:scale-95 transition" title="向右捲動更多分類" aria-label="向右捲動更多分類">▶</button>
     </div>
 
         <!-- Kai Phrase Island Navigator Banner -->
@@ -1754,7 +1779,7 @@
           <!-- Action Buttons Bar: Listen + Record + Early Finish -->
           <div class="flex flex-col gap-2 pt-1">
             <div class="flex items-center gap-2">
-              <button type="button" onclick="playFreeTargetAudio()" class="jelly-btn-3d flex-1 py-3 px-3 rounded-2xl bg-white text-indigo-950 hover:bg-indigo-50 font-black text-xs sm:text-sm border-2 border-indigo-100 border-b-4 border-b-indigo-200 shadow-sm transition flex items-center justify-center gap-1.5 active:translate-y-1 active:border-b-2" title="播放母語示範發音">
+              <button id="freeDemoAudioBtn" type="button" onclick="playFreeTargetAudio(null, this)" class="jelly-btn-3d flex-1 py-3 px-3 rounded-2xl bg-white text-indigo-950 hover:bg-indigo-50 font-black text-xs sm:text-sm border-2 border-indigo-100 border-b-4 border-b-indigo-200 shadow-sm transition flex items-center justify-center gap-1.5 active:translate-y-1 active:border-b-2" title="播放母語示範發音">
                 <span class="text-base">🔊</span>
                 <span>聽示範</span>
               </button>
@@ -1903,7 +1928,7 @@
               </span>
             </div>
             <p class="text-xs sm:text-sm text-indigo-100/90 mt-1 leading-relaxed font-medium">
-              每座島嶼皆擁有專屬的遊戲化口語機制！<strong>🌿 免費版暢玩第一島「隕石語音擊墜島」</strong>，解鎖第二島及後續進階秘境島嶼請購買升級 <strong>👑 VIP 旗艦會員</strong>！
+              每座島嶼皆擁有專屬的遊戲化口語機制！<strong>🌿 第一島全免費暢玩，第 2–5 島開放第 1 關免費體驗</strong>，升級 <strong>👑 VIP 旗艦會員</strong>解鎖全關卡！
             </p>
           </div>
         </div>
@@ -2798,7 +2823,7 @@
         </div>
 
         <!-- Central Creature Visual Stage & Shield Barrier -->
-        <div id="beastStageContainer" class="relative w-full h-64 sm:h-72 md:h-80 rounded-3xl overflow-hidden border-2 border-emerald-500/50 shadow-2xl flex flex-col justify-between p-4 bg-gradient-to-b from-emerald-950 via-slate-900 to-indigo-950 select-none">
+        <div id="beastStageContainer" class="relative w-full h-52 sm:h-60 md:h-64 rounded-3xl overflow-hidden border-2 border-emerald-500/50 shadow-2xl flex flex-col justify-between p-3 sm:p-3.5 bg-gradient-to-b from-emerald-950 via-slate-900 to-indigo-950 select-none">
           
           <!-- Atmospheric particles & glow -->
           <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_top,rgba(16,185,129,0.2)_0%,transparent_70%)]"></div>
@@ -2833,7 +2858,7 @@
               </div>
 
               <!-- Beast Avatar Big Graphic -->
-              <div id="beastAvatarDisplay" class="relative w-36 sm:w-44 md:w-52 h-36 sm:h-44 md:h-52 rounded-3xl overflow-hidden border-2 border-emerald-400/60 shadow-[0_15px_35px_rgba(0,0,0,0.8)] filter drop-shadow transition-all duration-300 pointer-events-none select-none bg-slate-900 flex items-center justify-center">
+              <div id="beastAvatarDisplay" class="relative w-28 sm:w-36 md:w-40 h-28 sm:h-36 md:h-40 rounded-3xl overflow-hidden border-2 border-emerald-400/60 shadow-[0_15px_35px_rgba(0,0,0,0.8)] filter drop-shadow transition-all duration-300 pointer-events-none select-none bg-slate-900 flex items-center justify-center">
                 <img id="beastAvatarImg" src="images/ui/Buddy-1.jpeg" alt="神獸立繪" class="w-full h-full object-cover">
               </div>
 
@@ -2895,7 +2920,7 @@
             </div>
 
             <!-- Speak Audio Button -->
-            <button type="button" onclick="BeastGameEngine.playSentenceAudio()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold text-xs sm:text-sm shadow-md transition active:scale-95 flex items-center gap-1.5 shrink-0" title="聆聽 Kai 示範發音">
+            <button id="beastPlayAudioBtn" type="button" onclick="BeastGameEngine.playSentenceAudio(this)" class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold text-xs sm:text-sm shadow-md transition active:scale-95 flex items-center gap-1.5 shrink-0" title="聆聽 Kai 示範發音">
               <span>🔊</span> <span>聽 Kai 示範</span>
             </button>
           </div>
@@ -2933,7 +2958,7 @@
     <div id="advCandyIslandView" class="hidden flex-col gap-4 select-none">
       
       <!-- Top Navigation Header -->
-      <div class="flex items-center justify-between bg-white px-4 py-3 rounded-2xl border border-pink-100 shadow-sm flex-wrap gap-2">
+      <div id="candyIslandTopHeader" class="flex items-center justify-between bg-white px-4 py-3 rounded-2xl border border-pink-100 shadow-sm flex-wrap gap-2">
         <button type="button" onclick="showAdventureGrandMap()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-pink-50 text-pink-900 border border-slate-200 font-black text-xs sm:text-sm flex items-center gap-1.5 transition active:scale-95 shadow-2xs">
           <span>⬅️</span> <span>返回探險島星系</span>
         </button>
@@ -2944,7 +2969,7 @@
               <span>第四島 · 糖果聽音尋寶迷宮島</span>
               <span class="text-[10px] bg-pink-100 text-pink-700 font-bold px-2 py-0.5 rounded-full border border-pink-200">純盲聽辨音</span>
             </h2>
-            <p class="text-[10px] sm:text-xs text-slate-500 font-medium">聽美語辨析最小對立體與糖果密語，收集 3 把音波金鑰解鎖薑餅城堡！</p>
+            <p class="text-[10px] sm:text-xs text-slate-500 font-medium">聽美語辨析最小對立體與糖果密語，收集 4 把音波金鑰解鎖薑餅城堡！</p>
           </div>
         </div>
         <div class="flex items-center gap-2">
@@ -3087,32 +3112,32 @@
         </div>
 
         <!-- Central Audio Listening Stage (NO ENGLISH TEXT!) -->
-        <div class="relative w-full p-6 sm:p-8 rounded-3xl overflow-hidden bg-slate-950 border-2 border-pink-400/50 shadow-2xl flex flex-col items-center text-center gap-4">
+        <div class="relative w-full p-3.5 sm:p-4 rounded-3xl overflow-hidden bg-slate-950 border-2 border-pink-400/50 shadow-2xl flex flex-col items-center text-center gap-2">
           <img id="candyZoneSceneBg" src="images/islands/candy_zone1_gummy.jpeg" alt="糖果迷宮場景" class="absolute inset-0 w-full h-full object-cover opacity-35 transition-opacity duration-500 pointer-events-none">
           <div class="absolute inset-0 bg-gradient-to-b from-slate-950/80 via-slate-950/65 to-slate-950/90 pointer-events-none"></div>
-          <div class="relative z-10 flex flex-col items-center gap-3 w-full">
-          <div class="text-[11px] font-black tracking-widest text-pink-300 bg-pink-950/80 px-3 py-1 rounded-full border border-pink-400/40">
+          <div class="relative z-10 flex flex-col items-center gap-1.5 w-full">
+          <div class="text-[11px] font-black tracking-widest text-pink-300 bg-pink-950/80 px-3 py-0.5 rounded-full border border-pink-400/40">
             🎧 BLIND AUDITORY QUEST · 純盲聽辨音挑戰
           </div>
 
           <!-- Pulsing Soundwave Speaker Button -->
           <div class="flex items-center gap-3">
-            <button type="button" onclick="CandyMazeGameEngine.playPromptAudio(false)" class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-tr from-pink-500 via-rose-500 to-amber-400 text-white text-3xl sm:text-4xl shadow-[0_0_40px_rgba(244,114,182,0.6)] flex items-center justify-center hover:scale-105 active:scale-95 transition cursor-pointer border-2 border-white animate-pulse" title="點擊聆聽美語語音密語">
+            <button id="candyPlayMainBtn" type="button" onclick="CandyMazeGameEngine.playPromptAudio(false, this)" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-tr from-pink-500 via-rose-500 to-amber-400 text-white text-2xl sm:text-3xl shadow-[0_0_28px_rgba(244,114,182,0.6)] flex items-center justify-center hover:scale-105 active:scale-95 transition cursor-pointer border-2 border-white animate-pulse" title="點擊聆聽美語語音密語">
               <span>🔊</span>
             </button>
           </div>
 
           <!-- Audio Helpers: Replay & Slow -->
           <div class="flex items-center gap-3">
-            <button type="button" onclick="CandyMazeGameEngine.playPromptAudio(false)" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-pink-300 border border-pink-400/40 text-xs font-bold transition flex items-center gap-1 cursor-pointer">
+            <button type="button" onclick="CandyMazeGameEngine.playPromptAudio(false, this)" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-pink-300 border border-pink-400/40 text-xs font-bold transition flex items-center gap-1 cursor-pointer">
               <span>🔊 再聽一次 (原速)</span>
             </button>
-            <button type="button" onclick="CandyMazeGameEngine.playPromptAudio(true)" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/40 text-xs font-bold transition flex items-center gap-1 cursor-pointer">
+            <button type="button" onclick="CandyMazeGameEngine.playPromptAudio(true, this)" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/40 text-xs font-bold transition flex items-center gap-1 cursor-pointer">
               <span>🐢 0.75x 慢速聽細節</span>
             </button>
           </div>
 
-          <div id="candyFeedbackNotice" class="h-6 text-xs sm:text-sm font-black text-amber-300">
+          <div id="candyFeedbackNotice" class="h-5 text-xs sm:text-sm font-black text-amber-300">
             請專心聆聽語音指令，在下方 3 扇點心門中選出正確通道！
           </div>
                   </div>
@@ -3120,7 +3145,7 @@
 
         <!-- 3 Pathway Doors (Tactile Choice Cards) -->
         <!-- Visual Candy Maze Path Tracker with Illustrated Board & Animated Kai -->
-        <div class="bg-slate-950/95 rounded-3xl p-3.5 sm:p-4 border-2 border-pink-500/40 shadow-xl flex flex-col gap-2.5">
+        <div class="bg-slate-950/95 rounded-3xl p-2.5 sm:p-3 border-2 border-pink-500/40 shadow-xl flex flex-col gap-2">
           <div class="flex items-center justify-between flex-wrap gap-2">
             <span class="text-xs font-black text-pink-300 tracking-wide flex items-center gap-1.5">
               <span>🧭 糖果迷宮冒險路線圖</span>
@@ -3128,7 +3153,7 @@
             </span>
             <span class="text-[10px] text-amber-300 font-bold">每關 10 題隨機辨音挑戰！答對帶 Kai 往前奔跑，答錯 Kai 會滑倒喔 🤸</span>
           </div>
-          <div id="candyVisualMazeGrid" class="relative w-full aspect-video max-h-[300px] mx-auto rounded-2xl overflow-hidden border border-amber-300/40 shadow-inner bg-slate-900">
+          <div id="candyVisualMazeGrid" class="relative w-full aspect-video max-h-[180px] sm:max-h-[195px] mx-auto rounded-2xl overflow-hidden border border-amber-300/40 shadow-inner bg-slate-900">
             <img id="candyZoneMazeMapImg" src="images/islands/candy_maze_z1_map.jpeg" alt="關卡專屬迷宮地圖" class="w-full h-full object-cover transition-opacity duration-300">
             <div id="candyMazeNodesLayer" class="absolute inset-0 pointer-events-none"></div>
             <!-- Animated Transparent Running Kai Sprite -->
@@ -3159,7 +3184,7 @@
     <div id="advAtlantisIslandView" class="hidden flex-col gap-4 select-none">
       
       <!-- Top Navigation Header -->
-      <div class="flex items-center justify-between bg-white px-4 py-3 rounded-2xl border border-cyan-100 shadow-sm flex-wrap gap-2">
+      <div id="atlantisIslandTopHeader" class="flex items-center justify-between bg-white px-4 py-3 rounded-2xl border border-cyan-100 shadow-sm flex-wrap gap-2">
         <button type="button" onclick="showAdventureGrandMap()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-cyan-50 text-cyan-900 border border-slate-200 font-black text-xs sm:text-sm flex items-center gap-1.5 transition active:scale-95 shadow-2xs">
           <span>⬅️</span> <span>返回探險島星系</span>
         </button>
@@ -3374,7 +3399,7 @@
             <div id="atlantisBossTargetDisplay" class="text-lg sm:text-2xl font-black text-amber-300 tracking-wide">
               🎧 盲聽模式（不顯示英文）
             </div>
-            <button type="button" id="atlantisBossPlayAudioBtn" onclick="AtlantisBossGameEngine.playBossStageAudio()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-black text-xs shadow-md transition active:scale-95 flex items-center gap-1.5 cursor-pointer">
+            <button type="button" id="atlantisBossPlayAudioBtn" onclick="AtlantisBossGameEngine.playBossStageAudio(this)" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-black text-xs shadow-md transition active:scale-95 flex items-center gap-1.5 cursor-pointer">
               <span>🔊</span> <span>重播語音提示</span>
             </button>
           </div>
@@ -3615,8 +3640,8 @@
   <!-- ======================================================== -->
   <!-- 30-SECOND METEOR RESULT MODAL (通關結算、勝負判定與能量明細) -->
   <!-- ======================================================== -->
-  <div id="meteorResultModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-[90] flex items-center justify-center p-4 hidden">
-    <div id="meteorResultCard" class="bg-gradient-to-b from-indigo-950 to-slate-900 rounded-3xl p-5 sm:p-6 max-w-sm w-full border-2 border-amber-300 shadow-2xl text-center flex flex-col items-center text-white my-auto transition-all duration-300">
+  <div id="meteorResultModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-[90] flex items-center justify-center p-4 overflow-y-auto hidden">
+    <div id="meteorResultCard" class="bg-gradient-to-b from-indigo-950 to-slate-900 rounded-3xl p-5 sm:p-6 max-w-sm w-full max-h-[92dvh] overflow-y-auto border-2 border-amber-300 shadow-2xl text-center flex flex-col items-center text-white my-auto transition-all duration-300">
       
       <!-- Stars / Status Icon -->
       <div id="meteorResultStars" class="text-4xl my-1 text-amber-400 tracking-widest animate-bounce">⭐⭐⭐</div>
@@ -3786,7 +3811,7 @@
   <!-- MAJOR CHAPTER VICTORY CINEMATIC CUTSCENE MODAL            -->
   <!-- (每一大關通關後的電影式過場動畫、神級榮譽勳章與巨額獎勵)    -->
   <!-- ======================================================== -->
-  <div id="chapterVictoryCutsceneModal" class="fixed inset-0 bg-slate-950/95 backdrop-blur-xl z-[95] flex items-center justify-center p-4 overflow-hidden hidden select-none">
+  <div id="chapterVictoryCutsceneModal" class="fixed inset-0 bg-slate-950/95 backdrop-blur-xl z-[95] flex items-center justify-center p-4 overflow-y-auto hidden select-none">
     
     <!-- Hyperspace Warp / Starfield Canvas Background -->
     <div class="absolute inset-0 bg-gradient-to-b from-indigo-950 via-purple-950 to-slate-950 pointer-events-none overflow-hidden">
@@ -3797,7 +3822,7 @@
     </div>
 
     <!-- Cutscene Content Card -->
-    <div class="relative z-10 max-w-md w-full bg-slate-900/90 border-2 border-amber-400/90 rounded-3xl p-6 sm:p-8 text-center text-white shadow-[0_0_50px_rgba(245,158,11,0.5)] flex flex-col items-center animate-pop">
+    <div class="relative z-10 max-w-md w-full max-h-[92dvh] overflow-y-auto my-auto bg-slate-900/90 border-2 border-amber-400/90 rounded-3xl p-6 sm:p-8 text-center text-white shadow-[0_0_50px_rgba(245,158,11,0.5)] flex flex-col items-center animate-pop">
       
       <!-- Top Grand Banner -->
       <div class="px-4 py-1 rounded-full bg-gradient-to-r from-amber-500 via-rose-500 to-purple-600 text-white font-black text-xs uppercase tracking-widest shadow-md mb-3 border border-amber-300">
@@ -4284,10 +4309,14 @@
 
         <!-- Manual Text Input Fallback -->
         <div class="flex items-center gap-1.5 mt-1">
-          <input type="text" id="plannerTextInput" placeholder="例如：我想去動物園看大象、想在教室看書..." class="flex-1 px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:border-teal-500 font-bold bg-white" onkeydown="if(event.key==='Enter') executePlannerScenario()">
+          <input type="text" id="plannerTextInput" placeholder="例如：我想去動物園看大象、想在教室看書..." class="flex-1 px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:border-teal-500 font-bold bg-white" oninput="hidePlannerInlineAlert()" onkeydown="if(event.key==='Enter') executePlannerScenario()">
           <button type="button" onclick="executePlannerScenario()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs shadow-sm active:scale-95 transition shrink-0">
             🔍 分析規劃
           </button>
+        </div>
+        <div id="plannerInlineAlert" class="hidden mt-1.5 px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold text-left flex items-center justify-between gap-2">
+          <span id="plannerInlineAlertText"></span>
+          <button type="button" onclick="hidePlannerInlineAlert()" class="text-rose-400 hover:text-rose-700 font-black text-xs shrink-0">✕</button>
         </div>
 
       </div>
@@ -4519,8 +4548,8 @@
   <!-- ======================================================== -->
   <!-- IPAD / MOBILE 1-CLICK QR KEY SYNC MODAL                 -->
   <!-- ======================================================== -->
-  <div id="ipadKeySyncModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md z-[99] hidden flex items-center justify-center p-3 sm:p-4">
-    <div class="bg-white rounded-3xl p-5 sm:p-6 max-w-sm sm:max-w-md w-full shadow-2xl border-2 border-emerald-300 text-center flex flex-col items-center gap-3 animate-in fade-in zoom-in-95 duration-200 relative my-auto">
+  <div id="ipadKeySyncModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md z-[99] hidden flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl p-5 sm:p-6 max-w-sm sm:max-w-md w-full max-h-[92dvh] overflow-y-auto shadow-2xl border-2 border-emerald-300 text-center flex flex-col items-center gap-3 animate-in fade-in zoom-in-95 duration-200 relative my-auto">
       <button type="button" onclick="closeIpadKeySyncModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 font-black text-sm flex items-center justify-center transition active:scale-95">✕</button>
       
       <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-400 via-teal-500 to-cyan-500 flex items-center justify-center text-white text-2xl shadow-md">
@@ -4755,10 +4784,12 @@
           </span>
           <div class="pt-1.5">
             <div id="tierTitleFamily" class="text-xs sm:text-sm font-black text-amber-950">KaiQuest Family Pass（創始鎖價）</div>
-            <div class="flex items-baseline gap-1.5 mt-1">
-              <span id="tierPriceFamily" class="text-xl font-black text-amber-800 font-mono">NT$1,890</span>
-              <span id="tierUnitFamily" class="text-[10px] font-bold text-amber-700">/ 年</span>
-              <span class="text-[10px] font-bold text-slate-400 line-through font-mono">NT$3,290</span>
+            <div class="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 mt-1">
+              <span class="whitespace-nowrap inline-flex items-baseline gap-1">
+                <span id="tierPriceFamily" class="text-xl font-black text-amber-800 font-mono">NT$1,890</span>
+                <span id="tierUnitFamily" class="text-[10px] font-bold text-amber-700">/ 年</span>
+              </span>
+              <span class="text-[10px] font-bold text-slate-400 line-through font-mono whitespace-nowrap">原價 NT$3,290</span>
             </div>
             <div id="tierSubFamily" class="text-[10px] font-bold text-emerald-700 mt-0.5">🔒 創始價終身鎖定 · 平均 NT$5.2/天 · 7 天試用</div>
             <ul id="tierPerksFamily" class="mt-2 space-y-1 text-[10px] text-slate-700 font-semibold">
@@ -4914,7 +4945,7 @@
           現在升級創始鎖價 <b>NT$1,890/年（$59.99）</b>，立即多解鎖 <b>KaiDance AR 親子律動</b>＋未來 5 款新 App 免加價！<br>
           🔄 <b>計費保障</b>：Apple / Google 會自動按您單品方案「未使用的剩餘天數比例」將餘額退回原卡片，絕不重複扣款。
         </p>
-        <button type="button" onclick="closePostPurchaseFamilyHub(); openVipUpgradeModal('post_purchase_upgrade'); selectPaywallPlan('family_pass');" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white font-black text-xs">👑 查看 / 升級 Family Pass 創始鎖價</button>
+        <button type="button" onclick="closePostPurchaseFamilyHub(); openVipUpgradeModal('post_purchase_upgrade'); selectPaywallPlan('family_annual');" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white font-black text-xs">👑 查看 / 升級 Family Pass 創始鎖價</button>
       </div>
 
       <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
@@ -4944,8 +4975,8 @@
   <!-- ======================================================== -->
   <!-- AI OFFLINE NOTICE & ADMIN NOTIFICATION MODAL             -->
   <!-- ======================================================== -->
-  <div id="aiOfflineNoticeModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md z-[99] hidden flex items-center justify-center p-3 sm:p-4">
-    <div class="bg-white rounded-3xl p-5 sm:p-6 max-w-sm sm:max-w-md w-full shadow-2xl border-2 border-amber-300 text-center flex flex-col items-center gap-3 animate-in fade-in zoom-in-95 duration-200 relative my-auto">
+  <div id="aiOfflineNoticeModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md z-[99] hidden flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl p-5 sm:p-6 max-w-sm sm:max-w-md w-full max-h-[92dvh] overflow-y-auto shadow-2xl border-2 border-amber-300 text-center flex flex-col items-center gap-3 animate-in fade-in zoom-in-95 duration-200 relative my-auto">
       <button type="button" onclick="closeAiOfflineNoticeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 font-black text-sm flex items-center justify-center transition active:scale-95">✕</button>
       
       <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-400 to-orange-500 flex items-center justify-center text-white text-2xl shadow-md">
@@ -5036,6 +5067,17 @@
         <p class="text-[11px] text-indigo-800 font-bold leading-relaxed" id="aiPlanningDetailText">
           🚀 正在調用 Gemini 2.5 Flash 即時分析生活情境...
         </p>
+        <p id="aiPlanningElapsedHint" class="text-[10px] text-slate-500 font-mono mt-1">已耗時 0 秒</p>
+      </div>
+
+      <!-- Escape Hatch: Instant Local Fallback & Cancel -->
+      <div class="w-full flex items-center gap-2 pt-1">
+        <button type="button" id="aiPlanningLocalFallbackBtn" onclick="useLocalFallbackNowFromPlanner()" class="flex-1 py-2 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-black text-xs shadow-2xs active:scale-95 transition">
+          ⚡ 改用本機秒速生成
+        </button>
+        <button type="button" id="aiPlanningCancelBtn" onclick="cancelAiPlanningProgress()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs active:scale-95 transition">
+          取消
+        </button>
       </div>
 
     </div>
@@ -5210,8 +5252,8 @@
     </div>
   </div>
 
-  <div id="qrModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-    <div class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl border border-indigo-100 text-center flex flex-col items-center">
+  <div id="qrModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto hidden">
+    <div class="bg-white rounded-3xl p-6 max-w-sm w-full max-h-[92dvh] overflow-y-auto my-auto shadow-2xl border border-indigo-100 text-center flex flex-col items-center">
       <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-2xl mb-3">
         📱
       </div>
@@ -5299,7 +5341,7 @@
   <!-- JAVASCRIPT APPLICATION CORE LOGIC                        -->
   <!-- ======================================================== -->
   <script>
-    const APP_VERSION = "A.26.12.16.03";
+    const APP_VERSION = "A.26.12.24.01";
     console.log("%c KaiSpeak " + APP_VERSION + " Active ", "background: #4F46E5; color: #fff; font-weight: bold; border-radius: 4px; padding: 2px 8px; font-size: 12px;");
 
     // ========================================================
@@ -6479,11 +6521,11 @@
         : (famDisc ? `首年 ${formatTwDiscount(famDisc)} 折（創始價 NT$1,890）· 含 7 天試用` : '🔒 創始價終身鎖定 · 平均 NT$5.2/天 · 7 天試用'));
       setHtml('tierPerksFamily', isEn
         ? `<li>✅ Unlocks <strong>KaiSpeak</strong> + <strong>KaiDance</strong></li>
-           <li>✅ Up to <strong>5 kids</strong> · Cross iOS & Android</li>
-           <li class="text-indigo-700 font-black bg-indigo-50/90 border border-indigo-200 rounded-lg px-2 py-1 mt-1">🎨 Coming Next: KaiDraw 🎨 included free</li>`
+           <li>✅ Up to <strong>5 kids</strong> · Cross iOS & Android · Founder Lock</li>
+           <li class="text-indigo-700 font-black bg-indigo-50/90 border border-indigo-200 rounded-lg px-2 py-1 mt-1">🌸 Wave 2–3 & Full (7 Apps): KaiDraw/Piano/Why/Music/Story included free</li>`
         : `<li>✅ 解鎖 <strong>KaiSpeak</strong> + <strong>KaiDance</strong></li>
-           <li>✅ 最多 <strong>5 位孩子檔案</strong> · 跨 iOS / Android</li>
-           <li class="text-indigo-700 font-black bg-indigo-50/90 border border-indigo-200 rounded-lg px-2 py-1 mt-1">🎨 Coming Next: KaiDraw 🎨 未來免加價解鎖</li>`);
+           <li>✅ 續約終身鎖價（原價 NT$3,290/年）· 跨裝置同步</li>
+           <li class="text-indigo-700 font-black bg-indigo-50/90 border border-indigo-200 rounded-lg px-2 py-1 mt-1">🌸 未來免加價解鎖 Wave 2–3（KaiDraw/Piano/Why/Music）＋ KaiStory（共 7 款）</li>`);
 
       setTxt('tierBadgeAnnual', isEn ? '🎯 Save 58%' : '🎯 單品省 59%');
       setTxt('tierTitleAnnual', isEn ? 'Single Annual VIP' : '單品年費 VIP');
@@ -6529,8 +6571,8 @@
 
       // Coming Next banner
       setHtml('paywallComingNextText', isEn
-        ? '<strong class="text-amber-300">Coming Next: KaiDraw 🎨</strong> — Photo-to-art AI drawing studio, included free with KAIquest Family Pass!'
-        : '<strong class="text-amber-300">Coming Next: KaiDraw 🎨</strong> — 拍照轉畫風＋AI 創意繪畫室，KAIquest Family Pass 全家桶會員未來免加價直接解鎖！');
+        ? '<strong class="text-amber-300">Wave 2–3 & Full (7-App Universe)</strong> — KaiDraw 🎨, KaiPiano 🎹, KaiWhy 🔭, KaiMusic 🎵 & KaiStory 📖 included free for KaiQuest Family Pass members!'
+        : '<strong class="text-amber-300">Wave 2–3 & Full (共 7 款宇宙)</strong> — KaiDraw 🎨、KaiPiano 🎹、KaiWhy 🔭、KaiMusic 🎵、KaiStory 📖，KaiQuest Family Pass 會員未來免加價直接解鎖！');
 
       // Offer applied banner
       const appliedBanner = document.getElementById('paywallOfferAppliedBanner');
@@ -6976,11 +7018,11 @@
       const headerVip = document.getElementById('headerVipBadge');
       if (headerVip) {
         if (isVip) {
-          headerVip.className = "text-[9px] font-black px-1.5 py-0.2 rounded-md bg-gradient-to-r from-amber-400 to-yellow-400 text-amber-950 border border-amber-300 shadow-2xs cursor-pointer active:scale-95 transition";
+          headerVip.className = "text-[9px] font-black px-1.5 py-0.5 rounded-md bg-gradient-to-r from-amber-400 to-yellow-400 text-amber-950 border border-amber-300 shadow-2xs cursor-pointer active:scale-95 transition";
           headerVip.innerText = vipInfo.entitlementId === 'family_pass' ? "👑 Family Pass" : "👑 VIP";
           headerVip.title = `${vipInfo.title} (點擊查看權益)`;
         } else {
-          headerVip.className = "text-[9px] font-black px-1.5 py-0.2 rounded-md bg-amber-100 text-amber-800 border border-amber-300 hover:bg-amber-200 shadow-2xs cursor-pointer active:scale-95 transition";
+          headerVip.className = "text-[9px] font-black px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-300 hover:bg-amber-200 shadow-2xs cursor-pointer active:scale-95 transition";
           headerVip.innerText = "🌿 Free";
           headerVip.title = "當前為免費體驗版 (點擊升級 Family Pass / VIP)";
         }
@@ -10072,35 +10114,26 @@
       return "🌱 初探新星";
     }
 
-    // 1. Homepage Logo Sub-bar: Compact Unlocked Badges Ribbon
+    // 1. Homepage Logo Sub-bar: Clean Compact Honor Pill (Never truncates emojis mid-icon)
     function renderLogoHonorBadges() {
       const bar = document.getElementById('logoHonorBadgesBar');
       if (!bar) return;
       const p = getActiveProfile();
       p.claimedStreakMilestones = p.claimedStreakMilestones || [];
       const curStreak = p.streakDays || streakDays || 1;
-      const honorTitle = getStreakHonorTitle(curStreak);
+      const claimedCount = p.claimedStreakMilestones.length;
+      const totalCount = STREAK_MILESTONES.length;
+      const claimableCount = STREAK_MILESTONES.filter(m => curStreak >= m.days && !p.claimedStreakMilestones.includes(m.id)).length;
 
-      const badgesHtml = STREAK_MILESTONES.map(m => {
-        const isAchieved = curStreak >= m.days;
-        const isClaimed = p.claimedStreakMilestones.includes(m.id);
-        if (isClaimed) {
-          return `<span class="text-xs transform hover:scale-125 transition drop-shadow-xs" title="${m.trophyName}（已典藏）">${m.icon}</span>`;
-        } else if (isAchieved) {
-          return `<span class="text-xs animate-bounce" title="${m.trophyName}（達標可開箱！）">🎁</span>`;
-        } else {
-          return `<span class="text-[10px] opacity-35 grayscale" title="${m.trophyName}（差 ${m.days - curStreak} 天解鎖）">${m.icon}</span>`;
-        }
-      }).join('');
+      const statusText = claimableCount > 0
+        ? `<span class="text-[10px] font-black text-rose-700 bg-rose-100 px-1.5 py-0.5 rounded-full whitespace-nowrap">🎁 ${claimableCount} 個待領</span>`
+        : `<span class="text-[10px] font-black text-amber-900 whitespace-nowrap">🏆 榮譽 ${claimedCount}/${totalCount}</span>`;
 
       bar.innerHTML = `
-        <div class="flex items-center gap-1">
-          <span class="text-[10px] font-black text-amber-900 bg-amber-200/90 px-1.5 py-0.2 rounded-full">🔥 ${curStreak}天</span>
-          <div class="flex items-center gap-0.5 px-1">${badgesHtml}</div>
-          <span class="text-[9px] font-extrabold text-amber-800 bg-white/90 px-1.5 py-0.2 rounded-full border border-amber-300 flex items-center gap-0.5">
-            <span>🏆 殿堂</span>
-            <span class="text-[8px] text-amber-500">›</span>
-          </span>
+        <div class="flex items-center gap-1.5 whitespace-nowrap">
+          <span class="text-[10px] font-black text-amber-900 bg-amber-200/90 px-1.5 py-0.5 rounded-full">🔥 ${curStreak}天</span>
+          ${statusText}
+          <span class="text-[10px] font-black text-amber-600">›</span>
         </div>
       `;
     }
@@ -10189,46 +10222,48 @@
         if (isAchieved && !isClaimed) {
           // Claimable state
           return `
-            <div onclick="openStreakRewardModal('${m.id}')" class="p-3.5 rounded-2xl bg-gradient-to-b from-amber-100 via-amber-50 to-orange-100 border-2 border-amber-400 ring-4 ring-amber-300/80 shadow-md transform hover:-translate-y-1 hover:shadow-xl transition cursor-pointer flex flex-col items-center text-center relative overflow-hidden group">
+            <div onclick="openStreakRewardModal('${m.id}')" class="p-3.5 rounded-2xl bg-gradient-to-b from-amber-100 via-amber-50 to-orange-100 border-2 border-amber-400 ring-2 ring-amber-300/80 shadow-md transform hover:-translate-y-1 hover:shadow-xl transition cursor-pointer flex flex-col items-center text-center relative overflow-hidden group h-full">
               <span class="absolute top-1.5 right-1.5 flex h-2.5 w-2.5">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-orange-500"></span>
               </span>
-              <div class="text-[9px] font-black bg-amber-200 text-amber-950 px-2 py-0.2 rounded-full mb-1">
+              <div class="text-[10px] font-black bg-amber-200 text-amber-950 px-2 py-0.5 rounded-full mb-1 whitespace-nowrap">
                 🔥 ${m.days}天達標
               </div>
               <div class="text-4xl sm:text-5xl my-1.5 select-none transform group-hover:scale-115 transition duration-300 animate-bounce">
                 ${m.icon}
               </div>
-              <div class="text-xs sm:text-sm font-black text-slate-900 line-clamp-1 mt-0.5" title="${m.trophyName}">
+              <div class="text-xs sm:text-sm font-black text-slate-900 mt-0.5 leading-snug" title="${m.trophyName}">
                 ${m.trophyName.split(' ')[1] || m.trophyName}
               </div>
-              <div class="text-[11px] text-amber-800 font-black font-mono mt-0.5">
+              <div class="text-[11px] text-amber-800 font-black font-mono mt-1 whitespace-nowrap">
                 ⚡ +${m.energyReward} 能量
               </div>
-              <button class="mt-2.5 w-full py-1.5 text-[11px] font-black rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-xs group-hover:brightness-105 active:scale-95 transition">
-                🎁 點我開箱！
+              <button type="button" class="mt-auto pt-2.5 w-full">
+                <span class="block w-full py-1.5 text-[11px] font-black rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-xs group-hover:brightness-105 active:scale-95 transition">🎁 點我開箱！</span>
               </button>
             </div>
           `;
         } else if (isClaimed) {
           // Claimed state
           return `
-            <div onclick="openStreakRewardModal('${m.id}')" class="p-3.5 rounded-2xl bg-white border border-emerald-300 shadow-xs hover:border-emerald-400 hover:shadow-md transform hover:-translate-y-0.5 transition cursor-pointer flex flex-col items-center text-center relative group">
-              <div class="text-[9px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.2 rounded-full mb-1">
+            <div onclick="openStreakRewardModal('${m.id}')" class="p-3.5 rounded-2xl bg-white border border-emerald-300 shadow-xs hover:border-emerald-400 hover:shadow-md transform hover:-translate-y-0.5 transition cursor-pointer flex flex-col items-center text-center relative group h-full">
+              <div class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full mb-1 whitespace-nowrap">
                 ✓ ${m.days}天典藏
               </div>
               <div class="text-4xl sm:text-5xl my-1.5 select-none transform group-hover:scale-110 transition duration-300 filter drop-shadow-sm">
                 ${m.icon}
               </div>
-              <div class="text-xs sm:text-sm font-bold text-slate-900 line-clamp-1 mt-0.5" title="${m.trophyName}">
+              <div class="text-xs sm:text-sm font-bold text-slate-900 mt-0.5 leading-snug" title="${m.trophyName}">
                 ${m.trophyName.split(' ')[1] || m.trophyName}
               </div>
-              <div class="text-[11px] text-emerald-600 font-bold font-mono mt-0.5">
-                已領取 +${m.energyReward}
+              <div class="text-[11px] text-emerald-600 font-bold font-mono mt-1 whitespace-nowrap">
+                已領取 +${m.energyReward} 能量
               </div>
-              <div class="mt-2.5 w-full py-1 text-[10px] font-bold rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200">
-                🎖️ 查看證書
+              <div class="mt-auto pt-2.5 w-full">
+                <div class="w-full py-1 text-[10px] font-bold rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  🎖️ 查看證書
+                </div>
               </div>
             </div>
           `;
@@ -10236,21 +10271,23 @@
           // Locked state
           const diffDays = m.days - curStreak;
           return `
-            <div onclick="openStreakRewardModal('${m.id}')" class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 shadow-2xs hover:border-slate-300 hover:bg-slate-100 transition cursor-pointer flex flex-col items-center text-center relative opacity-85 hover:opacity-100 group">
-              <div class="text-[9px] font-semibold bg-slate-200 text-slate-600 px-2 py-0.2 rounded-full mb-1">
+            <div onclick="openStreakRewardModal('${m.id}')" class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 shadow-2xs hover:border-slate-300 hover:bg-slate-100 transition cursor-pointer flex flex-col items-center text-center relative opacity-85 hover:opacity-100 group h-full">
+              <div class="text-[10px] font-semibold bg-slate-200 text-slate-600 px-2 py-0.5 rounded-full mb-1 whitespace-nowrap">
                 🔒 ${m.days}天解鎖
               </div>
               <div class="text-4xl sm:text-5xl my-1.5 select-none grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition duration-300">
                 ${m.icon}
               </div>
-              <div class="text-xs sm:text-sm font-semibold text-slate-600 line-clamp-1 mt-0.5" title="${m.trophyName}">
+              <div class="text-xs sm:text-sm font-semibold text-slate-600 mt-0.5 leading-snug" title="${m.trophyName}">
                 ${m.trophyName.split(' ')[1] || m.trophyName}
               </div>
-              <div class="text-[11px] text-slate-400 font-mono mt-0.5">
-                ⚡ +${m.energyReward}
+              <div class="text-[11px] text-slate-400 font-mono mt-1 whitespace-nowrap">
+                ⚡ +${m.energyReward} 能量
               </div>
-              <div class="mt-2.5 w-full py-1 text-[10px] font-medium rounded-xl bg-slate-200/80 text-slate-600">
-                差 ${diffDays} 天
+              <div class="mt-auto pt-2.5 w-full">
+                <div class="w-full py-1 text-[10px] font-medium rounded-xl bg-slate-200/80 text-slate-600">
+                  差 ${diffDays} 天
+                </div>
               </div>
             </div>
           `;
@@ -10283,8 +10320,8 @@
 
         ${nextProgressHtml}
 
-        <!-- 7 Milestones Grid -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 w-full mt-1">
+        <!-- 7 Milestones Grid (Comfortable 2/3/4 column layout with full titles) -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 w-full mt-1">
           ${cardsHtml}
         </div>
 
@@ -11515,13 +11552,60 @@
     }
 
     // --- App Mode Switcher ---
-    function switchAppMode(mode, opts = {}) {
-      appMode = mode;
-      if (questAudioPlayer) questAudioPlayer.pause();
-      if (freeAudioPlayer) freeAudioPlayer.pause();
-      if (advAudioPlayer) advAudioPlayer.pause();
+    let freeAudioSessionId = 0;
+    let freeAutoStartTimer = null;
+
+    function stopAllLearningActivities() {
+      freeAudioSessionId++;
+      questAutoPlay = false;
+      freeAutoShadowing = false;
+      activeRecModule = null;
+
+      if (freeAutoStartTimer) { clearTimeout(freeAutoStartTimer); freeAutoStartTimer = null; }
+      if (typeof freeSpeechSilenceTimer !== 'undefined' && freeSpeechSilenceTimer) { clearTimeout(freeSpeechSilenceTimer); freeSpeechSilenceTimer = null; }
+      if (typeof freeSafetyTimeoutTimer !== 'undefined' && freeSafetyTimeoutTimer) { clearTimeout(freeSafetyTimeoutTimer); freeSafetyTimeoutTimer = null; }
+      if (typeof earlyFinishTimer !== 'undefined' && earlyFinishTimer) { clearTimeout(earlyFinishTimer); earlyFinishTimer = null; }
+      if (typeof questRecTimer !== 'undefined' && questRecTimer) { clearInterval(questRecTimer); questRecTimer = null; }
+
+      [questAudioPlayer, freeAudioPlayer, advAudioPlayer].forEach(p => {
+        if (!p) return;
+        try {
+          p.onended = null;
+          p.onerror = null;
+          p.pause();
+        } catch (e) {}
+      });
       if (typeof KaiSpeechEngine !== 'undefined') KaiSpeechEngine.stop();
-      if (isRecording) stopRecording();
+      stopRecording(true);
+      if (typeof stopFreeListeningUI === 'function') stopFreeListeningUI();
+      if (typeof closeSpeechDiagModal === 'function') closeSpeechDiagModal(true);
+      try {
+        if (typeof MeteorGameEngine !== 'undefined' && typeof MeteorGameEngine.quitGame === 'function') {
+          if (MeteorGameEngine.active) MeteorGameEngine.quitGame();
+        }
+        const mModal = document.getElementById('meteorBattleModal');
+        if (mModal) mModal.classList.add('hidden');
+        const mResModal = document.getElementById('meteorResultModal');
+        if (mResModal) mResModal.classList.add('hidden');
+        if (typeof BeastGameEngine !== 'undefined' && BeastGameEngine.isRecording && typeof BeastGameEngine.stopRecording === 'function') {
+          BeastGameEngine.stopRecording();
+        }
+        if (typeof AtlantisBossGameEngine !== 'undefined') {
+          if (typeof AtlantisBossGameEngine.stopTimer === 'function') AtlantisBossGameEngine.stopTimer();
+          if (AtlantisBossGameEngine.isRecording && typeof AtlantisBossGameEngine.stopRecording === 'function') {
+            AtlantisBossGameEngine.stopRecording(false);
+          }
+          if (typeof AtlantisBossGameEngine.stopBossRecording === 'function') {
+            AtlantisBossGameEngine.stopBossRecording();
+          }
+          AtlantisBossGameEngine.isInterviewing = false;
+        }
+      } catch (e) {}
+    }
+
+    function switchAppMode(mode, opts = {}) {
+      stopAllLearningActivities();
+      appMode = mode;
 
       const vQuest = document.getElementById('viewDailyQuest');
       const vFree = document.getElementById('viewFreePractice');
@@ -11565,13 +11649,17 @@
         }
         renderFreeGrid();
         renderFreeCard();
-        freeAutoShadowing = true;
-        // 切換到自由練習時，主動念英文，念完自動開啟錄音判斷功能
-        setTimeout(() => {
-          if (appMode === 'free') {
-            playFreeTargetAudio();
-          }
-        }, 300);
+        // Default freeAutoShadowing to false on tab entry so children hear demo audio cleanly without auto-mic ambush
+        freeAutoShadowing = false;
+        if (isUserLoggedIn && !opts.skipAutoPlay) {
+          const enterSessionId = freeAudioSessionId;
+          freeAutoStartTimer = setTimeout(() => {
+            freeAutoStartTimer = null;
+            if (appMode === 'free' && enterSessionId === freeAudioSessionId) {
+              playFreeTargetAudio(null, document.getElementById('freeDemoAudioBtn'));
+            }
+          }, 260);
+        }
       } else {
         vQuest.classList.add('hidden');
         vFree.classList.add('hidden');
@@ -11770,11 +11858,10 @@
 
     let currentDemoAudioPlayId = 0;
 
-    function playQuestDemoAudio(onEndCallback) {
+    function playQuestDemoAudio(onEndCallback, btnEl = null) {
       currentDemoAudioPlayId++;
       const thisPlayId = currentDemoAudioPlayId;
 
-      // Fully silence and detach previous audio element to prevent any dual-play
       if (questAudioPlayer) {
         questAudioPlayer.pause();
         questAudioPlayer.onended = null;
@@ -11782,7 +11869,7 @@
         questAudioPlayer.removeAttribute('src');
         try { questAudioPlayer.load(); } catch(e){}
       }
-      KaiSpeechEngine.stop();
+      if (isRecording) stopRecording(true);
 
       let hasEnded = false;
       const finish = () => {
@@ -11795,60 +11882,22 @@
 
       const targetText = document.getElementById('questTargetEnglish') ? document.getElementById('questTargetEnglish').innerText.trim() : "";
       const audioSrc = getQuestAudioSrc();
+      const activeBtn = btnEl || document.getElementById('questReplayAudioBtn');
 
-      // Guard: strictly single fallback execution per play attempt
-      let fallbackTriggered = false;
-      const runFallbackTTS = (reason) => {
-        if (thisPlayId !== currentDemoAudioPlayId) return;
-        if (fallbackTriggered) return;
-        fallbackTriggered = true;
-
-        console.warn(`[QuestAudio] Fallback to TTS (${reason}):`, targetText);
-        if (questAudioPlayer) {
-          questAudioPlayer.pause();
-          questAudioPlayer.onended = null;
-          questAudioPlayer.onerror = null;
-          questAudioPlayer.removeAttribute('src');
-          try { questAudioPlayer.load(); } catch(e){}
-        }
-
+      if (!audioSrc) {
         if (!targetText) {
           finish();
           return;
         }
-
-        KaiSpeechEngine.speak(targetText, 0.90, finish, { role: 'teacher' });
-      };
-
-      if (!audioSrc) {
-        runFallbackTTS("no_audio_src");
+        KaiSpeechEngine.speak(targetText, 0.90, finish, { role: 'teacher', buttonEl: activeBtn });
         return;
       }
 
-      try {
-        questAudioPlayer.src = audioSrc;
-        questAudioPlayer.onended = () => {
-          if (thisPlayId !== currentDemoAudioPlayId) return;
-          finish();
-        };
-        questAudioPlayer.onerror = (e) => {
-          runFallbackTTS("audio_element_error");
-        };
-
-        const playPromise = questAudioPlayer.play();
-        if (playPromise !== undefined) {
-          playPromise.catch(e => {
-            if (thisPlayId !== currentDemoAudioPlayId) return;
-            runFallbackTTS("play_promise_rejected: " + (e && e.name));
-          });
-        }
-      } catch(err) {
-        runFallbackTTS("sync_exception");
-      }
+      KaiSpeechEngine.playAudioSrc(audioSrc, targetText, finish, { role: 'teacher', rate: 0.90, buttonEl: activeBtn });
     }
 
-    function replayQuestDemoAudio() {
-      playQuestDemoAudio(null);
+    function replayQuestDemoAudio(btnEl = null) {
+      playQuestDemoAudio(null, btnEl || document.getElementById('questReplayAudioBtn'));
     }
 
     function updateHourglass(remaining, total) {
@@ -12007,6 +12056,21 @@
     }
 
     function onSpeechFail(err) {
+      // Never log a 50-point failure or pollute weak words when mic permission was denied or audio device failed!
+      if (err === 'not-allowed' || err === 'service-not-allowed' || err === 'audio-capture') {
+        isRecording = false;
+        if (typeof stopFreeListeningUI === 'function') stopFreeListeningUI();
+        if (activeRecModule === 'quest') {
+          if (questRecTimer) { clearInterval(questRecTimer); questRecTimer = null; }
+          const ring = document.getElementById('questMicRing');
+          const hourglassBox = document.getElementById('questHourglassBox');
+          const earlyBtn = document.getElementById('questEarlyFinishBtn');
+          if (ring) ring.classList.add('hidden');
+          if (hourglassBox) hourglassBox.classList.add('hidden');
+          if (earlyBtn) earlyBtn.classList.add('hidden');
+        }
+        return;
+      }
       const bestText = lastInterimSpeech || "";
       if (activeRecModule === 'quest') {
         handleQuestSpeechEvaluation(bestText);
@@ -12638,19 +12702,35 @@
             <div class="flex-1 text-left">
               <div class="text-xs sm:text-sm font-black text-indigo-950 flex items-center gap-1.5">
                 ${isSelected ? '<span class="text-indigo-600">👉</span>' : ''}
-                <span>${sent}</span>
+                <span>${escapeHtml(sent)}</span>
               </div>
-              <div class="text-[11px] sm:text-xs text-slate-500 mt-1">${trans}</div>
+              <div class="text-[11px] sm:text-xs text-slate-500 mt-1">${escapeHtml(trans)}</div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-              <button type="button" onclick="event.stopPropagation(); playFreeSentenceAudio('${card.id}', ${freeScenarioIndex}, ${sIdx}, '${sent.replace(/'/g, "\\'")}')" class="py-2 px-3 rounded-xl bg-slate-100 border border-slate-200 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 text-xs font-black shadow-xs active:scale-95 transition flex items-center gap-1" title="播放範讀">
+              <button type="button" class="free-sent-listen-btn py-2 px-3 rounded-xl bg-slate-100 border border-slate-200 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 text-xs font-black shadow-xs active:scale-95 transition flex items-center gap-1" title="播放範讀">
                 <span>🔊</span> 聽
               </button>
-              <button type="button" onclick="event.stopPropagation(); setFreeTargetToSentence('${sent.replace(/'/g, "\\'")}', '${trans.replace(/'/g, "\\'")}'); renderFreeCard(); toggleFreePracticeRecord();" class="py-2 px-3.5 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 text-white text-xs font-black shadow-sm active:scale-95 transition flex items-center gap-1" title="選定並朗讀">
+              <button type="button" class="free-sent-record-btn py-2 px-3.5 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 text-white text-xs font-black shadow-sm active:scale-95 transition flex items-center gap-1" title="選定並朗讀">
                 <span>🎙️</span> 跟讀
               </button>
             </div>
           `;
+          const listenBtn = row.querySelector('.free-sent-listen-btn');
+          if (listenBtn) {
+            listenBtn.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              playFreeSentenceAudio(card.id, freeScenarioIndex, sIdx, sent, listenBtn);
+            });
+          }
+          const recBtn = row.querySelector('.free-sent-record-btn');
+          if (recBtn) {
+            recBtn.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              setFreeTargetToSentence(sent, trans);
+              renderFreeCard();
+              toggleFreePracticeRecord();
+            });
+          }
           listContainer.appendChild(row);
         });
       }
@@ -12729,13 +12809,13 @@
       SoundEffects.playClick('tab');
     }
 
-    let freeAutoShadowing = true;
+    let freeAutoShadowing = false;
     let freeSpeechSilenceTimer = null;
     let freeSafetyTimeoutTimer = null;
 
     function nextFreeStep() {
       closeSpeechDiagModal();
-      freeAutoShadowing = true;
+      freeAutoShadowing = false;
       if (freeActiveTarget === 'word') {
         nextFreeWordCard();
       } else {
@@ -12745,7 +12825,7 @@
 
     function prevFreeStep() {
       closeSpeechDiagModal();
-      freeAutoShadowing = true;
+      freeAutoShadowing = false;
       if (freeActiveTarget === 'word') {
         prevFreeWordCard();
       } else {
@@ -12758,10 +12838,10 @@
       freeCardIndex = (freeCardIndex + 1) % MASTER_VOCAB.length;
       freeScenarioIndex = 0;
       freeSentenceIndex = 0;
-      freeAutoShadowing = true;
+      freeAutoShadowing = false;
       setFreeTargetToWord();
       renderFreeCard();
-      playFreeTargetAudio();
+      playFreeTargetAudio(null, document.getElementById('freeDemoAudioBtn'));
       SoundEffects.playClick('tab');
     }
 
@@ -12770,16 +12850,16 @@
       freeCardIndex = (freeCardIndex - 1 + MASTER_VOCAB.length) % MASTER_VOCAB.length;
       freeScenarioIndex = 0;
       freeSentenceIndex = 0;
-      freeAutoShadowing = true;
+      freeAutoShadowing = false;
       setFreeTargetToWord();
       renderFreeCard();
-      playFreeTargetAudio();
+      playFreeTargetAudio(null, document.getElementById('freeDemoAudioBtn'));
       SoundEffects.playClick('tab');
     }
 
     function startFirstSentenceForCurrentWord() {
       closeSpeechDiagModal();
-      freeAutoShadowing = true;
+      freeAutoShadowing = false;
       freeScenarioIndex = 0;
       freeSentenceIndex = 0;
       const card = currentFreeCard();
@@ -12788,13 +12868,13 @@
       const trans = (sc.translations && sc.translations[0]) ? sc.translations[0] : "";
       setFreeTargetToSentence(sent, trans);
       renderFreeCard();
-      playFreeTargetAudio();
+      playFreeTargetAudio(null, document.getElementById('freeDemoAudioBtn'));
       SoundEffects.playClick('tab');
     }
 
     function nextFreeSentenceStep() {
       closeSpeechDiagModal();
-      freeAutoShadowing = true;
+      freeAutoShadowing = false;
       const card = currentFreeCard();
       const currentSc = card.scenarios[freeScenarioIndex] || card.scenarios[0];
       
@@ -12804,7 +12884,7 @@
         const trans = (currentSc.translations && currentSc.translations[freeSentenceIndex]) ? currentSc.translations[freeSentenceIndex] : "";
         setFreeTargetToSentence(sent, trans);
         renderFreeCard();
-        playFreeTargetAudio();
+        playFreeTargetAudio(null, document.getElementById('freeDemoAudioBtn'));
         SoundEffects.playClick('tab');
       } else if (freeScenarioIndex < 2) {
         freeScenarioIndex++;
@@ -12814,7 +12894,7 @@
         const trans = (nextSc.translations && nextSc.translations[0]) ? nextSc.translations[0] : "";
         setFreeTargetToSentence(sent, trans);
         renderFreeCard();
-        playFreeTargetAudio();
+        playFreeTargetAudio(null, document.getElementById('freeDemoAudioBtn'));
         SoundEffects.playClick('tab');
       } else {
         // All sentences finished for this word! Advance to next word card!
@@ -12824,7 +12904,7 @@
 
     function prevFreeSentenceStep() {
       closeSpeechDiagModal();
-      freeAutoShadowing = true;
+      freeAutoShadowing = false;
       const card = currentFreeCard();
       if (freeSentenceIndex > 0) {
         freeSentenceIndex--;
@@ -12835,7 +12915,7 @@
       } else {
         setFreeTargetToWord();
         renderFreeCard();
-        playFreeTargetAudio();
+        playFreeTargetAudio(null, document.getElementById('freeDemoAudioBtn'));
         return;
       }
       const sc = card.scenarios[freeScenarioIndex];
@@ -12843,42 +12923,49 @@
       const trans = (sc.translations && sc.translations[freeSentenceIndex]) ? sc.translations[freeSentenceIndex] : "";
       setFreeTargetToSentence(sent, trans);
       renderFreeCard();
-      playFreeTargetAudio();
+      playFreeTargetAudio(null, document.getElementById('freeDemoAudioBtn'));
       SoundEffects.playClick('tab');
     }
 
     function returnToWordFromModal() {
       closeSpeechDiagModal();
-      freeAutoShadowing = true;
+      freeAutoShadowing = false;
       setFreeTargetToWord();
       renderFreeCard();
-      playFreeTargetAudio();
+      playFreeTargetAudio(null, document.getElementById('freeDemoAudioBtn'));
       SoundEffects.playClick('pop');
     }
 
-    function playFreeTargetAudio(onEndCallback) {
+    function playFreeTargetAudio(onEndCallback = null, btnEl = null) {
+      freeAudioSessionId++;
+      const mySessionId = freeAudioSessionId;
       if (freeAudioPlayer) {
+        freeAudioPlayer.onended = null;
+        freeAudioPlayer.onerror = null;
         freeAudioPlayer.pause();
         freeAudioPlayer.currentTime = 0;
       }
-      if (typeof KaiSpeechEngine !== 'undefined') {
-        KaiSpeechEngine.stop();
-      } else if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
+      if (isRecording) {
+        stopRecording(true);
+        if (typeof stopFreeListeningUI === 'function') stopFreeListeningUI();
       }
 
       const card = currentFreeCard();
       if (!card) return;
 
+      const activeBtn = btnEl || document.getElementById('freeDemoAudioBtn');
+
       let hasEnded = false;
       const finish = () => {
+        if (mySessionId !== freeAudioSessionId || appMode !== 'free') return;
         if (!hasEnded) {
           hasEnded = true;
           if (typeof onEndCallback === 'function') {
             onEndCallback();
           } else if (freeAutoShadowing && appMode === 'free') {
-            // 主動念英文之後，像每日任務一樣自動開啟錄音判斷功能！
-            setTimeout(() => {
+            freeAutoStartTimer = setTimeout(() => {
+              freeAutoStartTimer = null;
+              if (mySessionId !== freeAudioSessionId) return;
               if (isUserLoggedIn && appMode === 'free' && freeAutoShadowing && !isRecording) {
                 startFreeListening();
               }
@@ -12905,41 +12992,15 @@
         audioPath = `audio/sentence_${card.id}_${scIdx}_0.m4a`;
       }
 
-      // AI-generated cards or legacy pcm_s16be .m4a files: speak synchronously inside click gesture
       if (isAiSyntheticCard(card) || KaiSpeechEngine.shouldBypassLegacyM4a(audioPath)) {
-        KaiSpeechEngine.speak(targetText, 0.90, finish, { role: 'teacher', pitch: 1.0 });
+        KaiSpeechEngine.speak(targetText, 0.90, finish, { role: 'teacher', pitch: 1.0, buttonEl: activeBtn });
         return;
       }
 
-      let freeFallbackDone = false;
-      const doFreeFallback = (reason) => {
-        if (freeFallbackDone) return;
-        freeFallbackDone = true;
-        if (freeAudioPlayer) {
-          freeAudioPlayer.pause();
-          freeAudioPlayer.onended = null;
-          freeAudioPlayer.onerror = null;
-          freeAudioPlayer.removeAttribute('src');
-          try { freeAudioPlayer.load(); } catch(e){}
-        }
-        fallbackNaturalTTS(targetText, finish);
-      };
-
-      try {
-        freeAudioPlayer.src = audioPath;
-        freeAudioPlayer.onended = finish;
-        freeAudioPlayer.onerror = () => doFreeFallback("free_audio_element_error");
-
-        const playPromise = freeAudioPlayer.play();
-        if (playPromise !== undefined) {
-          playPromise.catch(e => doFreeFallback("free_play_rejected"));
-        }
-      } catch(err) {
-        doFreeFallback("free_sync_error");
-      }
+      KaiSpeechEngine.playAudioSrc(audioPath, targetText, finish, { role: 'teacher', pitch: 1.0, rate: 0.90, buttonEl: activeBtn });
     }
 
-    function playFreeSentenceAudio(cardId, scIdx, sentIdx, exactText) {
+    function playFreeSentenceAudio(cardId, scIdx, sentIdx, exactText, btnEl = null) {
       if (freeAudioPlayer) {
         freeAudioPlayer.pause();
         freeAudioPlayer.onended = null;
@@ -12947,54 +13008,39 @@
         freeAudioPlayer.removeAttribute('src');
         try { freeAudioPlayer.load(); } catch(e){}
       }
-      KaiSpeechEngine.stop();
+      if (isRecording) {
+        stopRecording(true);
+        if (typeof stopFreeListeningUI === 'function') stopFreeListeningUI();
+      }
 
       const card = MASTER_VOCAB.find(c => c.id === cardId);
       const text = exactText || (card && card.scenarios && card.scenarios[scIdx] ? card.scenarios[scIdx].sentences[sentIdx] : "");
       if (!text) return;
       if (!card || isAiSyntheticCard(card)) {
-        KaiSpeechEngine.speak(text, 0.90, null, { role: 'teacher', pitch: 1.0 });
+        KaiSpeechEngine.speak(text, 0.90, null, { role: 'teacher', pitch: 1.0, buttonEl: btnEl });
         return;
       }
       let audioPath = `audio/sentence_${cardId}_${scIdx}_0.m4a`;
       if (KaiSpeechEngine.shouldBypassLegacyM4a(audioPath)) {
-        KaiSpeechEngine.speak(text, 0.90, null, { role: 'teacher', pitch: 1.0 });
+        KaiSpeechEngine.speak(text, 0.90, null, { role: 'teacher', pitch: 1.0, buttonEl: btnEl });
         return;
       }
 
-      let fallbackDone = false;
-      const doFallback = () => {
-        if (fallbackDone) return;
-        fallbackDone = true;
-        if (freeAudioPlayer) {
-          freeAudioPlayer.pause();
-          freeAudioPlayer.onended = null;
-          freeAudioPlayer.onerror = null;
-          freeAudioPlayer.removeAttribute('src');
-          try { freeAudioPlayer.load(); } catch(e){}
-        }
-        fallbackNaturalTTS(text, null);
-      };
-
-      try {
-        freeAudioPlayer.src = audioPath;
-        freeAudioPlayer.onerror = doFallback;
-        const playPromise = freeAudioPlayer.play();
-        if (playPromise !== undefined) {
-          playPromise.catch(doFallback);
-        }
-      } catch(e) {
-        doFallback();
-      }
+      KaiSpeechEngine.playAudioSrc(audioPath, text, null, { role: 'teacher', pitch: 1.0, rate: 0.90, buttonEl: btnEl });
     }
 
     // --- Free Practice Recording & Phonetic Diagnostics ---
     function toggleFreePracticeRecord() {
       if (isRecording && activeRecModule === 'free') {
-        // 使用者手動點掉：關閉自動跟讀並停止當前錄音
+        // 使用者手動點掉：關閉自動跟讀並徹底停止當前導讀與錄音
+        freeAudioSessionId++;
         freeAutoShadowing = false;
+        activeRecModule = null;
+        if (freeAutoStartTimer) { clearTimeout(freeAutoStartTimer); freeAutoStartTimer = null; }
+        if (freeAudioPlayer) { freeAudioPlayer.onended = null; freeAudioPlayer.onerror = null; freeAudioPlayer.pause(); }
+        if (typeof KaiSpeechEngine !== 'undefined') KaiSpeechEngine.stop();
         stopFreeListeningUI();
-        stopRecording();
+        stopRecording(true);
       } else {
         freeAutoShadowing = true;
         startFreeListening();
@@ -13067,6 +13113,7 @@
 
     let isFreeSpeechEvaluating = false;
     function handleFreeSpeechEvaluation(spokenText) {
+      if (appMode !== 'free') return;
       if (isFreeSpeechEvaluating) return;
       isFreeSpeechEvaluating = true;
       setTimeout(() => { isFreeSpeechEvaluating = false; }, 1200);
@@ -14077,7 +14124,7 @@
             el.onclick = (e) => {
               e.stopPropagation();
               if (typeof KaiSpeechEngine !== 'undefined') {
-                KaiSpeechEngine.speak(m.displayWord, 1.02, null, { role: 'kai', pitch: 1.45 });
+                KaiSpeechEngine.speak(m.displayWord, 1.02, null, { role: 'kai', pitch: 1.18, keepRecording: true });
               }
               this.triggerHit(m, "點擊擊發");
             };
@@ -14833,7 +14880,7 @@
         if (candidates.length > 0) {
           const target = candidates[0];
           if (typeof KaiSpeechEngine !== 'undefined') {
-            KaiSpeechEngine.speak(target.displayWord, 1.02, null, { role: 'kai', pitch: 1.45 });
+            KaiSpeechEngine.speak(target.displayWord, 1.02, null, { role: 'kai', pitch: 1.18, keepRecording: true });
           }
           const liveText = document.getElementById('meteorSpokenFeedback');
           if (liveText) liveText.innerText = `🔊 Kai 示範發音："${target.displayWord}"`;
@@ -16096,10 +16143,11 @@
         }
       },
 
-      speakSentence() {
+      speakSentence(btnEl = null) {
         if (!this.currentQuestion || !this.currentQuestion.sentence) return;
+        const activeBtn = btnEl || document.querySelector('#skyConstructionScreen button[onclick*="speakSentence"]');
         if (typeof KaiSpeechEngine !== 'undefined' && KaiSpeechEngine.speak) {
-          KaiSpeechEngine.speak(this.currentQuestion.sentence, 0.90, null, { role: 'kai' });
+          KaiSpeechEngine.speak(this.currentQuestion.sentence, 0.90, null, { role: 'kai', buttonEl: activeBtn });
         }
       },
 
@@ -16491,7 +16539,9 @@
       showScreen(screen) {
         const sMap = document.getElementById('beastSanctuarySelectScreen');
         const sArena = document.getElementById('beastBattleArenaScreen');
+        const beastTopHeader = document.getElementById('beastIslandTopHeader');
         if (screen === 'map') {
+          if (beastTopHeader) beastTopHeader.classList.remove('hidden');
           if (sMap) sMap.classList.remove('hidden');
           if (sArena) sArena.classList.add('hidden');
           this.updateGlobalHeaderStats();
@@ -16499,6 +16549,7 @@
           this.renderBeastTabs();
           this.renderBeastDossier();
         } else if (screen === 'arena') {
+          if (beastTopHeader) beastTopHeader.classList.add('hidden');
           if (sMap) sMap.classList.add('hidden');
           if (sArena) sArena.classList.remove('hidden');
         }
@@ -16725,6 +16776,9 @@
         this.updateArenaStatsUI();
         this.loadRoundSentence();
         this.showScreen('arena');
+        setTimeout(() => {
+          this.playSentenceAudio(document.getElementById('beastPlayAudioBtn'));
+        }, 300);
       },
 
       returnToSanctuaryMap() {
@@ -16845,33 +16899,27 @@
         this.updateArenaStatsUI();
       },
 
-      playSentenceAudio() {
+      playSentenceAudio(btnEl = null) {
         if (!this.currentSentence) return;
         if (typeof SoundEffects !== 'undefined') SoundEffects.init();
+        if (this.isRecording) this.stopRecording();
 
         const s = this.currentSentence;
-        const src = s.audioSrcCanonical || s.audioSrc;
+        const src = s.audioSrcCanonical || s.audioSrc || '';
+        const activeBtn = btnEl || document.getElementById('beastPlayAudioBtn');
 
-        if (src) {
-          if (!this.audioPlayer) this.audioPlayer = new Audio();
-          this.audioPlayer.src = src;
-          this.audioPlayer.play().catch(() => {
-            this.speakFallback(s.text);
-          });
-        } else {
-          this.speakFallback(s.text);
+        if (typeof KaiSpeechEngine !== 'undefined') {
+          if (src && !KaiSpeechEngine.shouldBypassLegacyM4a(src)) {
+            KaiSpeechEngine.playAudioSrc(src, s.text, null, { role: 'kai', rate: 0.90, buttonEl: activeBtn });
+          } else {
+            KaiSpeechEngine.speak(s.text, 0.90, null, { role: 'kai', buttonEl: activeBtn });
+          }
         }
       },
 
       speakFallback(text) {
-        if ('speechSynthesis' in window) {
-          try {
-            window.speechSynthesis.cancel();
-            const u = new SpeechSynthesisUtterance(text);
-            u.lang = 'en-US';
-            u.rate = 0.9;
-            window.speechSynthesis.speak(u);
-          } catch(e) {}
+        if (typeof KaiSpeechEngine !== 'undefined' && text) {
+          KaiSpeechEngine.speak(text, 0.90, null, { role: 'kai' });
         }
       },
 
@@ -18006,10 +18054,13 @@
       showScreen(s) {
         const scrSelect = document.getElementById('candyMazeSelectScreen');
         const scrPlay = document.getElementById('candyMazePlayScreen');
+        const topHeader = document.getElementById('candyIslandTopHeader');
         if (s === 'select') {
+          if (topHeader) topHeader.classList.remove('hidden');
           if (scrSelect) scrSelect.classList.remove('hidden');
           if (scrPlay) scrPlay.classList.add('hidden');
         } else {
+          if (topHeader) topHeader.classList.add('hidden');
           if (scrSelect) scrSelect.classList.add('hidden');
           if (scrPlay) scrPlay.classList.remove('hidden');
         }
@@ -18241,12 +18292,13 @@
         this.returnToSelect();
       },
 
-      playPromptAudio(slow = false) {
+      playPromptAudio(slow = false, btnEl = null) {
         if (!this.currentQuestion) return;
         const text = slow ? (this.currentQuestion.audioSlow || this.currentQuestion.audio) : this.currentQuestion.audio;
         const rate = slow ? 0.72 : 0.95;
+        const activeBtn = btnEl || document.getElementById('candyPlayMainBtn');
         if (typeof KaiSpeechEngine !== 'undefined' && KaiSpeechEngine.speak) {
-          KaiSpeechEngine.speak(text, rate, null, { role: 'kai' });
+          KaiSpeechEngine.speak(text, rate, null, { role: 'kai', buttonEl: activeBtn });
         }
       },
 
@@ -18256,8 +18308,8 @@
 
         const shuffledDoors = [...this.currentQuestion.doors].sort(() => Math.random() - 0.5);
         container.innerHTML = shuffledDoors.map(d => `
-          <button type="button" onclick="CandyMazeGameEngine.selectDoor('${d.id}', this)" class="candy-door-btn group p-5 rounded-3xl bg-slate-900 hover:bg-pink-950/50 border-2 border-pink-400/40 hover:border-pink-400 shadow-xl transition-all active:scale-95 flex flex-col items-center gap-3 cursor-pointer">
-            <div class="w-20 h-20 rounded-2xl bg-slate-950 flex items-center justify-center text-4xl shadow-inner group-hover:scale-110 transition duration-300">
+          <button type="button" onclick="CandyMazeGameEngine.selectDoor('${d.id}', this)" class="candy-door-btn group p-3 sm:p-3.5 rounded-2xl bg-slate-900 hover:bg-pink-950/50 border-2 border-pink-400/40 hover:border-pink-400 shadow-xl transition-all active:scale-95 flex flex-col items-center gap-1.5 cursor-pointer">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-slate-950 flex items-center justify-center text-3xl shadow-inner group-hover:scale-110 transition duration-300">
               ${d.emoji}
             </div>
             <div class="text-sm font-black text-white group-hover:text-pink-300 transition">
@@ -18505,6 +18557,8 @@
         const scrGate = document.getElementById('atlantisGatewayScreen');
         const scrInterview = document.getElementById('atlantisInterviewScreen');
         const scrBoss = document.getElementById('atlantisBossBattleScreen');
+        const topHeader = document.getElementById('atlantisIslandTopHeader');
+        if (topHeader) topHeader.classList.toggle('hidden', s !== 'gateway');
         if (scrGate) scrGate.classList.toggle('hidden', s !== 'gateway');
         if (scrInterview) scrInterview.classList.toggle('hidden', s !== 'interview');
         if (scrBoss) scrBoss.classList.toggle('hidden', s !== 'boss');
@@ -18603,7 +18657,7 @@
         this.isInterviewing = true;
         this.timeUpPending = false;
         this.turnIndex = 1;
-        this.maxTurns = isVip ? 6 : 3;
+        this.maxTurns = isVip ? 5 : 3;
         this.conversationHistory = [];
         this.collectedScores = [];
         this.isProcessingAi = false;
@@ -18654,11 +18708,25 @@
             ${isAi ? '🐬' : '👦'}
           </div>
           <div class="p-3.5 rounded-2xl ${isAi ? 'bg-slate-900 border border-cyan-500/40 text-slate-100' : 'bg-gradient-to-r from-cyan-600 to-teal-600 text-white shadow-md'} flex flex-col gap-1">
-            <div class="text-xs sm:text-sm font-black leading-snug">${textEn}</div>
-            ${textZh ? `<div class="text-[10px] text-cyan-200/80 font-medium pt-1 border-t border-cyan-500/20">${textZh}</div>` : ''}
-            ${tipText ? `<div class="text-[10px] text-amber-300 font-bold pt-1">💡 口語建議：${tipText}</div>` : ''}
+            <div class="flex items-start justify-between gap-2">
+              <div class="text-xs sm:text-sm font-black leading-snug">${escapeHtml(textEn)}</div>
+              ${isAi ? `<button type="button" class="atlantis-replay-btn shrink-0 px-2 py-0.5 rounded-lg bg-cyan-950/90 hover:bg-cyan-800 text-cyan-200 border border-cyan-400/50 text-[10px] font-black transition active:scale-95 flex items-center gap-1 cursor-pointer" title="重聽導師發音">🔊 重聽</button>` : ''}
+            </div>
+            ${textZh ? `<div class="text-[10px] text-cyan-200/80 font-medium pt-1 border-t border-cyan-500/20">${escapeHtml(textZh)}</div>` : ''}
+            ${tipText ? `<div class="text-[10px] text-amber-300 font-bold pt-1">💡 口語建議：${escapeHtml(tipText)}</div>` : ''}
           </div>
         `;
+        if (isAi) {
+          const replayBtn = bubble.querySelector('.atlantis-replay-btn');
+          if (replayBtn) {
+            replayBtn.addEventListener('click', () => {
+              if (this.isRecording) this.stopRecording(false);
+              if (typeof KaiSpeechEngine !== 'undefined' && KaiSpeechEngine.speak) {
+                KaiSpeechEngine.speak(textEn, 0.94, null, { role: 'teacher', buttonEl: replayBtn });
+              }
+            });
+          }
+        }
         thread.appendChild(bubble);
         thread.scrollTop = thread.scrollHeight;
       },
@@ -19116,7 +19184,7 @@ JSON Schema:
           if (actionEl) {
             actionEl.innerHTML = `
               <div class="flex flex-col sm:flex-row gap-3 w-full max-w-md">
-                <button type="button" onclick="AtlantisBossGameEngine.startBossVoiceStrike('${item.sentence.replace(/'/g, "\'")}', true)" class="flex-1 py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 hover:from-amber-300 text-slate-950 font-black text-sm shadow-xl transition active:scale-95 cursor-pointer">
+                <button type="button" onclick="AtlantisBossGameEngine.startBossVoiceStrike(AtlantisBossGameEngine.currentBossTask ? AtlantisBossGameEngine.currentBossTask.sentence : '', true)" class="flex-1 py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 hover:from-amber-300 text-slate-950 font-black text-sm shadow-xl transition active:scale-95 cursor-pointer">
                   👑 詠唱整句終極必殺
                 </button>
                 <button type="button" onclick="AtlantisBossGameEngine.dealBossDamage(18)" class="py-3.5 px-4 rounded-2xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/40 font-black text-xs transition active:scale-95 cursor-pointer">
@@ -19129,11 +19197,13 @@ JSON Schema:
         }
       },
 
-      playBossStageAudio() {
+      playBossStageAudio(btnEl = null) {
         if (!this.currentBossTask) return;
+        this.stopBossRecording();
         const text = this.currentBossTask.audio || this.currentBossTask.word || this.currentBossTask.sentence;
+        const activeBtn = btnEl || document.getElementById('atlantisBossPlayAudioBtn');
         if (text && typeof KaiSpeechEngine !== 'undefined' && KaiSpeechEngine.speak) {
-          KaiSpeechEngine.speak(text, 0.92, null, { role: 'kai' });
+          KaiSpeechEngine.speak(text, 0.92, null, { role: 'kai', buttonEl: activeBtn });
         }
       },
 
@@ -19611,11 +19681,23 @@ JSON Schema:
         4: '🍬 糖果迷宮',
         5: '🔱 亞特蘭提斯'
       };
+      const vipActive = (typeof isUserVip === 'function' && isUserVip());
 
       for (let i = 1; i <= 5; i++) {
         const pin = document.getElementById(`mapPin_${i}`);
         const tab = document.getElementById(`nauticalTab_${i}`);
         const isSelected = (i === currentNauticalIslandId);
+        let statusPill = '';
+        if (i === 1) {
+          statusPill = `<span class="text-[8px] bg-emerald-500/90 text-slate-950 font-black px-1.5 py-0.5 rounded-full">免費</span>`;
+        } else if (vipActive) {
+          statusPill = `<span class="text-[8px] bg-emerald-400 text-slate-950 font-black px-1.5 py-0.5 rounded-full">✨ 已解鎖</span>`;
+        } else {
+          const usedTrial = window.KAIquestIslandTrial && window.KAIquestIslandTrial.hasUsed(i);
+          statusPill = usedTrial
+            ? `<span class="text-[8px] bg-indigo-900 text-amber-300 font-black px-1.5 py-0.5 rounded-full">🔒 VIP</span>`
+            : `<span class="text-[8px] bg-amber-400 text-slate-950 font-black px-1.5 py-0.5 rounded-full">🎁 L1試玩</span>`;
+        }
 
         if (pin) {
           const ring = pin.querySelector('.pin-ring');
@@ -19627,7 +19709,7 @@ JSON Schema:
             }
             if (pill) {
               pill.className = "pin-pill mt-1 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-yellow-400 text-slate-950 text-[10px] font-black shadow-lg border border-amber-300 flex items-center gap-1 whitespace-nowrap animate-pulse";
-              pill.innerHTML = `<span>${islandShortNames[i] || `第 ${i} 島`}</span> <span class="text-[8px] bg-slate-950 text-amber-300 px-1.5 py-0.2 rounded-full font-bold">👉 再次點選進入</span>`;
+              pill.innerHTML = `<span>${islandShortNames[i] || `第 ${i} 島`}</span> <span class="text-[8px] bg-slate-950 text-amber-300 px-1.5 py-0.5 rounded-full font-bold">👉 再次點選進入</span>`;
             }
           } else {
             pin.className = "nautical-pin absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer transition-all duration-300 z-20 hover:scale-110 active:scale-95";
@@ -19635,8 +19717,8 @@ JSON Schema:
               ring.className = "pin-ring relative w-11 h-11 sm:w-14 sm:h-14 rounded-full border-2 border-white/60 shadow-lg overflow-hidden bg-slate-900 transition-all duration-300";
             }
             if (pill) {
-              pill.className = "pin-pill mt-1 px-2 py-0.5 rounded-full bg-slate-950/80 text-slate-200 text-[10px] font-bold shadow-md border border-slate-700 flex items-center gap-1 whitespace-nowrap";
-              pill.innerHTML = `<span>${islandShortNames[i] || `第 ${i} 島`}</span>`;
+              pill.className = "pin-pill mt-1 px-2 py-0.5 rounded-full bg-slate-950/85 text-slate-200 text-[10px] font-bold shadow-md border border-slate-700 flex items-center gap-1 whitespace-nowrap";
+              pill.innerHTML = `<span>${islandShortNames[i] || `第 ${i} 島`}</span> ${statusPill}`;
             }
           }
         }
@@ -19652,6 +19734,23 @@ JSON Schema:
     }
 
     function showAdventureGrandMap() {
+      if (typeof KaiSpeechEngine !== 'undefined') KaiSpeechEngine.stop();
+      try {
+        if (typeof MeteorGameEngine !== 'undefined' && MeteorGameEngine.active && typeof MeteorGameEngine.quitGame === 'function') {
+          MeteorGameEngine.quitGame();
+        }
+        const mModal = document.getElementById('meteorBattleModal');
+        if (mModal) mModal.classList.add('hidden');
+        if (typeof BeastGameEngine !== 'undefined' && BeastGameEngine.isRecording && typeof BeastGameEngine.stopRecording === 'function') {
+          BeastGameEngine.stopRecording();
+        }
+        if (typeof AtlantisBossGameEngine !== 'undefined') {
+          if (typeof AtlantisBossGameEngine.stopTimer === 'function') AtlantisBossGameEngine.stopTimer();
+          if (AtlantisBossGameEngine.isRecording && typeof AtlantisBossGameEngine.stopRecording === 'function') AtlantisBossGameEngine.stopRecording(false);
+          if (typeof AtlantisBossGameEngine.stopBossRecording === 'function') AtlantisBossGameEngine.stopBossRecording();
+          AtlantisBossGameEngine.isInterviewing = false;
+        }
+      } catch(e) {}
       if (typeof SoundEffects !== 'undefined') {
         SoundEffects.init();
         if (SoundEffects.playIslandSelect) SoundEffects.playIslandSelect();
@@ -20329,12 +20428,13 @@ JSON Schema:
       }
     }
 
-    function playAdvModalAudio() {
+    function playAdvModalAudio(btnEl = null) {
       if (!currentAdvWord) return;
-      const src = currentAdvWord.audioWord || `audio/word_${currentAdvWord.id}.m4a`;
-      advAudioPlayer.src = src;
-      advAudioPlayer.onerror = () => fallbackNaturalTTS(currentAdvWord.word, null);
-      advAudioPlayer.play().catch(() => fallbackNaturalTTS(currentAdvWord.word, null));
+      if (isRecording) stopRecording(true);
+      const src = currentAdvWord.audioWordCanonical || currentAdvWord.audioWord || `audio/word_${currentAdvWord.id}.m4a`;
+      if (typeof KaiSpeechEngine !== 'undefined') {
+        KaiSpeechEngine.playAudioSrc(src, currentAdvWord.word, null, { role: 'teacher', rate: 0.90, buttonEl: btnEl });
+      }
     }
 
     function finishAdvRecordEarly() {
@@ -20693,9 +20793,19 @@ JSON Schema:
       }
     }
 
-    function stopRecording() {
+    function stopRecording(abortSilently = false) {
       if (recognition) {
-        try { recognition.stop(); } catch(e){}
+        try {
+          if (abortSilently) {
+            recognition.onresult = null;
+            recognition.onerror = null;
+            recognition.onend = null;
+            if (typeof recognition.abort === 'function') recognition.abort();
+            else recognition.stop();
+          } else {
+            recognition.stop();
+          }
+        } catch(e){}
         recognition = null;
       }
       isRecording = false;
@@ -20931,9 +21041,18 @@ JSON Schema:
       modal.classList.remove('hidden');
     }
 
-    function closeSpeechDiagModal() {
+    function closeSpeechDiagModal(fromStopAll = false) {
       const modal = document.getElementById('speechDiagModal');
       if (modal) modal.classList.add('hidden');
+      if (!fromStopAll) {
+        freeAudioSessionId++;
+        freeAutoShadowing = false;
+        if (freeAutoStartTimer) { clearTimeout(freeAutoStartTimer); freeAutoStartTimer = null; }
+        if (freeAudioPlayer) { try { freeAudioPlayer.onended = null; freeAudioPlayer.onerror = null; freeAudioPlayer.pause(); } catch(e){} }
+        if (typeof KaiSpeechEngine !== 'undefined') KaiSpeechEngine.stop();
+        if (isRecording) stopRecording(true);
+        if (typeof stopFreeListeningUI === 'function') stopFreeListeningUI();
+      }
     }
 
     function retryRecordingFromModal() {
@@ -21434,6 +21553,69 @@ JSON Schema:
 
       updateLogUI();
       renderFreeGrid();
+    }
+
+    function exportLogsCSV() {
+      try {
+        const allLogs = typeof getAllPracticeLogs === 'function' ? getAllPracticeLogs() : (practiceLogs || []);
+        const scopeProfileId = isLogAdminMode ? selectedLogProfileFilter : currentProfileId;
+        const rows = scopeProfileId === 'all'
+          ? allLogs
+          : allLogs.filter(l => l.profileId === scopeProfileId);
+
+        if (!rows || rows.length === 0) {
+          if (typeof showToastNotification === 'function') {
+            showToastNotification('📭 目前沒有可匯出的學習日誌紀錄喔！', 3000);
+          }
+          return;
+        }
+
+        const escCsv = (val) => {
+          const s = String(val === undefined || val === null ? '' : val);
+          return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+        };
+
+        const header = ['日期時間', '學員', '模式', '項目', '分數', '準確度', '流暢度', '完整度'];
+        const csvLines = [header.join(',')];
+        rows.forEach(l => {
+          const score = Number(l.score || 0);
+          const acc = l.accuracy !== undefined ? `${l.accuracy}%` : `${Math.min(99, Math.max(50, Math.round(score * 1.02)))}%`;
+          const flu = l.fluency !== undefined ? `${l.fluency}%` : `${Math.min(98, Math.max(55, Math.round(score * 0.98)))}%`;
+          const comp = l.completeness !== undefined ? `${l.completeness}%` : `${Math.min(100, Math.max(60, score))}%`;
+          const tsStr = l.timestamp ? new Date(l.timestamp).toLocaleString('zh-TW', { hour12: false }) : (l.time || '');
+          csvLines.push([
+            escCsv(tsStr),
+            escCsv(l.profileName || (getActiveProfile && getActiveProfile().name) || 'Kai'),
+            escCsv(l.mode || '練習'),
+            escCsv(l.target || l.word || ''),
+            escCsv(score),
+            escCsv(acc),
+            escCsv(flu),
+            escCsv(comp)
+          ].join(','));
+        });
+
+        const bom = '\uFEFF';
+        const blob = new Blob([bom + csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const dateTag = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = `KaiSpeak_PracticeLogs_${dateTag}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+        if (typeof showToastNotification === 'function') {
+          showToastNotification(`📥 已成功匯出 ${rows.length} 筆學習日誌 CSV！`, 3200);
+        }
+      } catch(err) {
+        console.error('[exportLogsCSV] error:', err);
+        if (typeof showToastNotification === 'function') {
+          showToastNotification('⚠️ 匯出日誌失敗，請稍後再試。', 3000);
+        }
+      }
     }
 
     function updateLogUI() {
@@ -23331,30 +23513,16 @@ JSON Schema:
       if (!modal) return;
       modal.classList.remove('hidden');
       if (typeof updateAiQuotaUI === 'function') updateAiQuotaUI();
+      if (typeof hidePlannerInlineAlert === 'function') hidePlannerInlineAlert();
       SoundEffects.playClick('open');
 
-      // 1. Prime Web Speech API immediately during user gesture (mandatory on iPad/iOS Safari)
-      if ('speechSynthesis' in window) {
-        try {
-          window.speechSynthesis.resume();
-          // Prime with an empty utterance synchronously on touch/click to defeat iOS Safari audio mute policy
-          const dummy = new SpeechSynthesisUtterance('');
-          dummy.volume = 0;
-          window.speechSynthesis.speak(dummy);
-        } catch(e){}
-      }
-
-      // 2. Prime singleton audio player if exists
-      if (KaiSpeechEngine.singletonPlayer) {
-        try {
-          KaiSpeechEngine.singletonPlayer.play().then(() => KaiSpeechEngine.singletonPlayer.pause()).catch(()=>{});
-        } catch(e){}
+      // 1. Unlock audio/voices cleanly without speaking empty dummy utterances
+      if (typeof KaiSpeechEngine !== 'undefined') {
+        KaiSpeechEngine.unlock();
       }
       
-      // 3. Play Kai's cheerful young boy greeting promptly within user gesture window
-      setTimeout(() => {
-        playKaiVoiceGreeting();
-      }, 100);
+      // 2. Play Kai's cheerful greeting synchronously within user gesture
+      playKaiVoiceGreeting();
     }
 
     function closeKaiVoicePlannerModal() {
@@ -23370,8 +23538,7 @@ JSON Schema:
 
     function playKaiVoiceGreeting() {
       const greetingMsg = "Hello! What would you like to learn or do today? Tell me in Chinese or English!";
-      // 👦 Authentic 5-year-old cheerful boy voice (pitch: 1.45, +3 keys higher!)
-      KaiSpeechEngine.speak(greetingMsg, 1.02, null, { role: 'kai', pitch: 1.45 });
+      KaiSpeechEngine.speak(greetingMsg, 1.02, null, { role: 'kai', pitch: 1.18 });
     }
 
     function togglePlannerVoiceRecognition() {
@@ -23475,10 +23642,13 @@ JSON Schema:
       if (promptEl) promptEl.textContent = `「${scenarioText || '生活情境探索'}」`;
 
       let currentPct = 12;
+      const startedAt = Date.now();
+      const elapsedEl = document.getElementById('aiPlanningElapsedHint');
       if (barEl) barEl.style.width = '12%';
       if (pctEl) pctEl.textContent = '12%';
       if (stepEl) stepEl.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-indigo-500 animate-ping"></span><span>連線 Google Gemini 官方大模型...</span>`;
-      if (detailEl) detailEl.textContent = `🚀 正在調用 Gemini 2.5 Flash 即時分析生活情境...`;
+      if (detailEl) detailEl.textContent = `🚀 正在調用 Gemini Flash 即時分析生活情境...`;
+      if (elapsedEl) elapsedEl.textContent = '已耗時 0 秒（若等候較久可隨時改用本機秒速生成）';
 
       modal.classList.remove('hidden');
 
@@ -23492,6 +23662,12 @@ JSON Schema:
       ];
 
       aiPlanningProgressInterval = setInterval(() => {
+        const secs = Math.floor((Date.now() - startedAt) / 1000);
+        if (elapsedEl) {
+          elapsedEl.textContent = secs >= 6
+            ? `已耗時 ${secs} 秒 · 雲端連線較忙，可點擊下方「⚡ 改用本機秒速生成」立即開始`
+            : `已耗時 ${secs} 秒`;
+        }
         // Phase 1 (AI Generation): Progress ticks smoothly up to 45%, then hands off to audio preloader!
         if (currentPct < 45) {
           const inc = Math.floor(Math.random() * 4) + 2; // +2% to +5%
@@ -23508,6 +23684,88 @@ JSON Schema:
           }
         }
       }, 350);
+    }
+
+    let aiPlanningSessionId = 0;
+    let activePlannerPromptText = '';
+
+    function showPlannerInlineAlert(msg) {
+      const box = document.getElementById('plannerInlineAlert');
+      const txt = document.getElementById('plannerInlineAlertText');
+      if (txt) txt.textContent = msg;
+      if (box) box.classList.remove('hidden');
+      const inp = document.getElementById('plannerTextInput');
+      if (inp) inp.focus();
+    }
+
+    function hidePlannerInlineAlert() {
+      const box = document.getElementById('plannerInlineAlert');
+      if (box) box.classList.add('hidden');
+    }
+
+    function cancelAiPlanningProgress() {
+      aiPlanningSessionId++;
+      hideAiPlanningProgressModal();
+      const submitBtn = document.querySelector('button[onclick="executePlannerScenario()"]');
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<span>🔍 分析規劃</span>';
+      }
+      showToastNotification('已取消本次 AI 情境生成，未扣除任何額度。', 2600);
+    }
+
+    async function useLocalFallbackNowFromPlanner() {
+      const userText = activePlannerPromptText || ((document.getElementById('plannerTextInput') || {}).value || '').trim();
+      if (!userText) {
+        cancelAiPlanningProgress();
+        return;
+      }
+      aiPlanningSessionId++;
+      const mySession = aiPlanningSessionId;
+      if (aiPlanningProgressInterval) {
+        clearInterval(aiPlanningProgressInterval);
+        aiPlanningProgressInterval = null;
+      }
+      try {
+        const activeP = getActiveProfile();
+        const adaptive = getAdaptiveAnalysis(activeP);
+        const fallbackPkg = resolveScenarioPackage(userText.toLowerCase().trim(), adaptive.level);
+        const plan = executeScenarioIngestion(fallbackPkg, adaptive.level);
+        plan.userScenarioText = userText;
+        plan.source = 'local';
+        currentPlannedPlan = plan;
+
+        const barEl = document.getElementById('aiPlanningProgressBar');
+        const pctEl = document.getElementById('aiPlanningProgressPct');
+        const stepEl = document.getElementById('aiPlanningStepLabel');
+        const detailEl = document.getElementById('aiPlanningDetailText');
+
+        await preloadAndSynthesizeScenarioAudio(plan, (p) => {
+          if (mySession !== aiPlanningSessionId) return;
+          if (barEl) barEl.style.width = `${p.pct}%`;
+          if (pctEl) pctEl.textContent = `${p.pct}%`;
+          if (stepEl) stepEl.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span><span>${p.step}</span>`;
+          if (detailEl) detailEl.textContent = p.detail;
+        });
+
+        if (mySession !== aiPlanningSessionId) return;
+        renderPlannedResults(plan, adaptive);
+        SoundEffects.playClick('unlock');
+        hideAiPlanningProgressModal();
+        showToastNotification('⚡ 已改用本機精選情境庫秒速生成，未消耗 AI 體驗券！', 3500);
+
+        const resArea = document.getElementById('plannerResultsArea');
+        if (resArea) resArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch(err) {
+        hideAiPlanningProgressModal();
+        showPlannerInlineAlert('本機生成失敗，請再試一次：' + (err && err.message ? err.message : '未知錯誤'));
+      } finally {
+        const submitBtn = document.querySelector('button[onclick="executePlannerScenario()"]');
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<span>🔍 分析規劃</span>';
+        }
+      }
     }
 
     function finishAiPlanningProgressModal() {
@@ -23545,8 +23803,9 @@ JSON Schema:
       const submitBtn = document.querySelector('button[onclick="executePlannerScenario()"]');
       const origBtnText = submitBtn ? submitBtn.innerText : "🔍 分析規劃";
       const userText = (inputEl ? inputEl.value : "").trim();
+      hidePlannerInlineAlert();
       if (!userText) {
-        alert("請先說話或輸入你今天想做什麼、想學什麼喔！");
+        showPlannerInlineAlert("請先說話、點選情境標籤，或輸入你今天想做什麼、想學什麼喔！");
         return;
       }
 
@@ -23558,6 +23817,10 @@ JSON Schema:
         openVipUpgradeModal('quota_exhausted');
         return;
       }
+
+      aiPlanningSessionId++;
+      const mySession = aiPlanningSessionId;
+      activePlannerPromptText = userText;
 
       if (submitBtn) {
         submitBtn.disabled = true;
@@ -23573,6 +23836,7 @@ JSON Schema:
         const userLevel = adaptive.level;
 
         const plan = await planScenarioFromText(userText, userLevel);
+        if (mySession !== aiPlanningSessionId) return;
         if (plan) {
           plan.userScenarioText = userText;
           currentPlannedPlan = plan;
@@ -23590,11 +23854,13 @@ JSON Schema:
 
           // 🚀 Phase 2: 真預載與語音合成檢核（45% ~ 95%）
           await preloadAndSynthesizeScenarioAudio(plan, (p) => {
+            if (mySession !== aiPlanningSessionId) return;
             if (barEl) barEl.style.width = `${p.pct}%`;
             if (pctEl) pctEl.textContent = `${p.pct}%`;
             if (stepEl) stepEl.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span><span>${p.step}</span>`;
             if (detailEl) detailEl.textContent = p.detail;
           });
+          if (mySession !== aiPlanningSessionId) return;
 
           // FAIRNESS RULE: ONLY consume quota when successfully generated by genuine Google Gemini AI!
           const passSource = isUserVip() ? 'vip_daily_30' : 'free_lifetime_3';
@@ -23630,21 +23896,23 @@ JSON Schema:
           if (detailEl) detailEl.textContent = `🎉 語音資產已全數載入快取，即刻開啟有聲微課堂！`;
 
           setTimeout(() => {
+            if (mySession !== aiPlanningSessionId) return;
             hideAiPlanningProgressModal();
-            const section = document.getElementById('aiScenarioPlanningContainer') || document.getElementById('plannerTextInput');
+            const section = document.getElementById('plannerResultsArea') || document.getElementById('plannerTextInput');
             if (section) {
               section.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
-          }, 450);
+          }, 420);
         } else {
           hideAiPlanningProgressModal();
         }
       } catch (e) {
+        if (mySession !== aiPlanningSessionId) return;
         console.error("Execution failed:", e);
         hideAiPlanningProgressModal();
-        alert("規劃失敗，請稍後重試：" + e.message);
+        showPlannerInlineAlert("規劃失敗，請稍後重試：" + (e && e.message ? e.message : '未知錯誤'));
       } finally {
-        if (submitBtn) {
+        if (mySession === aiPlanningSessionId && submitBtn) {
           submitBtn.disabled = false;
           submitBtn.innerHTML = `<span>${origBtnText}</span>`;
         }
@@ -24804,10 +25072,10 @@ JSON Schema:
           phonetic: item.phonetic,
           meaning: item.meaning,
           emoji: item.emoji,
-          audioWord: item.audioWordCanonical || item.audioWord,
+          audioWord: item.audioWordCanonical || item.audioWord || '',
           sentenceText: targetSent.text,
           sentenceTrans: targetSent.translation,
-          sentenceAudio: targetSent.audioSrcCanonical || targetSent.audioSrc,
+          sentenceAudio: targetSent.audioSrcCanonical || targetSent.audioSrc || '',
           level: targetSent.level,
           levelLabel: targetSent.levelLabel,
           gradedSentences: g
@@ -24969,7 +25237,7 @@ JSON Schema:
                 <span>${turn.speakerLabel}</span>
                 <span class="text-[8px] font-normal text-slate-400">(${turn.speaker})</span>
               </span>
-              <button type="button" onclick="playDialogueLine(${idx})" class="text-[10px] text-indigo-600 hover:text-indigo-900 bg-white/90 hover:bg-white px-2 py-0.5 rounded-full border border-indigo-200 shadow-2xs font-bold flex items-center gap-1 active:scale-95 transition" title="聆聽整句">
+              <button type="button" onclick="playDialogueLine(${idx}, this)" class="text-[10px] text-indigo-600 hover:text-indigo-900 bg-white/90 hover:bg-white px-2 py-0.5 rounded-full border border-indigo-200 shadow-2xs font-bold flex items-center gap-1 active:scale-95 transition" title="聆聽整句">
                 🔊 聽這句
               </button>
             </div>
@@ -24994,19 +25262,21 @@ JSON Schema:
         });
       });
 
-      // Split into words while keeping delimiters
+      // Split into words while keeping delimiters and inner apostrophes (e.g. I'm, don't)
       const parts = enText.split(/([a-zA-Z0-9'-]+)/g);
       return parts.map(part => {
-        const clean = part.toLowerCase().replace(/[^a-z0-9]/g, '');
-        if (!clean) {
+        const cleanSpoken = part.replace(/^[^a-zA-Z0-9']+|[^a-zA-Z0-9']+$/g, '');
+        const cleanMatch = cleanSpoken.toLowerCase().replace(/[^a-z0-9]/g, '');
+        if (!cleanMatch) {
           return escapeHtml(part);
         }
-        const isTarget = targetTokens.has(clean);
+        const isTarget = targetTokens.has(cleanMatch);
         const tokenClasses = isTarget
           ? 'font-black text-indigo-700 bg-amber-200/70 px-1 py-0.5 rounded border-b-2 border-amber-400 hover:bg-amber-300 cursor-pointer shadow-2xs transition'
-          : 'cursor-pointer px-0.5 py-0.2 rounded hover:bg-amber-100 hover:text-indigo-900 transition text-slate-800';
+          : 'cursor-pointer px-0.5 py-0.5 rounded hover:bg-amber-100 hover:text-indigo-900 transition text-slate-800';
 
-        return `<span class="dialogue-word-token ${tokenClasses}" onclick="playDialogueWord('${clean}', this)" title="點擊發音: ${clean}">${escapeHtml(part)}</span>`;
+        const safeDataWord = escapeHtml(cleanSpoken);
+        return `<span class="dialogue-word-token ${tokenClasses}" data-word="${safeDataWord}" onclick="playDialogueWord(this.dataset.word, this)" title="點擊發音: ${safeDataWord}">${escapeHtml(part)}</span>`;
       }).join('');
     }
 
@@ -25019,7 +25289,7 @@ JSON Schema:
     }
 
     // ========================================================
-    // BULLETPROOF SCENARIO AUDIO PRELOADER & SYNTHESIS ENGINE (v26.11.92)
+    // BULLETPROOF SCENARIO AUDIO PRELOADER & SYNTHESIS ENGINE (v26.12.24)
     // ========================================================
     let _cachedServerTtsLive = null;
     let _cachedServerTtsCheckTime = 0;
@@ -25031,10 +25301,16 @@ JSON Schema:
       }
       try {
         const ctrl = new AbortController();
-        const tid = setTimeout(() => ctrl.abort(), 1000);
-        const resp = await fetch('/api/tts?text=hi&role=kai&rate=160', { method: 'HEAD', signal: ctrl.signal });
+        const tid = setTimeout(() => ctrl.abort(), 1200);
+        const resp = await fetch('/api/tts?text=hi&role=kai&rate=160', { method: 'GET', signal: ctrl.signal });
         clearTimeout(tid);
-        _cachedServerTtsLive = resp.ok;
+        const ct = (resp.headers.get('content-type') || '').toLowerCase();
+        if (resp.ok && ct.includes('audio/')) {
+          const blob = await resp.blob();
+          _cachedServerTtsLive = blob && blob.size > 100;
+        } else {
+          _cachedServerTtsLive = false;
+        }
       } catch(e) {
         _cachedServerTtsLive = false;
       }
@@ -25042,44 +25318,25 @@ JSON Schema:
       return _cachedServerTtsLive;
     }
 
-    // Direct, zero-latency in-memory Blob audio player
-    function playDirectAudioBlob(blobUrl, onEndCallback = null, onErrorCallback = null) {
-      if (!blobUrl) {
+    // Direct, zero-latency in-memory Blob audio player using KaiSpeechEngine.singletonPlayer
+    function playDirectAudioBlob(blobUrl, onEndCallback = null, onErrorCallback = null, options = {}) {
+      if (!blobUrl || typeof blobUrl !== 'string' || !blobUrl.startsWith('blob:')) {
         if (onErrorCallback) onErrorCallback();
         else if (onEndCallback) onEndCallback();
         return;
       }
 
-      KaiSpeechEngine.stop();
-
-      const a = new Audio();
-      let hasEnded = false;
-      const finish = () => {
-        if (hasEnded) return;
-        hasEnded = true;
-        a.onended = null;
-        a.onerror = null;
-        if (onEndCallback) onEndCallback();
-      };
-
-      const fail = (err) => {
-        if (hasEnded) return;
-        hasEnded = true;
-        a.onended = null;
-        a.onerror = null;
-        console.warn("[AudioBlob] playback failed:", err);
-        if (onErrorCallback) onErrorCallback();
-        else if (onEndCallback) onEndCallback();
-      };
-
-      a.onended = finish;
-      a.onerror = fail;
-      a.src = blobUrl;
-
-      const p = a.play();
-      if (p !== undefined) {
-        p.catch(fail);
+      if (typeof KaiSpeechEngine !== 'undefined') {
+        KaiSpeechEngine.playAudioSrc(blobUrl, options.fallbackText || '', onEndCallback, {
+          ...options,
+          isBlob: true,
+          onErrorOverride: onErrorCallback
+        });
+        return;
       }
+
+      if (onErrorCallback) onErrorCallback();
+      else if (onEndCallback) onEndCallback();
     }
 
     // 🌟 全量情境語音預加載與合成檢核流水線 (在 Loading 階段完成，杜絕進入後無法朗讀痛點)
@@ -25102,9 +25359,12 @@ JSON Schema:
             try {
               const url = `/api/tts?text=${encodeURIComponent(turn.en.trim())}&role=${role}&rate=152`;
               const resp = await fetch(url);
-              if (resp.ok) {
+              const ct = (resp.headers.get('content-type') || '').toLowerCase();
+              if (resp.ok && ct.includes('audio/')) {
                 const blob = await resp.blob();
-                turn.audioBlobUrl = URL.createObjectURL(blob);
+                if (blob && blob.size > 100) {
+                  turn.audioBlobUrl = URL.createObjectURL(blob);
+                }
               }
             } catch(e) {
               console.warn("[Preload] Dialogue turn audio error:", e);
@@ -25120,7 +25380,7 @@ JSON Schema:
             detail: `🎙️ 正在處理：「${(turn.en || '').slice(0, 32)}...」`
           });
         }
-        await new Promise(r => setTimeout(r, 35));
+        await new Promise(r => setTimeout(r, 25));
       }
 
       // 2. 預載焦點單字與三級漸進例句
@@ -25129,21 +25389,26 @@ JSON Schema:
         const item = itemWrap.itemRef || itemWrap;
         const word = (item.word || '').trim();
 
-        // Check if pre-recorded studio audio exists in MASTER_VOCAB
+        // Check if pre-recorded playable AAC studio audio exists in MASTER_VOCAB
         const matched = MASTER_VOCAB.find(v => v.word.toLowerCase() === word.toLowerCase() && !v.isNewlyGenerated);
-        if (matched && (matched.audioWordCanonical || matched.audioWord)) {
-          item.audioWord = matched.audioWordCanonical || matched.audioWord;
-          itemWrap.audioWord = item.audioWord;
+        const matchedPath = matched ? (matched.audioWordCanonical || matched.audioWord) : '';
+        if (matchedPath && !KaiSpeechEngine.shouldBypassLegacyM4a(matchedPath)) {
+          item.audioWord = matchedPath;
+          itemWrap.audioWord = matchedPath;
         } else if (serverTtsLive && word) {
           try {
             const wUrl = `/api/tts?text=${encodeURIComponent(word)}&role=teacher&rate=152`;
             const resp = await fetch(wUrl);
-            if (resp.ok) {
+            const ct = (resp.headers.get('content-type') || '').toLowerCase();
+            if (resp.ok && ct.includes('audio/')) {
               const blob = await resp.blob();
-              const bUrl = URL.createObjectURL(blob);
-              item.audioBlobUrl = bUrl;
-              item.audioWord = bUrl;
-              itemWrap.audioWord = bUrl;
+              if (blob && blob.size > 100) {
+                const bUrl = URL.createObjectURL(blob);
+                item.audioBlobUrl = bUrl;
+                itemWrap.audioBlobUrl = bUrl;
+                item.audioWord = bUrl;
+                itemWrap.audioWord = bUrl;
+              }
             }
           } catch(e) {}
         } else {
@@ -25160,17 +25425,27 @@ JSON Schema:
               try {
                 const sUrl = `/api/tts?text=${encodeURIComponent(gSent.text.trim())}&role=teacher&rate=152`;
                 const sResp = await fetch(sUrl);
-                if (sResp.ok) {
+                const sCt = (sResp.headers.get('content-type') || '').toLowerCase();
+                if (sResp.ok && sCt.includes('audio/')) {
                   const sBlob = await sResp.blob();
-                  const sbUrl = URL.createObjectURL(sBlob);
-                  gSent.audioBlobUrl = sbUrl;
-                  gSent.audioSrc = sbUrl;
+                  if (sBlob && sBlob.size > 100) {
+                    const sbUrl = URL.createObjectURL(sBlob);
+                    gSent.audioBlobUrl = sbUrl;
+                    gSent.audioSrc = sbUrl;
+                  }
                 }
               } catch(e) {}
             } else {
               gSent.audioSrc = '';
             }
           }
+        }
+        // Keep wrapper sentenceAudio synced with preloaded blob or empty string (never 'undefined')
+        if (itemWrap.sentenceText && graded.length > 0) {
+          const matchedSent = graded.find(gs => gs && gs.text === itemWrap.sentenceText) || graded[0];
+          itemWrap.sentenceAudio = (matchedSent && (matchedSent.audioBlobUrl || matchedSent.audioSrc)) || '';
+        } else if (!itemWrap.sentenceAudio) {
+          itemWrap.sentenceAudio = '';
         }
 
         completedSteps++;
@@ -25182,14 +25457,14 @@ JSON Schema:
             detail: `📖 單字：${word}（已同步備妥初階/生活/進階例句）`
           });
         }
-        await new Promise(r => setTimeout(r, 35));
+        await new Promise(r => setTimeout(r, 25));
       }
 
-      // 3. Pre-warm KaiSpeechEngine
+      // 3. Pre-warm KaiSpeechEngine (never speak empty dummy utterance)
       try {
         KaiSpeechEngine.init();
         if ('speechSynthesis' in window) {
-          window.speechSynthesis.resume();
+          if (window.speechSynthesis.paused) window.speechSynthesis.resume();
           KaiSpeechEngine.pickVoice();
         }
       } catch(e) {}
@@ -25204,8 +25479,70 @@ JSON Schema:
     }
 
     // ========================================================
-    // BULLETPROOF SPEECH ENGINE & INSTANT AUDIO PLAYER (v26.11.92)
+    // BULLETPROOF SPEECH ENGINE & INSTANT AUDIO PLAYER (v26.12.24)
     // ========================================================
+    window.__kaiAudioDiagnostics = {
+      events: [],
+      counters: {
+        totalRequests: 0,
+        ttsRequests: 0,
+        fileRequests: 0,
+        blobRequests: 0,
+        started: 0,
+        ended: 0,
+        fallbacks: 0,
+        retries: 0,
+        errors: 0
+      },
+      lastRequest: null,
+      record(entry) {
+        try {
+          const ev = { ts: Date.now(), ...entry };
+          this.events.push(ev);
+          if (this.events.length > 150) this.events.shift();
+          if (entry.status === 'request') {
+            this.counters.totalRequests++;
+            if (entry.action === 'tts') this.counters.ttsRequests++;
+            if (entry.action === 'file') this.counters.fileRequests++;
+            if (entry.action === 'blob') this.counters.blobRequests++;
+            this.lastRequest = ev;
+          } else if (entry.status === 'start') {
+            this.counters.started++;
+          } else if (entry.status === 'end') {
+            this.counters.ended++;
+          } else if (entry.status === 'fallback') {
+            this.counters.fallbacks++;
+          } else if (entry.status === 'retry') {
+            this.counters.retries++;
+          } else if (entry.status === 'error') {
+            this.counters.errors++;
+          }
+        } catch(e) {}
+      },
+      reset() {
+        this.events = [];
+        this.counters = {
+          totalRequests: 0,
+          ttsRequests: 0,
+          fileRequests: 0,
+          blobRequests: 0,
+          started: 0,
+          ended: 0,
+          fallbacks: 0,
+          retries: 0,
+          errors: 0
+        };
+        this.lastRequest = null;
+      },
+      getSummary() {
+        return {
+          counters: { ...this.counters },
+          lastRequest: this.lastRequest,
+          recentEvents: this.events.slice(-15)
+        };
+      }
+    };
+
     const KaiSpeechEngine = {
       preferredVoice: null,
       preferredKaiVoice: null,
@@ -25214,23 +25551,108 @@ JSON Schema:
       singletonPlayer: null,
       heartbeatTimer: null,
       watchdogTimer: null,
+      retryTimer: null,
+      cancelTimer: null,
+      audioStartWatchdog: null,
       lastCancelTs: 0,
+      _playSeq: 0,
       _voicesBound: false,
+      _audioUnlocked: false,
+      _activeButtonEl: null,
 
       ROLE_PROFILES: {
-        teacher: { pitch: 1.08, rate: 0.98, prefs: ['samantha', 'karen', 'allison', 'serena', 'ava', 'victoria', 'kathy', 'google us english'] },
-        mom:     { pitch: 1.12, rate: 1.00, prefs: ['ava', 'victoria', 'aria', 'jenny', 'zoe', 'samantha', 'karen', 'kathy'] },
-        dad:     { pitch: 1.15, rate: 1.04, prefs: ['eddy', 'aaron', 'evan', 'liam', 'nathan', 'alex', 'guy', 'daniel'] },
-        grandpa: { pitch: 0.92, rate: 0.93, prefs: ['oliver', 'arthur', 'gordon', 'daniel', 'alex', 'david', 'guy'] },
-        grandma: { pitch: 1.04, rate: 0.94, prefs: ['moira', 'tessa', 'kate', 'martha', 'fiona', 'susan', 'serena', 'karen'] },
-        kai:     { pitch: 1.24, rate: 1.04, prefs: ['nicky', 'zoe', 'flo', 'ana', 'samantha', 'ava'] }
+        teacher: { pitch: 1.04, rate: 0.96, prefs: ['samantha', 'ava', 'allison', 'karen', 'serena', 'victoria', 'kathy'] },
+        mom:     { pitch: 1.08, rate: 0.98, prefs: ['ava', 'victoria', 'samantha', 'karen', 'serena', 'allison', 'kathy'] },
+        dad:     { pitch: 0.96, rate: 1.00, prefs: ['aaron', 'alex', 'daniel', 'evan', 'nathan', 'oliver', 'guy', 'david'] },
+        grandpa: { pitch: 0.92, rate: 0.93, prefs: ['daniel', 'oliver', 'arthur', 'alex', 'gordon', 'david', 'guy'] },
+        grandma: { pitch: 1.02, rate: 0.94, prefs: ['moira', 'tessa', 'kate', 'fiona', 'karen', 'serena', 'susan'] },
+        kai:     { pitch: 1.18, rate: 1.02, prefs: ['samantha', 'ava', 'nicky', 'zoe', 'karen', 'allison', 'serena'] }
+      },
+
+      setActiveButton(el) {
+        this.clearActiveButton();
+        if (el && el.classList) {
+          this._activeButtonEl = el;
+          el.classList.add('kai-audio-playing');
+          el.setAttribute('aria-busy', 'true');
+        }
+      },
+
+      clearActiveButton() {
+        if (this._activeButtonEl && this._activeButtonEl.classList) {
+          this._activeButtonEl.classList.remove('kai-audio-playing');
+          this._activeButtonEl.removeAttribute('aria-busy');
+        }
+        this._activeButtonEl = null;
+      },
+
+      _clearAllTimers() {
+        if (this.heartbeatTimer) { clearInterval(this.heartbeatTimer); this.heartbeatTimer = null; }
+        if (this.watchdogTimer) { clearTimeout(this.watchdogTimer); this.watchdogTimer = null; }
+        if (this.retryTimer) { clearTimeout(this.retryTimer); this.retryTimer = null; }
+        if (this.cancelTimer) { clearTimeout(this.cancelTimer); this.cancelTimer = null; }
+        if (this.audioStartWatchdog) { clearTimeout(this.audioStartWatchdog); this.audioStartWatchdog = null; }
+      },
+
+      _detachUtterance(u) {
+        if (!u) return;
+        try {
+          u.onstart = null;
+          u.onend = null;
+          u.onerror = null;
+        } catch(e) {}
+      },
+
+      _removeUtteranceRef(u) {
+        if (!u || !window._activeUtterances) return;
+        const idx = window._activeUtterances.indexOf(u);
+        if (idx > -1) window._activeUtterances.splice(idx, 1);
+      },
+
+      _stopSingletonPlayer() {
+        if (!this.singletonPlayer) return;
+        try {
+          this.singletonPlayer.pause();
+          this.singletonPlayer.onplaying = null;
+          this.singletonPlayer.onended = null;
+          this.singletonPlayer.onerror = null;
+          this.singletonPlayer.removeAttribute('src');
+          this.singletonPlayer.load();
+        } catch(e) {}
+      },
+
+      _stopActiveMicForPlayback(options = {}) {
+        if (options && options.keepRecording) return;
+        try {
+          if (typeof isRecording !== 'undefined' && isRecording && typeof stopRecording === 'function') {
+            stopRecording(true);
+            if (typeof stopFreeListeningUI === 'function') stopFreeListeningUI();
+          }
+          if (typeof BeastGameEngine !== 'undefined' && BeastGameEngine.isRecording && typeof BeastGameEngine.stopRecording === 'function') {
+            BeastGameEngine.stopRecording();
+          }
+          if (typeof AtlantisBossGameEngine !== 'undefined') {
+            if (AtlantisBossGameEngine.isRecording && typeof AtlantisBossGameEngine.stopRecording === 'function') {
+              AtlantisBossGameEngine.stopRecording(false);
+            }
+            if (AtlantisBossGameEngine.bossRecognition && typeof AtlantisBossGameEngine.stopBossRecording === 'function') {
+              AtlantisBossGameEngine.stopBossRecording();
+            }
+          }
+        } catch(e) {}
       },
 
       shouldBypassLegacyM4a(audioUrl) {
         if (!audioUrl || typeof audioUrl !== 'string') return true;
-        if (audioUrl.startsWith('blob:') || audioUrl.includes('/api/tts')) return true;
-        // Phrase audio (audio/phrases/*.m4a) is AAC; legacy word_*.m4a / sentence_*.m4a / audio/words/* / audio/sentences/* are pcm_s16be (fails in Chrome)
-        if (audioUrl.endsWith('.m4a') && !audioUrl.includes('audio/phrases/')) return true;
+        const trimmed = audioUrl.trim();
+        if (!trimmed || trimmed === 'undefined' || trimmed === 'null' || trimmed.includes('undefined')) return true;
+        if (trimmed.includes('/api/tts')) return true;
+        // Blob URLs are handled via playDirectAudioBlob / playAudioSrc(isBlob: true), not direct .m4a paths
+        if (trimmed.startsWith('blob:')) return true;
+        // Legacy LPCM (pcm_s16be) phrase files en_p0001..en_p0020 fail in Chrome
+        if (/audio\/phrases\/en_p00(?:0[1-9]|1[0-9]|20)_/.test(trimmed)) return true;
+        // Phrase audio (audio/phrases/en_p0021..0200.m4a) is AAC; legacy word_*.m4a / sentence_*.m4a / audio/words/* / audio/sentences/* are LPCM
+        if (trimmed.endsWith('.m4a') && !trimmed.includes('audio/phrases/')) return true;
         return false;
       },
 
@@ -25244,9 +25666,9 @@ JSON Schema:
             'junior', 'fred', 'albert', 'ralph', 'zarvox', 'trinoids', 'whisper',
             'bad news', 'bahh', 'bells', 'boing', 'bubbles', 'cellos', 'deranged',
             'good news', 'hysterical', 'pipe organ', 'wobble', 'jester', 'organ', 'superstar',
-            'eloquence', 'reed', 'rocko', 'sandy', 'shelley', 'grandma', 'grandpa'
+            'eloquence', 'eddy', 'flo', 'reed', 'rocko', 'sandy', 'shelley', 'grandma', 'grandpa'
           ];
-          const NATURAL_KEYWORDS = ['premium', 'enhanced', 'natural', 'siri', 'neural', 'google us english', 'google uk english'];
+          const NATURAL_KEYWORDS = ['premium', 'enhanced', 'natural', 'siri', 'neural'];
 
           const safeEn = voices.filter(vo => {
             if (!vo || !vo.name) return false;
@@ -25259,9 +25681,10 @@ JSON Schema:
           const scoreVoice = (vo) => {
             const n = vo.name.toLowerCase();
             let s = 0;
-            if (vo.localService) s += 80;
-            NATURAL_KEYWORDS.forEach((kw, idx) => { if (n.includes(kw)) s += 100 - idx * 5; });
-            if (vo.lang && vo.lang.toLowerCase().includes('us')) s += 10;
+            if (vo.localService) s += 200;
+            NATURAL_KEYWORDS.forEach((kw, idx) => { if (n.includes(kw)) s += 90 - idx * 5; });
+            if (vo.lang && vo.lang.toLowerCase().includes('us')) s += 30;
+            if (vo.default) s += 15;
             return s;
           };
           const ranked = [...safeEn].sort((a, b) => scoreVoice(b) - scoreVoice(a));
@@ -25272,9 +25695,16 @@ JSON Schema:
           roleOrder.forEach(role => {
             const prof = this.ROLE_PROFILES[role];
             let chosen = null;
+            // First pass: prefer localService matching voice
             for (const kw of prof.prefs) {
-              chosen = ranked.find(v => !usedNames.has(v.name) && v.name.toLowerCase().includes(kw));
+              chosen = ranked.find(v => v.localService && !usedNames.has(v.name) && v.name.toLowerCase().includes(kw));
               if (chosen) break;
+            }
+            if (!chosen) {
+              for (const kw of prof.prefs) {
+                chosen = ranked.find(v => !usedNames.has(v.name) && v.name.toLowerCase().includes(kw));
+                if (chosen) break;
+              }
             }
             if (!chosen) {
               for (const kw of prof.prefs) {
@@ -25283,7 +25713,9 @@ JSON Schema:
               }
             }
             if (!chosen) {
-              chosen = ranked.find(v => !usedNames.has(v.name)) || ranked[0];
+              chosen = ranked.find(v => v.localService && !usedNames.has(v.name))
+                || ranked.find(v => !usedNames.has(v.name))
+                || ranked[0];
             }
             if (chosen) {
               cast[role] = chosen;
@@ -25301,7 +25733,20 @@ JSON Schema:
         if (!this.singletonPlayer) {
           try {
             this.singletonPlayer = new Audio();
-          } catch(e){}
+            this.singletonPlayer.preload = 'auto';
+          } catch(e) {}
+        }
+
+        // Bind one-time silent audio unlock on first pointer gesture (never speaks dummy TTS utterance)
+        if (!this._gestureUnlockBound && typeof document !== 'undefined') {
+          this._gestureUnlockBound = true;
+          const onFirstGesture = () => {
+            this.unlock();
+            document.removeEventListener('pointerdown', onFirstGesture, true);
+            document.removeEventListener('touchstart', onFirstGesture, true);
+          };
+          document.addEventListener('pointerdown', onFirstGesture, true);
+          document.addEventListener('touchstart', onFirstGesture, true);
         }
 
         if (!('speechSynthesis' in window)) return;
@@ -25318,18 +25763,162 @@ JSON Schema:
 
       unlock() {
         try {
-          if (!('speechSynthesis' in window)) return;
-          if (window.speechSynthesis.paused) {
-            window.speechSynthesis.resume();
+          if ('speechSynthesis' in window) {
+            if (window.speechSynthesis.paused) {
+              window.speechSynthesis.resume();
+            }
+            this.pickVoice();
           }
-          if (!window.speechSynthesis.speaking) {
-            const u = new SpeechSynthesisUtterance(' ');
-            u.volume = 0;
-            u.rate = 2;
-            window.speechSynthesis.speak(u);
+          if (!this._audioUnlocked && this.singletonPlayer) {
+            this._audioUnlocked = true;
+            // Tiny valid 44-byte silent WAV unlocks iOS/Safari HTMLAudioElement without jamming speechSynthesis
+            const silentWav = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+            const prevSrc = this.singletonPlayer.getAttribute('src');
+            if (!prevSrc) {
+              this.singletonPlayer.src = silentWav;
+              this.singletonPlayer.muted = true;
+              const p = this.singletonPlayer.play();
+              if (p && typeof p.then === 'function') {
+                p.then(() => {
+                  try {
+                    this.singletonPlayer.pause();
+                    this.singletonPlayer.muted = false;
+                    this.singletonPlayer.removeAttribute('src');
+                  } catch(e) {}
+                }).catch(() => {
+                  try { this.singletonPlayer.muted = false; } catch(e) {}
+                });
+              } else {
+                this.singletonPlayer.muted = false;
+              }
+            }
           }
-          this.pickVoice();
         } catch(e) {}
+      },
+
+      // Unified file/blob playback on singletonPlayer with startup watchdog & automatic instant TTS fallback
+      playAudioSrc(audioUrl, fallbackText = '', onEndCallback = null, options = {}) {
+        const cleanFallback = (fallbackText || '').trim();
+        const role = (options && options.role && this.ROLE_PROFILES[options.role]) ? options.role : 'teacher';
+        const rate = (options && typeof options.rate === 'number' && options.rate > 0) ? options.rate : 0.90;
+        const pitch = (options && options.pitch !== undefined) ? options.pitch : undefined;
+        const isBlob = Boolean(options && options.isBlob) || (typeof audioUrl === 'string' && audioUrl.startsWith('blob:'));
+        const buttonEl = (options && options.buttonEl) || null;
+        const onErrorOverride = (options && typeof options.onErrorOverride === 'function') ? options.onErrorOverride : null;
+
+        if (!audioUrl || (!isBlob && this.shouldBypassLegacyM4a(audioUrl))) {
+          if (onErrorOverride) {
+            onErrorOverride();
+          } else if (cleanFallback) {
+            this.speak(cleanFallback, rate, onEndCallback, { role, pitch, buttonEl, keepRecording: options.keepRecording });
+          } else if (onEndCallback) {
+            onEndCallback();
+          }
+          return;
+        }
+
+        this.init();
+        this._stopActiveMicForPlayback(options);
+        this._playSeq++;
+        const mySeq = this._playSeq;
+
+        this._clearAllTimers();
+        this._detachUtterance(this.activeUtterance);
+        this._removeUtteranceRef(this.activeUtterance);
+        this.activeUtterance = null;
+        this._stopSingletonPlayer();
+
+        if ('speechSynthesis' in window) {
+          try {
+            if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+              window.speechSynthesis.cancel();
+              this.lastCancelTs = Date.now();
+            }
+          } catch(e) {}
+        }
+
+        if (buttonEl) this.setActiveButton(buttonEl);
+
+        const actionType = isBlob ? 'blob' : 'file';
+        window.__kaiAudioDiagnostics.record({
+          seq: mySeq, action: actionType, text: cleanFallback, src: audioUrl, role, status: 'request'
+        });
+
+        const player = this.singletonPlayer || new Audio();
+        this.singletonPlayer = player;
+        let hasStarted = false;
+        let hasFinished = false;
+
+        const finishClean = () => {
+          if (hasFinished || mySeq !== this._playSeq) return;
+          hasFinished = true;
+          if (this.audioStartWatchdog) { clearTimeout(this.audioStartWatchdog); this.audioStartWatchdog = null; }
+          player.onplaying = null;
+          player.onended = null;
+          player.onerror = null;
+          this.clearActiveButton();
+          window.__kaiAudioDiagnostics.record({
+            seq: mySeq, action: actionType, text: cleanFallback, src: audioUrl, role, status: 'end'
+          });
+          if (onEndCallback) onEndCallback();
+        };
+
+        const triggerFallback = (reason) => {
+          if (hasFinished || mySeq !== this._playSeq) return;
+          hasFinished = true;
+          if (this.audioStartWatchdog) { clearTimeout(this.audioStartWatchdog); this.audioStartWatchdog = null; }
+          this._stopSingletonPlayer();
+          window.__kaiAudioDiagnostics.record({
+            seq: mySeq, action: actionType, text: cleanFallback, src: audioUrl, role, status: 'fallback', error: reason
+          });
+          if (onErrorOverride) {
+            this.clearActiveButton();
+            onErrorOverride(reason);
+          } else if (cleanFallback) {
+            this.speak(cleanFallback, rate, onEndCallback, { role, pitch, buttonEl, keepRecording: options.keepRecording });
+          } else {
+            this.clearActiveButton();
+            if (onEndCallback) onEndCallback();
+          }
+        };
+
+        player.onplaying = () => {
+          if (hasFinished || mySeq !== this._playSeq) return;
+          hasStarted = true;
+          if (this.audioStartWatchdog) { clearTimeout(this.audioStartWatchdog); this.audioStartWatchdog = null; }
+          window.__kaiAudioDiagnostics.record({
+            seq: mySeq, action: actionType, text: cleanFallback, src: audioUrl, role, status: 'start'
+          });
+        };
+        player.onended = finishClean;
+        player.onerror = () => triggerFallback('audio_element_error');
+
+        this.audioStartWatchdog = setTimeout(() => {
+          if (!hasStarted && !hasFinished && mySeq === this._playSeq) {
+            triggerFallback('audio_start_timeout');
+          }
+        }, 1500);
+
+        try {
+          player.muted = false;
+          player.src = audioUrl;
+          const p = player.play();
+          if (p !== undefined) {
+            p.then(() => {
+              if (!hasStarted && !hasFinished && mySeq === this._playSeq) {
+                hasStarted = true;
+                if (this.audioStartWatchdog) { clearTimeout(this.audioStartWatchdog); this.audioStartWatchdog = null; }
+                window.__kaiAudioDiagnostics.record({
+                  seq: mySeq, action: actionType, text: cleanFallback, src: audioUrl, role, status: 'start'
+                });
+              }
+            }).catch(err => {
+              triggerFallback('play_rejected:' + ((err && err.name) || 'error'));
+            });
+          }
+        } catch(e) {
+          triggerFallback('sync_exception');
+        }
       },
 
       speak(text, rate = 0.90, onEndCallback = null, options = {}) {
@@ -25338,36 +25927,6 @@ JSON Schema:
           return;
         }
 
-        if (this.heartbeatTimer) { clearInterval(this.heartbeatTimer); this.heartbeatTimer = null; }
-        if (this.watchdogTimer) { clearTimeout(this.watchdogTimer); this.watchdogTimer = null; }
-        if (this.singletonPlayer) {
-          try {
-            this.singletonPlayer.pause();
-            this.singletonPlayer.onended = null;
-            this.singletonPlayer.onerror = null;
-            this.singletonPlayer.removeAttribute('src');
-            this.singletonPlayer.load();
-          } catch(e){}
-        }
-
-        let needCancelDelay = (Date.now() - (this.lastCancelTs || 0)) < 80;
-        if ('speechSynthesis' in window) {
-          try {
-            if (window.speechSynthesis.paused) {
-              window.speechSynthesis.resume();
-            }
-            if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
-              window.speechSynthesis.cancel();
-              this.lastCancelTs = Date.now();
-              needCancelDelay = true;
-            }
-          } catch(e){}
-        }
-
-        const role = (options && options.role && this.ROLE_PROFILES[options.role]) ? options.role : 'teacher';
-        const prof = this.ROLE_PROFILES[role];
-        const targetPitch = (options && options.pitch !== undefined) ? options.pitch : prof.pitch;
-        const effectiveRate = (typeof rate === 'number' && rate > 0 && rate !== 0.90 && rate !== 0.92) ? rate : prof.rate;
         const cleanText = text
           .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')
           .replace(/[*_#`~]+/g, '')
@@ -25378,156 +25937,284 @@ JSON Schema:
           return;
         }
 
-        // 1. Direct Zero-Latency Synchronous Web Speech API
+        this.init();
+        this._stopActiveMicForPlayback(options);
+
+        this._playSeq++;
+        const mySeq = this._playSeq;
+
+        this._clearAllTimers();
+        this._detachUtterance(this.activeUtterance);
+        this._removeUtteranceRef(this.activeUtterance);
+        this.activeUtterance = null;
+        this._stopSingletonPlayer();
+
+        const buttonEl = (options && options.buttonEl) || null;
+        if (buttonEl) {
+          this.setActiveButton(buttonEl);
+        } else {
+          this.clearActiveButton();
+        }
+
+        let needCancelDelay = (Date.now() - (this.lastCancelTs || 0)) < 110;
         if ('speechSynthesis' in window) {
           try {
             if (window.speechSynthesis.paused) {
-              try { window.speechSynthesis.resume(); } catch(e){}
+              window.speechSynthesis.resume();
             }
-
-            // Live voice cast build if unassigned
-            if (!this.voiceCast || !this.voiceCast[role]) {
-              this.pickVoice();
+            if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+              window.speechSynthesis.cancel();
+              this.lastCancelTs = Date.now();
+              needCancelDelay = true;
             }
+          } catch(e) {}
+        }
 
-            const chosenVoice = (this.voiceCast && this.voiceCast[role]) || this.preferredVoice || null;
-            const u = new SpeechSynthesisUtterance(cleanText);
-            u.lang = (chosenVoice && chosenVoice.lang) ? chosenVoice.lang : 'en-US';
-            u.rate = effectiveRate;
-            u.pitch = targetPitch;
+        const role = (options && options.role && this.ROLE_PROFILES[options.role]) ? options.role : 'teacher';
+        const prof = this.ROLE_PROFILES[role];
+        const rawPitch = (options && options.pitch !== undefined) ? options.pitch : prof.pitch;
+        // Clamp pitch strictly to [0.85, 1.25] to avoid macOS/Chrome high-pitch silent stalls
+        const targetPitch = Math.min(1.25, Math.max(0.85, Number(rawPitch) || prof.pitch));
+        const effectiveRate = (typeof rate === 'number' && rate > 0 && rate !== 0.90 && rate !== 0.92) ? rate : prof.rate;
 
-            if (chosenVoice) {
-              u.voice = chosenVoice;
+        if (!('speechSynthesis' in window)) {
+          window.__kaiAudioDiagnostics.record({
+            seq: mySeq, action: 'tts', text: cleanText, role, status: 'error', error: 'speechSynthesis_unavailable'
+          });
+          this.clearActiveButton();
+          if (onEndCallback) onEndCallback();
+          return;
+        }
+
+        try {
+          if (!this.voiceCast || !this.voiceCast[role]) {
+            this.pickVoice();
+          }
+
+          const chosenVoice = (this.voiceCast && this.voiceCast[role]) || this.preferredVoice || null;
+          const u = new SpeechSynthesisUtterance(cleanText);
+          u.lang = (chosenVoice && chosenVoice.lang) ? chosenVoice.lang : 'en-US';
+          u.rate = effectiveRate;
+          u.pitch = targetPitch;
+          if (chosenVoice) {
+            u.voice = chosenVoice;
+          }
+
+          window._activeUtterances = window._activeUtterances || [];
+          window._activeUtterances.push(u);
+          this.activeUtterance = u;
+
+          window.__kaiAudioDiagnostics.record({
+            seq: mySeq,
+            action: 'tts',
+            text: cleanText,
+            role,
+            voice: chosenVoice ? chosenVoice.name : 'system-default',
+            status: 'request'
+          });
+
+          let hasEnded = false;
+          let hasStarted = false;
+          let retriedDefaultVoice = false;
+          let fallbackUtterance = null;
+
+          const finish = () => {
+            if (hasEnded) return;
+            hasEnded = true;
+            this._detachUtterance(u);
+            this._removeUtteranceRef(u);
+            if (fallbackUtterance) {
+              this._detachUtterance(fallbackUtterance);
+              this._removeUtteranceRef(fallbackUtterance);
             }
+            if (mySeq === this._playSeq) {
+              this._clearAllTimers();
+              this.activeUtterance = null;
+              this.clearActiveButton();
+              window.__kaiAudioDiagnostics.record({
+                seq: mySeq,
+                action: 'tts',
+                text: cleanText,
+                role,
+                voice: (fallbackUtterance ? 'system-default' : (chosenVoice ? chosenVoice.name : 'system-default')),
+                status: 'end'
+              });
+            }
+            if (onEndCallback) onEndCallback();
+          };
 
-            // Global GC retention array
-            window._activeUtterances = window._activeUtterances || [];
-            window._activeUtterances.push(u);
-            this.activeUtterance = u;
+          const retryWithDefaultVoice = (reason) => {
+            if (hasEnded || mySeq !== this._playSeq || retriedDefaultVoice) {
+              finish();
+              return;
+            }
+            retriedDefaultVoice = true;
+            if (this.retryTimer) { clearTimeout(this.retryTimer); this.retryTimer = null; }
+            if (this.cancelTimer) { clearTimeout(this.cancelTimer); this.cancelTimer = null; }
+            // Detach handlers BEFORE cancel() so cancel cannot trigger u.onerror -> finish()!
+            this._detachUtterance(u);
+            this._removeUtteranceRef(u);
 
-            let hasEnded = false;
-            const finish = () => {
-              if (hasEnded) return;
-              hasEnded = true;
-              if (this.activeUtterance === u) {
-                if (this.heartbeatTimer) { clearInterval(this.heartbeatTimer); this.heartbeatTimer = null; }
-                if (this.watchdogTimer) { clearTimeout(this.watchdogTimer); this.watchdogTimer = null; }
-                this.activeUtterance = null;
-              }
-              if (window._activeUtterances) {
-                const idx = window._activeUtterances.indexOf(u);
-                if (idx > -1) window._activeUtterances.splice(idx, 1);
-              }
-              if (onEndCallback) onEndCallback();
-            };
+            window.__kaiAudioDiagnostics.record({
+              seq: mySeq, action: 'tts', text: cleanText, role, voice: 'system-default', status: 'retry', error: reason
+            });
 
-            let hasStarted = false;
-            let retriedDefaultVoice = false;
-            u.onstart = () => { hasStarted = true; };
-            u.onend = finish;
-            u.onerror = (e) => {
-              console.warn("[WebSpeech] Utterance error:", e);
-              if (this.activeUtterance !== u) {
+            try {
+              window.speechSynthesis.cancel();
+              this.lastCancelTs = Date.now();
+            } catch(e) {}
+
+            this.cancelTimer = setTimeout(() => {
+              this.cancelTimer = null;
+              if (hasEnded || mySeq !== this._playSeq) return;
+              try {
+                if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+                const uFallback = new SpeechSynthesisUtterance(cleanText);
+                uFallback.lang = 'en-US';
+                uFallback.rate = effectiveRate;
+                uFallback.pitch = 1.0;
+                uFallback.voice = null;
+                fallbackUtterance = uFallback;
+                this.activeUtterance = uFallback;
+                window._activeUtterances.push(uFallback);
+
+                uFallback.onstart = () => {
+                  if (mySeq !== this._playSeq) return;
+                  hasStarted = true;
+                  window.__kaiAudioDiagnostics.record({
+                    seq: mySeq, action: 'tts', text: cleanText, role, voice: 'system-default', status: 'start'
+                  });
+                };
+                uFallback.onend = () => {
+                  if (mySeq !== this._playSeq) return;
+                  finish();
+                };
+                uFallback.onerror = (e2) => {
+                  if (mySeq !== this._playSeq) return;
+                  const errCode = (e2 && e2.error) || 'retry_error';
+                  if (errCode !== 'interrupted' && errCode !== 'canceled') {
+                    window.__kaiAudioDiagnostics.record({
+                      seq: mySeq, action: 'tts', text: cleanText, role, voice: 'system-default', status: 'error', error: errCode
+                    });
+                  }
+                  finish();
+                };
+                window.speechSynthesis.speak(uFallback);
+              } catch(e3) {
                 finish();
+              }
+            }, 120);
+          };
+
+          u.onstart = () => {
+            if (mySeq !== this._playSeq) return;
+            hasStarted = true;
+            if (this.retryTimer) { clearTimeout(this.retryTimer); this.retryTimer = null; }
+            window.__kaiAudioDiagnostics.record({
+              seq: mySeq,
+              action: 'tts',
+              text: cleanText,
+              role,
+              voice: chosenVoice ? chosenVoice.name : 'system-default',
+              status: 'start'
+            });
+          };
+          u.onend = () => {
+            if (mySeq !== this._playSeq) return;
+            finish();
+          };
+          u.onerror = (e) => {
+            if (mySeq !== this._playSeq) return;
+            const errCode = (e && e.error) || 'utterance_error';
+            if (errCode === 'interrupted' || errCode === 'canceled') {
+              return;
+            }
+            console.warn("[WebSpeech] Utterance error:", errCode);
+            if (!hasStarted && !retriedDefaultVoice && u.voice) {
+              retryWithDefaultVoice(errCode);
+              return;
+            }
+            window.__kaiAudioDiagnostics.record({
+              seq: mySeq, action: 'tts', text: cleanText, role, voice: chosenVoice ? chosenVoice.name : 'system-default', status: 'error', error: errCode
+            });
+            finish();
+          };
+
+          // Watchdog safety timeout
+          const wordCount = cleanText.split(/\s+/).length;
+          const estMs = Math.max(1500, (wordCount / (effectiveRate * 2.5)) * 1000 + 2000);
+          this.watchdogTimer = setTimeout(() => {
+            if (!hasEnded && mySeq === this._playSeq) {
+              finish();
+            }
+          }, estMs + 4500);
+
+          // Chromium remote-voice heartbeat ONLY (never on Safari/iOS or localService voices)
+          const isChromium = /Chrome|Chromium|Edg/.test(navigator.userAgent) && !/iPhone|iPad|iPod/.test(navigator.userAgent);
+          if (isChromium && chosenVoice && !chosenVoice.localService) {
+            this.heartbeatTimer = setInterval(() => {
+              if (mySeq !== this._playSeq || hasEnded) {
+                if (this.heartbeatTimer) { clearInterval(this.heartbeatTimer); this.heartbeatTimer = null; }
                 return;
               }
-              if (!hasStarted && !retriedDefaultVoice && u.voice) {
-                retriedDefaultVoice = true;
-                try {
-                  const u2 = new SpeechSynthesisUtterance(cleanText);
-                  u2.lang = 'en-US';
-                  u2.rate = effectiveRate;
-                  u2.pitch = 1.0;
-                  u2.onend = finish;
-                  u2.onerror = finish;
-                  window._activeUtterances.push(u2);
-                  window.speechSynthesis.speak(u2);
-                  return;
-                } catch(e2) {}
-              }
-              finish();
-            };
-
-            // Watchdog safety timeout
-            const wordCount = cleanText.split(/\s+/).length;
-            const estMs = Math.max(1200, (wordCount / (effectiveRate * 2.8)) * 1000 + 1500);
-            this.watchdogTimer = setTimeout(() => {
-              if (!hasEnded && this.activeUtterance === u) {
-                finish();
-              }
-            }, estMs + 4000);
-
-            // Chrome heartbeat
-            this.heartbeatTimer = setInterval(() => {
               if (window.speechSynthesis.speaking) {
                 window.speechSynthesis.pause();
                 window.speechSynthesis.resume();
               } else {
                 if (this.heartbeatTimer) { clearInterval(this.heartbeatTimer); this.heartbeatTimer = null; }
               }
-            }, 8000);
-
-            const fireSpeak = () => {
-              if (hasEnded || this.activeUtterance !== u) return;
-              try {
-                if (window.speechSynthesis.paused) window.speechSynthesis.resume();
-                window.speechSynthesis.speak(u);
-                // Silent-drop recovery: if nothing started within 700ms, retry once with the system default en-US voice
-                setTimeout(() => {
-                  if (!hasStarted && !hasEnded && this.activeUtterance === u && !retriedDefaultVoice) {
-                    retriedDefaultVoice = true;
-                    try {
-                      window.speechSynthesis.cancel();
-                      const uFallback = new SpeechSynthesisUtterance(cleanText);
-                      uFallback.lang = 'en-US';
-                      uFallback.rate = effectiveRate;
-                      uFallback.pitch = 1.0;
-                      uFallback.onend = finish;
-                      uFallback.onerror = finish;
-                      window._activeUtterances.push(uFallback);
-                      window.speechSynthesis.speak(uFallback);
-                    } catch(e3) {}
-                  }
-                }, 700);
-              } catch(eSpeak) {
-                finish();
-              }
-            };
-
-            if (needCancelDelay) {
-              setTimeout(fireSpeak, 40);
-            } else {
-              fireSpeak();
-            }
-            return;
-          } catch(err) {
-            console.error("[WebSpeech] Speak error:", err);
-            if (onEndCallback) onEndCallback();
-            return;
+            }, 11000);
           }
-        }
 
-        // Fallback if speechSynthesis is not available
-        if (onEndCallback) onEndCallback();
+          const fireSpeak = () => {
+            if (hasEnded || mySeq !== this._playSeq) return;
+            try {
+              if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+              window.speechSynthesis.speak(u);
+              // Stalled-start recovery: if nothing started within 1100ms, cleanly detach & retry default voice
+              this.retryTimer = setTimeout(() => {
+                this.retryTimer = null;
+                if (!hasStarted && !hasEnded && mySeq === this._playSeq && !retriedDefaultVoice) {
+                  retryWithDefaultVoice('start_timeout_1100ms');
+                }
+              }, 1100);
+            } catch(eSpeak) {
+              window.__kaiAudioDiagnostics.record({
+                seq: mySeq, action: 'tts', text: cleanText, role, status: 'error', error: 'speak_throw'
+              });
+              finish();
+            }
+          };
+
+          if (needCancelDelay) {
+            const waitMs = Math.max(40, 110 - (Date.now() - (this.lastCancelTs || 0)));
+            this.cancelTimer = setTimeout(() => {
+              this.cancelTimer = null;
+              fireSpeak();
+            }, waitMs);
+          } else {
+            // Synchronous speak inside user click gesture!
+            fireSpeak();
+          }
+          return;
+        } catch(err) {
+          console.error("[WebSpeech] Speak error:", err);
+          window.__kaiAudioDiagnostics.record({
+            seq: mySeq, action: 'tts', text: cleanText, role, status: 'error', error: String(err && err.message || err)
+          });
+          this.clearActiveButton();
+          if (onEndCallback) onEndCallback();
+        }
       },
 
       stop() {
-        if (this.heartbeatTimer) { clearInterval(this.heartbeatTimer); this.heartbeatTimer = null; }
-        if (this.watchdogTimer) { clearTimeout(this.watchdogTimer); this.watchdogTimer = null; }
-        if (this.singletonPlayer) {
-          try {
-            this.singletonPlayer.pause();
-            this.singletonPlayer.onended = null;
-            this.singletonPlayer.onerror = null;
-            this.singletonPlayer.removeAttribute('src');
-            this.singletonPlayer.load();
-          } catch(e){}
-        }
+        this._playSeq++;
+        this._clearAllTimers();
+        this.clearActiveButton();
+        this._stopSingletonPlayer();
         if (this.activeUtterance) {
-          try {
-            this.activeUtterance.onend = null;
-            this.activeUtterance.onerror = null;
-          } catch(e){}
+          this._detachUtterance(this.activeUtterance);
+          this._removeUtteranceRef(this.activeUtterance);
           this.activeUtterance = null;
         }
         if ('speechSynthesis' in window) {
@@ -25536,69 +26223,48 @@ JSON Schema:
               window.speechSynthesis.cancel();
               this.lastCancelTs = Date.now();
             }
-          } catch(e){}
+          } catch(e) {}
         }
       }
     };
 
     function playAudioFile(audioUrl, fallbackText = "", options = {}) {
       const role = options.role || 'teacher';
-      const pitch = options.pitch !== undefined ? options.pitch : 1.0;
+      const pitch = options.pitch !== undefined ? options.pitch : undefined;
       const rate = options.rate !== undefined ? options.rate : 0.90;
+      const buttonEl = options.buttonEl || null;
       const cleanFallback = (fallbackText || '').trim();
 
-      // If valid preloaded Blob URL or local file: play directly!
-      if (!KaiSpeechEngine.shouldBypassLegacyM4a(audioUrl)) {
-        const a = new Audio(audioUrl);
-        let hasStarted = false;
-        let fallbackDone = false;
-
-        const triggerFallback = () => {
-          if (fallbackDone) return;
-          fallbackDone = true;
-          try {
-            a.pause();
-            a.removeAttribute('src');
-            a.load();
-          } catch(e){}
-          if (cleanFallback) {
-            KaiSpeechEngine.speak(cleanFallback, rate, null, { role, pitch });
-          }
-        };
-
-        const p = a.play();
-        if (p !== undefined) {
-          p.then(() => {
-            hasStarted = true;
-          }).catch(err => {
-            triggerFallback();
-          });
-        }
-        a.onerror = () => {
-          if (!hasStarted) {
-            triggerFallback();
-          }
-        };
+      if (typeof audioUrl === 'string' && audioUrl.startsWith('blob:')) {
+        KaiSpeechEngine.playAudioSrc(audioUrl, cleanFallback, options.onEnd || null, {
+          role, pitch, rate, buttonEl, isBlob: true
+        });
         return;
       }
 
-      // If empty or synthetic /api/tts that wasn't preloaded: speak immediately via KaiSpeechEngine!
+      if (!KaiSpeechEngine.shouldBypassLegacyM4a(audioUrl)) {
+        KaiSpeechEngine.playAudioSrc(audioUrl, cleanFallback, options.onEnd || null, {
+          role, pitch, rate, buttonEl
+        });
+        return;
+      }
+
       if (cleanFallback) {
-        KaiSpeechEngine.speak(cleanFallback, rate, null, { role, pitch });
+        KaiSpeechEngine.speak(cleanFallback, rate, options.onEnd || null, { role, pitch, buttonEl });
       }
     }
 
-    // High-Fidelity Studio Pronunciation Engine for Words (100% Human Audio, ZERO Robot)
+    // High-Fidelity Pronunciation Engine for Words (Zero-Latency, Visual Highlight, Instant Fallback)
     function playStudioWordAudio(rawWord, el) {
       if (!rawWord || !rawWord.trim()) return;
-      const cleanWord = rawWord.trim().replace(/^[^a-zA-Z0-9]+|[^a-zA-Z0-9]+$/g, '');
+      const cleanWord = rawWord.trim().replace(/^[^a-zA-Z0-9']+|[^a-zA-Z0-9']+$/g, '');
       if (!cleanWord) return;
 
       if (el) {
-        el.classList.add('bg-amber-400', 'text-indigo-950', 'ring-2', 'ring-amber-500', 'scale-110');
+        el.classList.add('bg-amber-400', 'text-indigo-950', 'ring-2', 'ring-amber-500', 'scale-105');
         setTimeout(() => {
-          el.classList.remove('bg-amber-400', 'text-indigo-950', 'ring-2', 'ring-amber-500', 'scale-110');
-        }, 500);
+          el.classList.remove('bg-amber-400', 'text-indigo-950', 'ring-2', 'ring-amber-500', 'scale-105');
+        }, 550);
       }
 
       // 1. Check current planned scenario items for preloaded Blob URL
@@ -25606,27 +26272,25 @@ JSON Schema:
         const plannedItem = currentPlannedPlan.items.find(i => (i.word || '').toLowerCase() === cleanWord.toLowerCase());
         if (plannedItem) {
           const blobUrl = plannedItem.audioBlobUrl || (plannedItem.itemRef && plannedItem.itemRef.audioBlobUrl);
-          if (blobUrl) {
-            playDirectAudioBlob(blobUrl, null, () => {
-              KaiSpeechEngine.speak(cleanWord, 0.88, null, { role: 'teacher', pitch: 1.0 });
-            });
+          if (blobUrl && blobUrl.startsWith('blob:')) {
+            KaiSpeechEngine.playAudioSrc(blobUrl, cleanWord, null, { role: 'teacher', rate: 0.88, buttonEl: el, isBlob: true });
             return;
           }
         }
       }
 
-      // 2. Check if matches pre-recorded playable studio audio in MASTER_VOCAB (skipping AI synthetic & legacy pcm_s16be .m4a)
+      // 2. Check if matches playable AAC studio audio in MASTER_VOCAB (skipping AI synthetic & legacy LPCM .m4a)
       const matched = MASTER_VOCAB.find(v => v.word.toLowerCase() === cleanWord.toLowerCase());
       if (matched && !matched.isNewlyGenerated) {
         const audioPath = matched.audioWordCanonical || matched.audioWord;
         if (!KaiSpeechEngine.shouldBypassLegacyM4a(audioPath)) {
-          playAudioFile(audioPath, cleanWord, { role: 'teacher', pitch: 1.0, rate: 0.88 });
+          playAudioFile(audioPath, cleanWord, { role: 'teacher', rate: 0.88, buttonEl: el });
           return;
         }
       }
 
-      // 3. High-fidelity standard pronunciation via instant KaiSpeechEngine (Synchronous, zero-latency, 100% reliable)
-      KaiSpeechEngine.speak(cleanWord, 0.88, null, { role: 'teacher', pitch: 1.0 });
+      // 3. Synchronous zero-latency TTS via KaiSpeechEngine
+      KaiSpeechEngine.speak(cleanWord, 0.88, null, { role: 'teacher', buttonEl: el });
     }
 
     function playDialogueWord(cleanWord, el) {
@@ -25646,14 +26310,11 @@ JSON Schema:
       return 'teacher';
     }
 
-    function playDialogueLine(lineIdx) {
+    function playDialogueLine(lineIdx, btnEl = null) {
       if (!currentPlannedPlan || !currentPlannedPlan.dialogue) return;
       const turn = currentPlannedPlan.dialogue[lineIdx];
       if (!turn) return;
 
-      if ('speechSynthesis' in window && window.speechSynthesis.paused) {
-        try { window.speechSynthesis.resume(); } catch(e){}
-      }
       highlightDialogueBubble(lineIdx);
       const role = resolveSpeakerRole(turn);
 
@@ -25661,16 +26322,14 @@ JSON Schema:
         unhighlightDialogueBubble(lineIdx);
       };
 
-      // 1. If preloaded Blob URL exists, play with singleton player!
-      if (turn.audioBlobUrl) {
-        playDirectAudioBlob(turn.audioBlobUrl, finishCb, () => {
-          KaiSpeechEngine.speak(turn.en, 0.92, finishCb, { role });
-        });
+      // 1. If preloaded Blob URL exists, play with singleton player & automatic TTS fallback!
+      if (turn.audioBlobUrl && turn.audioBlobUrl.startsWith('blob:')) {
+        KaiSpeechEngine.playAudioSrc(turn.audioBlobUrl, turn.en, finishCb, { role, rate: 0.92, buttonEl: btnEl, isBlob: true });
         return;
       }
 
       // 2. Otherwise play via zero-latency bulletproof KaiSpeechEngine!
-      KaiSpeechEngine.speak(turn.en, 0.92, finishCb, { role });
+      KaiSpeechEngine.speak(turn.en, 0.92, finishCb, { role, buttonEl: btnEl });
     }
 
     function highlightDialogueBubble(idx) {
@@ -26290,7 +26949,7 @@ ${existingSnippet || "無"}
               <div class="text-[11px] font-black text-slate-800 truncate">“${c.sentenceText}”</div>
               <div class="text-[9px] text-slate-500 truncate">${c.sentenceTrans}</div>
             </div>
-            <button type="button" onclick="playAudioFile('${c.sentenceAudio}', '${escapeHtml(c.sentenceText).replace(/'/g, "\\'")}')" class="px-2 py-1 bg-white hover:bg-slate-100 text-indigo-700 text-[10px] font-bold rounded-lg border border-slate-200 shadow-2xs shrink-0 flex items-center gap-0.5 active:scale-95" title="聆聽例句">
+            <button type="button" data-audio="${escapeHtml(c.sentenceAudio || '')}" data-text="${escapeHtml(c.sentenceText || '')}" onclick="playAudioFile(this.dataset.audio, this.dataset.text, { buttonEl: this })" class="px-2 py-1 bg-white hover:bg-slate-100 text-indigo-700 text-[10px] font-bold rounded-lg border border-slate-200 shadow-2xs shrink-0 flex items-center gap-0.5 active:scale-95" title="聆聽例句">
               🔊
             </button>
           </div>
@@ -26387,8 +27046,8 @@ ${existingSnippet || "無"}
         const badgeColor = sIdx === 0 ? 'bg-emerald-100 text-emerald-800 border-emerald-300' 
           : (sIdx === 1 ? 'bg-blue-100 text-blue-800 border-blue-300' : 'bg-purple-100 text-purple-800 border-purple-300');
         const wordCount = s.text ? s.text.trim().split(/\s+/).length : 0;
-        const safeText = escapeHtml(s.text || '').replace(/'/g, "\\'");
-        const safeAudio = s.audioSrc || '';
+        const safeTextAttr = escapeHtml(s.text || '');
+        const safeAudioAttr = escapeHtml(s.audioBlobUrl || s.audioSrc || '');
 
         return `
           <div class="p-3 rounded-xl ${isCurrentLevel ? 'bg-indigo-50/90 border-2 border-indigo-300 shadow-2xs' : 'bg-slate-50 border border-slate-200'} flex items-center justify-between gap-3 transition">
@@ -26398,24 +27057,23 @@ ${existingSnippet || "無"}
                   L${sLvl} · ${s.levelLabel || (sIdx === 0 ? '簡單短句 (3-4詞)' : (sIdx === 1 ? '日常實用 (4-6詞)' : '資優挑戰 (6-8詞)'))}
                 </span>
                 <span class="text-[9px] text-slate-400 font-bold">(${wordCount} 詞)</span>
-                ${isCurrentLevel ? '<span class="text-[9px] bg-indigo-600 text-white px-1.5 py-0.2 rounded font-black tracking-wide">★ 當前自適應推薦</span>' : ''}
+                ${isCurrentLevel ? '<span class="text-[9px] bg-indigo-600 text-white px-1.5 py-0.5 rounded font-black tracking-wide">★ 當前自適應推薦</span>' : ''}
               </div>
               <div class="text-sm sm:text-base font-black text-slate-900 tracking-tight leading-snug">
-                “${escapeHtml(s.text || '')}”
+                “${safeTextAttr}”
               </div>
               <div class="text-[11px] sm:text-xs text-slate-600 font-bold mt-1">
                 ${escapeHtml(s.translation || '')}
               </div>
             </div>
-            <button type="button" onclick="playAudioFile('${safeAudio}', '${safeText}')" class="px-3 py-2 bg-white hover:bg-slate-100 text-indigo-700 text-xs font-black rounded-xl border border-slate-200 shadow-xs shrink-0 flex items-center gap-1 active:scale-95 transition" title="朗讀此例句">
+            <button type="button" data-audio="${safeAudioAttr}" data-text="${safeTextAttr}" onclick="playAudioFile(this.dataset.audio, this.dataset.text, { buttonEl: this })" class="px-3 py-2 bg-white hover:bg-slate-100 text-indigo-700 text-xs font-black rounded-xl border border-slate-200 shadow-xs shrink-0 flex items-center gap-1 active:scale-95 transition" title="朗讀此例句">
               <span>🔊</span><span class="hidden sm:inline">發音</span>
             </button>
           </div>
         `;
       }).join('');
 
-      const safeWord = escapeHtml(c.word).replace(/'/g, "\\'");
-      const safeWordAudio = c.audioWord || '';
+      const safeWordAttr = escapeHtml(c.word || '');
 
       focusCardEl.innerHTML = `
         <div class="rounded-2xl p-4 sm:p-5 ${
@@ -26430,8 +27088,8 @@ ${existingSnippet || "無"}
               <span class="text-3xl sm:text-4xl p-2 bg-white rounded-2xl shadow-xs border border-slate-100">${c.emoji}</span>
               <div>
                 <div class="flex items-center gap-2">
-                  <h4 class="text-xl sm:text-2xl font-black text-indigo-950 tracking-tight">${c.word}</h4>
-                  <button type="button" onclick="playStudioWordAudio('${safeWord}', this)" class="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-black shadow-xs flex items-center gap-1 active:scale-95 transition" title="朗讀單字/片語">
+                  <h4 class="text-xl sm:text-2xl font-black text-indigo-950 tracking-tight">${safeWordAttr}</h4>
+                  <button type="button" data-word="${safeWordAttr}" onclick="playStudioWordAudio(this.dataset.word, this)" class="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-black shadow-xs flex items-center gap-1 active:scale-95 transition" title="朗讀單字/片語">
                     <span>🔊</span><span>念詞</span>
                   </button>
                 </div>
@@ -26550,6 +27208,7 @@ ${existingSnippet || "無"}
 
       const items = currentPlannedPlan.items;
       const total = items.length;
+      const serverTtsLive = await checkServerTtsAvailable();
 
       for (let i = 0; i < total; i++) {
         const itemWrapper = items[i];
@@ -26559,39 +27218,59 @@ ${existingSnippet || "無"}
         const currentPercent = Math.round(((i) / total) * 100);
         if (progressBar) progressBar.style.width = `${currentPercent}%`;
         if (progressPct) progressPct.innerText = `${currentPercent}%`;
-        if (stepLabel) stepLabel.innerText = `正在預載與快取語音資產 (${i + 1}/${total})`;
+        if (stepLabel) stepLabel.innerText = serverTtsLive
+          ? `正在預載與快取語音資產 (${i + 1}/${total})`
+          : `正在校準本機清晰美語發音引擎 (${i + 1}/${total})`;
         if (wordNameLabel) wordNameLabel.innerText = `單字 / 片語：${word}`;
 
-        // 1. Preload word audio
-        const wordTtsUrl = `/api/tts?text=${encodeURIComponent(word.trim())}&rate=152`;
-        try {
-          const resp = await fetch(wordTtsUrl, { method: 'GET', cache: 'force-cache' });
-          if (resp.ok) {
-            item.audioWord = wordTtsUrl;
-          }
-        } catch(e) {
-          item.audioWord = wordTtsUrl;
-        }
+        if (serverTtsLive) {
+          // 1. Preload word audio as verified audio blob
+          const wordTtsUrl = `/api/tts?text=${encodeURIComponent(word.trim())}&rate=152`;
+          try {
+            const resp = await fetch(wordTtsUrl, { method: 'GET', cache: 'force-cache' });
+            const ct = (resp.headers.get('content-type') || '').toLowerCase();
+            if (resp.ok && ct.includes('audio/')) {
+              const blob = await resp.blob();
+              if (blob && blob.size > 100) {
+                const bUrl = URL.createObjectURL(blob);
+                item.audioBlobUrl = bUrl;
+                item.audioWord = bUrl;
+              }
+            }
+          } catch(e) {}
 
-        // 2. Preload graded sentences audio
-        if (item.gradedSentences && item.gradedSentences.length > 0) {
-          for (let s = 0; s < item.gradedSentences.length; s++) {
-            const sent = item.gradedSentences[s];
-            if (sent && sent.text) {
-              const sentTtsUrl = `/api/tts?text=${encodeURIComponent(sent.text.trim())}&rate=152`;
-              try {
-                const sResp = await fetch(sentTtsUrl, { method: 'GET', cache: 'force-cache' });
-                if (sResp.ok) {
-                  sent.audioSrc = sentTtsUrl;
-                }
-              } catch(e) {
-                sent.audioSrc = sentTtsUrl;
+          // 2. Preload graded sentences audio as verified audio blobs
+          if (item.gradedSentences && item.gradedSentences.length > 0) {
+            for (let s = 0; s < item.gradedSentences.length; s++) {
+              const sent = item.gradedSentences[s];
+              if (sent && sent.text) {
+                const sentTtsUrl = `/api/tts?text=${encodeURIComponent(sent.text.trim())}&rate=152`;
+                try {
+                  const sResp = await fetch(sentTtsUrl, { method: 'GET', cache: 'force-cache' });
+                  const sCt = (sResp.headers.get('content-type') || '').toLowerCase();
+                  if (sResp.ok && sCt.includes('audio/')) {
+                    const sBlob = await sResp.blob();
+                    if (sBlob && sBlob.size > 100) {
+                      const sbUrl = URL.createObjectURL(sBlob);
+                      sent.audioBlobUrl = sbUrl;
+                      sent.audioSrc = sbUrl;
+                    }
+                  }
+                } catch(e) {}
               }
             }
           }
+        } else {
+          // Offline / static host mode: ensure empty audioSrc so KaiSpeechEngine speaks synchronously with zero 404s
+          if (!item.audioBlobUrl) item.audioWord = '';
+          if (item.gradedSentences && item.gradedSentences.length > 0) {
+            item.gradedSentences.forEach(sent => {
+              if (sent && !sent.audioBlobUrl) sent.audioSrc = '';
+            });
+          }
         }
 
-        await new Promise(r => setTimeout(r, 60));
+        await new Promise(r => setTimeout(r, serverTtsLive ? 45 : 20));
       }
 
       if (progressBar) progressBar.style.width = '100%';
@@ -26736,7 +27415,7 @@ ${existingSnippet || "無"}
                   (${turn.speaker})
                 </span>
               </div>
-              <button type="button" onclick="playUnitDialogueLine(${idx})" class="text-xs sm:text-sm text-indigo-700 hover:text-indigo-950 bg-white hover:bg-indigo-50 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full border border-indigo-200 shadow-2xs font-extrabold flex items-center gap-1 active:scale-95 transition" title="聆聽整句示範">
+              <button type="button" onclick="playUnitDialogueLine(${idx}, this)" class="text-xs sm:text-sm text-indigo-700 hover:text-indigo-950 bg-white hover:bg-indigo-50 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full border border-indigo-200 shadow-2xs font-extrabold flex items-center gap-1 active:scale-95 transition" title="聆聽整句示範">
                 🔊 聽整句示範
               </button>
             </div>
@@ -26764,28 +27443,27 @@ ${existingSnippet || "無"}
 
       const parts = enText.split(/([a-zA-Z0-9'-]+)/g);
       return parts.map(part => {
-        const clean = part.toLowerCase().replace(/[^a-z0-9]/g, '');
-        if (!clean) {
+        const cleanSpoken = part.replace(/^[^a-zA-Z0-9']+|[^a-zA-Z0-9']+$/g, '');
+        const cleanMatch = cleanSpoken.toLowerCase().replace(/[^a-z0-9]/g, '');
+        if (!cleanMatch) {
           return escapeHtml(part);
         }
-        const isTarget = targetTokens.has(clean);
+        const isTarget = targetTokens.has(cleanMatch);
         const tokenClasses = isTarget
           ? 'font-black text-indigo-950 bg-amber-200/90 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-xl border-2 border-amber-300 hover:bg-amber-300 cursor-pointer shadow-xs inline-flex items-center gap-0.5 active:scale-95 transition-all'
           : 'cursor-pointer px-1 py-0.5 rounded-lg hover:bg-indigo-100 hover:text-indigo-900 transition-colors text-slate-800 inline-block active:scale-95';
 
         const starBadge = isTarget ? '<span class="text-xs">✨</span>' : '';
-        return `<span class="dialogue-word-token ${tokenClasses}" onclick="playDialogueWord('${clean}', this)" title="點擊發音: ${clean}">${starBadge}${escapeHtml(part)}</span>`;
+        const safeDataWord = escapeHtml(cleanSpoken);
+        return `<span class="dialogue-word-token ${tokenClasses}" data-word="${safeDataWord}" onclick="playDialogueWord(this.dataset.word, this)" title="點擊發音: ${safeDataWord}">${starBadge}${escapeHtml(part)}</span>`;
       }).join('');
     }
 
-    function playUnitDialogueLine(lineIdx) {
+    function playUnitDialogueLine(lineIdx, btnEl = null) {
       if (!currentPlannedPlan || !currentPlannedPlan.dialogue) return;
       const turn = currentPlannedPlan.dialogue[lineIdx];
       if (!turn) return;
 
-      if ('speechSynthesis' in window && window.speechSynthesis.paused) {
-        try { window.speechSynthesis.resume(); } catch(e){}
-      }
       highlightUnitDialogueBubble(lineIdx);
       const role = resolveSpeakerRole(turn);
 
@@ -26794,14 +27472,12 @@ ${existingSnippet || "無"}
         unhighlightUnitDialogueBubble(lineIdx);
       };
 
-      if (turn.audioBlobUrl) {
-        playDirectAudioBlob(turn.audioBlobUrl, finishCb, () => {
-          KaiSpeechEngine.speak(turn.en, effectiveRate, finishCb, { role });
-        });
+      if (turn.audioBlobUrl && turn.audioBlobUrl.startsWith('blob:')) {
+        KaiSpeechEngine.playAudioSrc(turn.audioBlobUrl, turn.en, finishCb, { role, rate: effectiveRate, buttonEl: btnEl, isBlob: true });
         return;
       }
 
-      KaiSpeechEngine.speak(turn.en, effectiveRate, finishCb, { role });
+      KaiSpeechEngine.speak(turn.en, effectiveRate, finishCb, { role, buttonEl: btnEl });
     }
 
     function highlightUnitDialogueBubble(idx) {
@@ -26944,7 +27620,7 @@ ${existingSnippet || "無"}
       questSubStep = 0;
 
       closeKaiVoicePlannerModal();
-      switchAppMode('quest');
+      switchAppMode('quest', { skipAutoPlay: true });
 
       // Update Quest Banner Title with Custom Topic
       const questBannerTitle = document.querySelector('#viewDailyQuest h2');
@@ -26996,13 +27672,56 @@ ${existingSnippet || "無"}
       }
 
       closeKaiVoicePlannerModal();
-      switchAppMode('free');
+      switchAppMode('free', { skipAutoPlay: true });
       setFreeCategory('custom_scenario');
-      
       setTimeout(() => {
-        playFreeTargetAudio();
-      }, 400);
+        if (appMode === 'free') {
+          playFreeTargetAudio(null, document.getElementById('freeDemoAudioBtn'));
+        }
+      }, 180);
     }
+
+    // Universal Modal UX: Escape key & backdrop click-to-close for non-blocking modals
+    (function setupUniversalModalControls() {
+      const MODAL_CLOSERS = [
+        { id: 'cinematicVideoModal', close: () => typeof closeCinematicVideo === 'function' && closeCinematicVideo() },
+        { id: 'skyFullTowerModal', close: () => typeof SkyscraperGameEngine !== 'undefined' && SkyscraperGameEngine.closeFullTowerModal() },
+        { id: 'meteorLeaderboardModal', close: () => typeof MeteorLeaderboardEngine !== 'undefined' && MeteorLeaderboardEngine.closeModal() },
+        { id: 'parentAccountModal', close: () => typeof closeParentAccountModal === 'function' && closeParentAccountModal() },
+        { id: 'vipUpgradeModal', close: () => typeof closeVipUpgradeModal === 'function' && closeVipUpgradeModal() },
+        { id: 'streakShieldModal', close: () => typeof toggleStreakShieldModal === 'function' && toggleStreakShieldModal() },
+        { id: 'honorHallModal', close: () => typeof closeHonorHallModal === 'function' && closeHonorHallModal() },
+        { id: 'kaiVoicePlannerModal', close: () => typeof closeKaiVoicePlannerModal === 'function' && closeKaiVoicePlannerModal() },
+        { id: 'profileModal', close: () => typeof toggleProfileModal === 'function' && toggleProfileModal() },
+        { id: 'logModal', close: () => typeof toggleLogModal === 'function' && toggleLogModal() },
+        { id: 'qrModal', close: () => typeof toggleQRModal === 'function' && toggleQRModal() }
+      ];
+
+      window.addEventListener('DOMContentLoaded', () => {
+        MODAL_CLOSERS.forEach(item => {
+          const el = document.getElementById(item.id);
+          if (!el || el.dataset.backdropCloseBound === '1') return;
+          el.dataset.backdropCloseBound = '1';
+          el.addEventListener('click', (e) => {
+            if (e.target === el) {
+              item.close();
+            }
+          });
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        for (const item of MODAL_CLOSERS) {
+          const el = document.getElementById(item.id);
+          if (el && !el.classList.contains('hidden')) {
+            e.preventDefault();
+            item.close();
+            break;
+          }
+        }
+      });
+    })();
 
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -27225,8 +27944,8 @@ ${existingSnippet || "無"}
   <!-- ======================================================== -->
   <!-- CINEMATIC 15-SECOND CELEBRATION VIDEO PLAYER MODAL       -->
   <!-- ======================================================== -->
-  <div id="cinematicVideoModal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-[120] hidden flex items-center justify-center p-3 sm:p-5 select-none animate-in fade-in duration-300">
-    <div class="bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-950 rounded-3xl p-4 sm:p-6 max-w-4xl w-full border-2 border-amber-400/80 shadow-[0_0_50px_rgba(245,158,11,0.35)] flex flex-col gap-3 sm:gap-4 my-auto relative">
+  <div id="cinematicVideoModal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-[125] hidden flex items-center justify-center p-3 sm:p-5 overflow-y-auto select-none animate-in fade-in duration-300">
+    <div class="bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-950 rounded-3xl p-4 sm:p-6 max-w-4xl w-full max-h-[92dvh] overflow-y-auto border-2 border-amber-400/80 shadow-[0_0_50px_rgba(245,158,11,0.35)] flex flex-col gap-3 sm:gap-4 my-auto relative">
       
       <!-- Top Header -->
       <div class="flex items-center justify-between pb-2 border-b border-amber-400/30 pr-10">
