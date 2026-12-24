@@ -576,33 +576,69 @@ class NoCacheHandler(http.server.SimpleHTTPRequestHandler):
                     self.end_headers()
                     return
 
-                # Choose authentic youth/boy voice for Kai, or adult voices for family roles
-                chosen_voice = 'Eddy (英文（美國）)'
-                if voice_param:
-                    chosen_voice = voice_param
-                elif role_param in ['kai', 'kid', 'boy']:
-                    chosen_voice = 'Eddy (英文（美國）)'
+                # Map roles to crisp Azure Neural Voices (matching KaiWhy quality)
+                neural_voice = 'en-US-AriaNeural'
+                if role_param in ['kai', 'kid', 'boy']:
+                    neural_voice = 'en-US-AnaNeural'
                 elif role_param in ['dad', 'grandpa']:
-                    chosen_voice = 'Alex'
-                elif role_param in ['mom', 'grandma']:
-                    chosen_voice = 'Samantha'
+                    neural_voice = 'en-US-GuyNeural'
+                elif role_param in ['mom', 'grandma', 'teacher']:
+                    neural_voice = 'en-US-AriaNeural'
 
-                text_hash = hashlib.md5(f"{text}_{rate}_{chosen_voice}".encode('utf-8')).hexdigest()
+                neural_rate = '-5%'
+                try:
+                    r_int = int(float(rate))
+                    if r_int < 130:
+                        neural_rate = '-22%'
+                    elif r_int < 150:
+                        neural_rate = '-12%'
+                    elif r_int > 180:
+                        neural_rate = '+8%'
+                except Exception:
+                    pass
+
+                text_hash = hashlib.md5(f"neural_{text}_{neural_rate}_{neural_voice}_{voice_param}".encode('utf-8')).hexdigest()
                 cached_m4a = os.path.join(TTS_CACHE_DIR, f"{text_hash}.m4a")
 
                 if not os.path.exists(cached_m4a):
-                    temp_aiff = os.path.join(TTS_CACHE_DIR, f"{text_hash}.aiff")
-                    try:
-                        subprocess.run(['say', '-v', chosen_voice, '-r', str(rate), text, '-o', temp_aiff], check=True)
-                    except Exception:
-                        try:
-                            subprocess.run(['say', '-v', 'Samantha', '-r', str(rate), text, '-o', temp_aiff], check=True)
-                        except Exception:
-                            subprocess.run(['say', '-v', 'Alex', '-r', str(rate), text, '-o', temp_aiff], check=True)
+                    os.makedirs(TTS_CACHE_DIR, exist_ok=True)
+                    synthesized = False
+                    # 1. Try edge-tts Neural Voice first (via PATH or Kai_Why venv)
+                    edge_tts_bin = shutil.which('edge-tts')
+                    if not edge_tts_bin:
+                        candidate_bin = os.path.join(os.path.dirname(DIRECTORY), 'Kai_Why', 'server', '.venv', 'bin', 'edge-tts')
+                        if os.path.exists(candidate_bin):
+                            edge_tts_bin = candidate_bin
 
-                    subprocess.run(['afconvert', '-f', 'm4af', '-d', 'aac', '-b', '64000', temp_aiff, cached_m4a], check=True)
-                    if os.path.exists(temp_aiff):
-                        os.remove(temp_aiff)
+                    if edge_tts_bin:
+                        temp_mp3 = os.path.join(TTS_CACHE_DIR, f"{text_hash}.mp3")
+                        try:
+                            subprocess.run(
+                                [edge_tts_bin, '--voice', neural_voice, f'--rate={neural_rate}', '--text', text, '--write-media', temp_mp3],
+                                check=True, timeout=15, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+                            )
+                            subprocess.run(
+                                ['ffmpeg', '-y', '-i', temp_mp3, '-c:a', 'aac', '-b:a', '48k', '-ac', '1', '-ar', '24000', cached_m4a],
+                                check=True, timeout=15, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+                            )
+                            synthesized = os.path.exists(cached_m4a) and os.path.getsize(cached_m4a) > 400
+                        except Exception:
+                            synthesized = False
+                        finally:
+                            if os.path.exists(temp_mp3):
+                                os.remove(temp_mp3)
+
+                    # 2. Fallback to macOS `say` if edge-tts is unavailable/offline
+                    if not synthesized:
+                        chosen_voice = voice_param or ('Alex' if role_param in ['dad', 'grandpa'] else 'Samantha')
+                        temp_aiff = os.path.join(TTS_CACHE_DIR, f"{text_hash}.aiff")
+                        try:
+                            subprocess.run(['say', '-v', chosen_voice, '-r', str(rate), text, '-o', temp_aiff], check=True)
+                        except Exception:
+                            subprocess.run(['say', '-v', 'Samantha', '-r', str(rate), text, '-o', temp_aiff], check=True)
+                        subprocess.run(['afconvert', '-f', 'm4af', '-d', 'aac', '-b', '64000', temp_aiff, cached_m4a], check=True)
+                        if os.path.exists(temp_aiff):
+                            os.remove(temp_aiff)
 
                 with open(cached_m4a, 'rb') as f:
                     audio_bytes = f.read()
@@ -610,6 +646,7 @@ class NoCacheHandler(http.server.SimpleHTTPRequestHandler):
                 self.send_response(200)
                 self.send_header('Content-Type', 'audio/mp4')
                 self.send_header('Content-Length', str(len(audio_bytes)))
+                self.send_header('Cache-Control', 'public, max-age=86400')
                 self.end_headers()
                 self.wfile.write(audio_bytes)
                 return

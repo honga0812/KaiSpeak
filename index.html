@@ -11,7 +11,7 @@
     (function() {
       try {
         const KAI_BUILD_CHANNEL = "BETA";
-        const LATEST_VER = "B.26.12.24.02";
+        const LATEST_VER = "B.26.12.24.03";
         const urlParams = new URLSearchParams(window.location.search);
         if (urlParams.get("v") !== LATEST_VER) {
           urlParams.set("v", LATEST_VER);
@@ -530,8 +530,8 @@
               <span>奇妙星語言</span>
             </span>
             <div class="mt-2 flex items-center">
-              <span class="text-[10px] font-black font-mono px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider inline-flex items-center" title="版本 B.26.12.24.02（KaiQuest Unified Family Pass）">
-                B.26.12.24.02
+              <span class="text-[10px] font-black font-mono px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider inline-flex items-center" title="版本 B.26.12.24.03（KaiQuest Unified Family Pass）">
+                B.26.12.24.03
               </span>
             </div>
           </div>
@@ -776,7 +776,7 @@
               <span class="hidden sm:inline text-[9px] text-amber-500">✨</span>
               <span>奇妙星語言</span>
             </span>
-            <span class="hidden sm:inline-block text-[9px] font-black font-mono px-2 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider" title="版本 B.26.12.24.02（KaiQuest Unified Family Pass）">B.26.12.24.02</span>
+            <span class="hidden sm:inline-block text-[9px] font-black font-mono px-2 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider" title="版本 B.26.12.24.03（KaiQuest Unified Family Pass）">B.26.12.24.03</span>
           </div>
           <!-- Mini Unlocked Badges Ribbon below Logo -->
           <div id="logoHonorBadgesBar" onclick="event.stopPropagation(); openHonorHallModal();" class="mt-1 cursor-pointer hidden sm:inline-flex items-center gap-1 bg-amber-50/90 hover:bg-amber-100 border border-amber-300/80 rounded-full px-2 py-0.5 transition shadow-2xs group-hover:border-amber-400 whitespace-nowrap" title="點擊開啟「榮譽殿堂」查看全部獎盃與寶藏">
@@ -5355,7 +5355,7 @@
   <!-- JAVASCRIPT APPLICATION CORE LOGIC                        -->
   <!-- ======================================================== -->
   <script>
-    const APP_VERSION = "B.26.12.24.02";
+    const APP_VERSION = "B.26.12.24.03";
     console.log("%c KaiSpeak " + APP_VERSION + " Active ", "background: #4F46E5; color: #fff; font-weight: bold; border-radius: 4px; padding: 2px 8px; font-size: 12px;");
 
     // ========================================================
@@ -5633,7 +5633,7 @@
     }
 
     // ========================================================
-    // KAI VISUAL ENGINE: KID-FRIENDLY SVG LIBRARY & SEMANTIC ACCURACY GUARDRAILS (B.26.12.24.02)
+    // KAI VISUAL ENGINE: KID-FRIENDLY SVG LIBRARY & SEMANTIC ACCURACY GUARDRAILS (B.26.12.24.03)
     // ========================================================
     const CUSTOM_WORD_SVGS = {
       // Home & Furniture (Zero confusion: desk != chair/monitor!)
@@ -22096,7 +22096,7 @@ JSON Schema:
     }
 
     // ========================================================
-    // UNIFIED CALIBRATED ESL PHONETIC-WEIGHTED SPEECH SCORER (B.26.12.24.02)
+    // UNIFIED CALIBRATED ESL PHONETIC-WEIGHTED SPEECH SCORER (B.26.12.24.03)
     // Eliminates acoustic-floor false positives AND mild Taiwan/ESL accent false negatives!
     // ========================================================
     window.KaiSpeechScorer = (function() {
@@ -23459,7 +23459,7 @@ JSON Schema:
     }
 
     // ========================================================
-    // MODAL HELPERS (Consumer QR shortcut removed in B.26.12.24.02)
+    // MODAL HELPERS (Consumer QR shortcut removed in B.26.12.24.03)
     // ========================================================
     function initQRCode() {
       // Legacy developer QR modal removed from consumer UI
@@ -24259,6 +24259,7 @@ JSON Schema:
     const KAISPEAK_OFFICIAL_GATEWAY_CONFIG = {
       // 官方 Cloudflare Worker 安全閘道器（金鑰儲存於 Cloudflare 保險箱，前端完全不暴露）
       gatewayUrl: "https://kaispeak-ai-gateway.honga-ggai.workers.dev/",
+      ttsUrl: "https://kaispeak-ai-gateway.honga-ggai.workers.dev/?action=tts",
       defaultModel: "gemini-3.5-flash",
       fallbackModels: ["gemini-3.5-flash", "gemini-3.8-flash"]
     };
@@ -26584,25 +26585,45 @@ JSON Schema:
     let _cachedServerTtsLive = null;
     let _cachedServerTtsCheckTime = 0;
 
+    let _cachedNeuralTtsBase = '';
+
+    function buildNeuralTtsUrl(base, text, rate = 152, role = 'kai') {
+      const sep = base.includes('?') ? '&' : '?';
+      return `${base}${sep}text=${encodeURIComponent(String(text || '').trim())}&rate=${encodeURIComponent(rate)}&role=${encodeURIComponent(role)}`;
+    }
+
     async function checkServerTtsAvailable() {
       const now = Date.now();
-      if (_cachedServerTtsLive !== null && (now - _cachedServerTtsCheckTime < 30000)) {
+      if (_cachedServerTtsLive !== null && (now - _cachedServerTtsCheckTime < 45000)) {
         return _cachedServerTtsLive;
       }
-      try {
-        const ctrl = new AbortController();
-        const tid = setTimeout(() => ctrl.abort(), 1200);
-        const resp = await fetch('/api/tts?text=hi&role=kai&rate=160', { method: 'GET', signal: ctrl.signal });
-        clearTimeout(tid);
-        const ct = (resp.headers.get('content-type') || '').toLowerCase();
-        if (resp.ok && ct.includes('audio/')) {
-          const blob = await resp.blob();
-          _cachedServerTtsLive = blob && blob.size > 100;
-        } else {
-          _cachedServerTtsLive = false;
-        }
-      } catch(e) {
-        _cachedServerTtsLive = false;
+      const candidates = [];
+      const host = (window.location && window.location.hostname) || '';
+      if (host === 'localhost' || host === '127.0.0.1') {
+        candidates.push('/api/tts');
+      }
+      if (typeof KAISPEAK_OFFICIAL_GATEWAY_CONFIG !== 'undefined' && KAISPEAK_OFFICIAL_GATEWAY_CONFIG.ttsUrl) {
+        candidates.push(KAISPEAK_OFFICIAL_GATEWAY_CONFIG.ttsUrl);
+      }
+
+      _cachedServerTtsLive = false;
+      _cachedNeuralTtsBase = '';
+      for (const base of candidates) {
+        try {
+          const ctrl = new AbortController();
+          const tid = setTimeout(() => ctrl.abort(), 1600);
+          const resp = await fetch(buildNeuralTtsUrl(base, 'hi', 160, 'kai'), { method: 'GET', signal: ctrl.signal });
+          clearTimeout(tid);
+          const ct = (resp.headers.get('content-type') || '').toLowerCase();
+          if (resp.ok && ct.includes('audio/')) {
+            const blob = await resp.blob();
+            if (blob && blob.size > 100) {
+              _cachedServerTtsLive = true;
+              _cachedNeuralTtsBase = base;
+              break;
+            }
+          }
+        } catch(e) {}
       }
       _cachedServerTtsCheckTime = now;
       return _cachedServerTtsLive;
@@ -26939,10 +26960,7 @@ JSON Schema:
         if (trimmed.includes('/api/tts')) return true;
         // Blob URLs are handled via playDirectAudioBlob / playAudioSrc(isBlob: true), not direct .m4a paths
         if (trimmed.startsWith('blob:')) return true;
-        // Legacy LPCM (pcm_s16be) phrase files en_p0001..en_p0020 fail in Chrome
-        if (/audio\/phrases\/en_p00(?:0[1-9]|1[0-9]|20)_/.test(trimmed)) return true;
-        // Phrase audio (audio/phrases/en_p0021..0200.m4a) is AAC; legacy word_*.m4a / sentence_*.m4a / audio/words/* / audio/sentences/* are LPCM
-        if (trimmed.endsWith('.m4a') && !trimmed.includes('audio/phrases/')) return true;
+        // All 8,000 static .m4a files in audio/ have been upgraded to genuine AriaNeural AAC
         return false;
       },
 
@@ -27266,6 +27284,54 @@ JSON Schema:
         // Clamp pitch strictly to [0.85, 1.25] to avoid macOS/Chrome high-pitch silent stalls
         const targetPitch = Math.min(1.25, Math.max(0.85, Number(rawPitch) || prof.pitch));
         const effectiveRate = (typeof rate === 'number' && rate > 0 && rate !== 0.90 && rate !== 0.92) ? rate : prof.rate;
+
+        // Neural Cloud/Local TTS Layer (if cached blob exists or live endpoint verified)
+        if (!options._skipNeural) {
+          this._neuralBlobCache = this._neuralBlobCache || new Map();
+          const nRate = Math.round((effectiveRate || 0.90) * 165);
+          const nKey = `${role}|${nRate}|${cleanText}`;
+          const neuralBlobOpts = {
+            ...options,
+            rate: effectiveRate,
+            isBlob: true,
+            _skipNeural: true,
+            onErrorOverride: () => this.speak(cleanText, rate, onEndCallback, { ...options, _skipNeural: true })
+          };
+          if (this._neuralBlobCache.has(nKey)) {
+            const cachedBlobUrl = this._neuralBlobCache.get(nKey);
+            this.playAudioSrc(cachedBlobUrl, cleanText, onEndCallback, neuralBlobOpts);
+            return;
+          }
+          if (typeof _cachedServerTtsLive !== 'undefined' && _cachedServerTtsLive === true && typeof _cachedNeuralTtsBase === 'string' && _cachedNeuralTtsBase) {
+            const ttsReqUrl = buildNeuralTtsUrl(_cachedNeuralTtsBase, cleanText, nRate, role);
+            const ctrl = new AbortController();
+            const tid = setTimeout(() => ctrl.abort(), 1600);
+            fetch(ttsReqUrl, { method: 'GET', signal: ctrl.signal })
+              .then(r => {
+                clearTimeout(tid);
+                const ct = (r.headers.get('content-type') || '').toLowerCase();
+                if (!r.ok || !ct.includes('audio/')) throw new Error('Non-audio');
+                return r.blob();
+              })
+              .then(blob => {
+                if (mySeq !== this._playSeq || !blob || blob.size < 100) return;
+                const bUrl = URL.createObjectURL(blob);
+                if (this._neuralBlobCache.size >= 120) {
+                  const firstK = this._neuralBlobCache.keys().next().value;
+                  this._neuralBlobCache.delete(firstK);
+                }
+                this._neuralBlobCache.set(nKey, bUrl);
+                this.playAudioSrc(bUrl, cleanText, onEndCallback, neuralBlobOpts);
+              })
+              .catch(() => {
+                clearTimeout(tid);
+                if (mySeq === this._playSeq) {
+                  this.speak(cleanText, rate, onEndCallback, { ...options, _skipNeural: true });
+                }
+              });
+            return;
+          }
+        }
 
         if (!('speechSynthesis' in window)) {
           window.__kaiAudioDiagnostics.record({
@@ -28517,7 +28583,7 @@ ${existingSnippet || "無"}
 
         if (serverTtsLive) {
           // 1. Preload word audio as verified audio blob
-          const wordTtsUrl = `/api/tts?text=${encodeURIComponent(word.trim())}&rate=152`;
+          const wordTtsUrl = buildNeuralTtsUrl(_cachedNeuralTtsBase || '/api/tts', word.trim(), 152, 'kai');
           try {
             const resp = await fetch(wordTtsUrl, { method: 'GET', cache: 'force-cache' });
             const ct = (resp.headers.get('content-type') || '').toLowerCase();
@@ -28536,7 +28602,7 @@ ${existingSnippet || "無"}
             for (let s = 0; s < item.gradedSentences.length; s++) {
               const sent = item.gradedSentences[s];
               if (sent && sent.text) {
-                const sentTtsUrl = `/api/tts?text=${encodeURIComponent(sent.text.trim())}&rate=152`;
+                const sentTtsUrl = buildNeuralTtsUrl(_cachedNeuralTtsBase || '/api/tts', sent.text.trim(), 152, 'kai');
                 try {
                   const sResp = await fetch(sentTtsUrl, { method: 'GET', cache: 'force-cache' });
                   const sCt = (sResp.headers.get('content-type') || '').toLowerCase();

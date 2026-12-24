@@ -4,7 +4,7 @@
   "totalWords": 800,
   "totalPhrases": 200,
   "totalAudioAssets": 4000,
-  "voice": "Samantha",
+  "voice": "en-US-AriaNeural",
   "categories": {
     "home": 80,
     "food": 80,
