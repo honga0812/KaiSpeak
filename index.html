@@ -11,7 +11,7 @@
     (function() {
       try {
         const KAI_BUILD_CHANNEL = "APPSTORE_PROD";
-        const LATEST_VER = "A.26.12.30.01";
+        const LATEST_VER = "A.26.12.30.02";
         const urlParams = new URLSearchParams(window.location.search);
         if (urlParams.get("v") !== LATEST_VER) {
           urlParams.set("v", LATEST_VER);
@@ -576,8 +576,8 @@
               <span>奇妙星語言</span>
             </span>
             <div class="mt-2 flex items-center">
-              <span class="text-[10px] font-black font-mono px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider inline-flex items-center" title="版本 A.26.12.30.01（KaiQuest Unified Family Pass）">
-                A.26.12.30.01
+              <span class="text-[10px] font-black font-mono px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider inline-flex items-center" title="版本 A.26.12.30.02（KaiQuest Unified Family Pass）">
+                A.26.12.30.02
               </span>
             </div>
           </div>
@@ -822,7 +822,7 @@
               <span class="hidden sm:inline text-[9px] text-amber-500">✨</span>
               <span>奇妙星語言</span>
             </span>
-            <span class="hidden sm:inline-block text-[9px] font-black font-mono px-2 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider" title="版本 A.26.12.30.01（KaiQuest Unified Family Pass）">A.26.12.30.01</span>
+            <span class="hidden sm:inline-block text-[9px] font-black font-mono px-2 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider" title="版本 A.26.12.30.02（KaiQuest Unified Family Pass）">A.26.12.30.02</span>
           </div>
           <!-- Mini Unlocked Badges Ribbon below Logo -->
           <div id="logoHonorBadgesBar" onclick="event.stopPropagation(); openHonorHallModal();" class="mt-1 cursor-pointer hidden sm:inline-flex items-center gap-1 bg-amber-50/90 hover:bg-amber-100 border border-amber-300/80 rounded-full px-2 py-0.5 transition shadow-2xs group-hover:border-amber-400 whitespace-nowrap" title="點擊開啟「榮譽殿堂」查看全部獎盃與寶藏">
@@ -5435,7 +5435,7 @@
   <!-- JAVASCRIPT APPLICATION CORE LOGIC                        -->
   <!-- ======================================================== -->
   <script>
-    const APP_VERSION = "A.26.12.30.01";
+    const APP_VERSION = "A.26.12.30.02";
     console.log("%c KaiSpeak " + APP_VERSION + " Active ", "background: #4F46E5; color: #fff; font-weight: bold; border-radius: 4px; padding: 2px 8px; font-size: 12px;");
 
     // ========================================================
@@ -10415,7 +10415,7 @@
     };
 
     // ========================================================
-    // STUDIO-GRADE SFX ENGINE (A.26.12.30.01)
+    // STUDIO-GRADE SFX ENGINE (A.26.12.30.02)
     // Warm acoustic-instrument synthesis (marimba / harp / bell / brass / timpani / foley)
     // routed through a compressor + concert-hall reverb bus. Overrides the basic beeps above.
     // ========================================================
@@ -20056,15 +20056,57 @@
       },
 
       autoReplySample() {
-        if (!this.isInterviewing || this.isProcessingAi) return;
-        const samples = [
-          "My name is Kai and I would love to ride a fast silver dolphin!",
-          "I hope to find ancient glowing pearls and a map to a sunken ship!",
-          "My favorite food is pizza and I love playing basketball after school!",
-          "If I had a superpower, I would talk to whales and explore the deep sea!"
+        if (!this.isInterviewing) return;
+        if (this.isProcessingAi || this._hintSpeaking) {
+          if (typeof showToastNotification === 'function') showToastNotification('請等海皇導師說完再點提示喔！🐬', 2200);
+          return;
+        }
+        if (this.isRecording) this.stopRecording(false);
+        try { SoundEffects.playClick('pop'); } catch (e) {}
+
+        const lastAi = [...this.conversationHistory].reverse().find(m => m.role === 'model');
+        const q = ((lastAi && lastAi.text) || '').toLowerCase();
+        const pools = [
+          [/name|who are you|introduce/, ["My name is Kai and I love exploring the ocean!", "Hi, I am Kai. I am a brave explorer from Taiwan!"]],
+          [/animal|dolphin|whale|creature|fish|pet/, ["I would love to ride a fast silver dolphin!", "My favorite sea animal is the whale because it is gentle and huge."]],
+          [/treasure|pearl|find|discover|search/, ["I hope to find ancient glowing pearls and a map to a sunken ship!", "I want to find a golden treasure chest under the sea."]],
+          [/food|eat|lunch|dinner|breakfast|snack/, ["My favorite food is pizza, and I also love strawberries!", "I like noodles with soup because they are warm and yummy."]],
+          [/superpower|magic|wish|if you could/, ["If I had a superpower, I would talk to whales and explore the deep sea!", "I wish I could breathe underwater like a fish."]],
+          [/school|friend|class|teacher|play|game|sport/, ["I love playing basketball with my friends after school!", "At school, my favorite class is English because it is fun."]],
+          [/color|colour|favorite/, ["My favorite color is blue, just like the ocean!", "I really like green because it reminds me of the forest."]],
+          [/adventure|ocean|sea|island|travel|trip/, ["I want to sail across the ocean and visit a new island!", "My dream adventure is diving to see a colorful coral reef."]]
         ];
-        const s = samples[Math.floor(Math.random() * samples.length)];
-        this.handleUserSpokenResponse(s, '', '');
+        let options = [
+          "That is a great question! I think the ocean is amazing and I want to learn more about it.",
+          "I really enjoy this adventure because I can practice my English and meet new friends!",
+          "My dream is to explore the deep sea and discover something new every day."
+        ];
+        for (const [re, list] of pools) { if (re.test(q)) { options = list; break; } }
+        let s = options[Math.floor(Math.random() * options.length)];
+        if (s === this._lastHintText && options.length > 1) s = options.find(x => x !== this._lastHintText) || s;
+        this._lastHintText = s;
+
+        const micStatus = document.getElementById('atlantisLiveMicStatus');
+        if (micStatus) micStatus.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping"></span> 💡 正在為你朗讀提示回答：「${escapeHtml(s)}」`;
+        const capEl = document.getElementById('atlantisLiveCaptionPreview');
+        if (capEl) { capEl.classList.remove('hidden'); capEl.innerText = `💡 "${s}"`; }
+
+        this._hintSpeaking = true;
+        let done = false;
+        const proceed = () => {
+          if (done) return;
+          done = true;
+          this._hintSpeaking = false;
+          if (capEl) capEl.classList.add('hidden');
+          if (!this.isInterviewing) return;
+          this.handleUserSpokenResponse(s, '', '');
+        };
+        setTimeout(proceed, 9000);
+        if (typeof KaiSpeechEngine !== 'undefined' && KaiSpeechEngine.speak) {
+          KaiSpeechEngine.speak(s, 0.92, proceed, { role: 'kai' });
+        } else {
+          setTimeout(proceed, 1500);
+        }
       },
 
       async callAtlantisGemini(spokenText, audioBase64, mimeType) {
@@ -20157,7 +20199,18 @@ JSON Schema:
       async handleUserSpokenResponse(spokenText, audioBase64 = '', mimeType = '') {
         if (!this.isInterviewing || this.isProcessingAi) return;
         this.isProcessingAi = true;
+        const micStatusEl = document.getElementById('atlantisLiveMicStatus');
+        if (micStatusEl) micStatusEl.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping"></span> Gemini AI 正在聆聽並思考回應...`;
+        try {
+          await this._handleUserSpokenResponseInner(spokenText, audioBase64, mimeType);
+        } catch (e) {
+          console.error('[Atlantis] handleUserSpokenResponse failed:', e);
+          this.isProcessingAi = false;
+          if (micStatusEl) micStatusEl.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span> 等待您的語音回答...`;
+        }
+      },
 
+      async _handleUserSpokenResponseInner(spokenText, audioBase64 = '', mimeType = '') {
         const aiResult = await this.callAtlantisGemini(spokenText, audioBase64, mimeType);
         const finalUserText = (aiResult && aiResult.transcribedEn) ? aiResult.transcribedEn : spokenText;
 
