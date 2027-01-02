@@ -11,7 +11,7 @@
     (function() {
       try {
         const KAI_BUILD_CHANNEL = "APPSTORE_PROD";
-        const LATEST_VER = "A.26.12.30.02";
+        const LATEST_VER = "A.27.01.02.01";
         const urlParams = new URLSearchParams(window.location.search);
         if (urlParams.get("v") !== LATEST_VER) {
           urlParams.set("v", LATEST_VER);
@@ -576,8 +576,8 @@
               <span>奇妙星語言</span>
             </span>
             <div class="mt-2 flex items-center">
-              <span class="text-[10px] font-black font-mono px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider inline-flex items-center" title="版本 A.26.12.30.02（KaiQuest Unified Family Pass）">
-                A.26.12.30.02
+              <span class="text-[10px] font-black font-mono px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider inline-flex items-center" title="版本 A.27.01.02.01（KaiQuest Unified Family Pass）">
+                A.27.01.02.01
               </span>
             </div>
           </div>
@@ -822,7 +822,7 @@
               <span class="hidden sm:inline text-[9px] text-amber-500">✨</span>
               <span>奇妙星語言</span>
             </span>
-            <span class="hidden sm:inline-block text-[9px] font-black font-mono px-2 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider" title="版本 A.26.12.30.02（KaiQuest Unified Family Pass）">A.26.12.30.02</span>
+            <span class="hidden sm:inline-block text-[9px] font-black font-mono px-2 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider" title="版本 A.27.01.02.01（KaiQuest Unified Family Pass）">A.27.01.02.01</span>
           </div>
           <!-- Mini Unlocked Badges Ribbon below Logo -->
           <div id="logoHonorBadgesBar" onclick="event.stopPropagation(); openHonorHallModal();" class="mt-1 cursor-pointer hidden sm:inline-flex items-center gap-1 bg-amber-50/90 hover:bg-amber-100 border border-amber-300/80 rounded-full px-2 py-0.5 transition shadow-2xs group-hover:border-amber-400 whitespace-nowrap" title="點擊開啟「榮譽殿堂」查看全部獎盃與寶藏">
@@ -5435,7 +5435,7 @@
   <!-- JAVASCRIPT APPLICATION CORE LOGIC                        -->
   <!-- ======================================================== -->
   <script>
-    const APP_VERSION = "A.26.12.30.02";
+    const APP_VERSION = "A.27.01.02.01";
     console.log("%c KaiSpeak " + APP_VERSION + " Active ", "background: #4F46E5; color: #fff; font-weight: bold; border-radius: 4px; padding: 2px 8px; font-size: 12px;");
 
     // ========================================================
@@ -10415,7 +10415,7 @@
     };
 
     // ========================================================
-    // STUDIO-GRADE SFX ENGINE (A.26.12.30.02)
+    // STUDIO-GRADE SFX ENGINE (A.27.01.02.01)
     // Warm acoustic-instrument synthesis (marimba / harp / bell / brass / timpani / foley)
     // routed through a compressor + concert-hall reverb bus. Overrides the basic beeps above.
     // ========================================================
@@ -28038,12 +28038,13 @@ JSON Schema:
     function resolveSpeakerRole(turn) {
       if (!turn) return 'teacher';
       const s = ((turn.speaker || '') + ' ' + (turn.speakerLabel || '')).toLowerCase();
-      if (s.includes('grandpa') || s.includes('grandfather') || s.includes('阿公') || s.includes('爺爺') || s.includes('外公')) return 'grandpa';
-      if (s.includes('grandma') || s.includes('grandmother') || s.includes('阿嬤') || s.includes('奶奶') || s.includes('外婆')) return 'grandma';
-      if (s.includes('dad') || s.includes('father') || s.includes('爸爸') || s.includes('爸')) return 'dad';
-      if (s.includes('mom') || s.includes('mother') || s.includes('媽媽') || s.includes('媽')) return 'mom';
-      if (s.includes('teacher') || s.includes('導師') || s.includes('老師') || s.includes('miss') || s.includes('ms.') || s.includes('mr.')) return 'teacher';
-      if (s.includes('kai') || s.includes('kid') || s.includes('child') || s.includes('小凱') || s.includes('小朋友') || s.includes('小孩')) return 'kai';
+      const av = (turn.avatar || '').trim();
+      if (s.includes('grandpa') || s.includes('grandfather') || s.includes('阿公') || s.includes('爺爺') || s.includes('爺') || s.includes('外公') || s.includes('公公') || av === '👴') return 'grandpa';
+      if (s.includes('grandma') || s.includes('grandmother') || s.includes('阿嬤') || s.includes('奶奶') || s.includes('外婆') || s.includes('婆婆') || av === '👵') return 'grandma';
+      if (s.includes('dad') || s.includes('father') || s.includes('爸爸') || s.includes('爸') || s.includes('uncle') || s.includes('叔叔') || s.includes('伯伯') || /\bmr\.?\b/.test(s) || av === '👨') return 'dad';
+      if (s.includes('mom') || s.includes('mother') || s.includes('媽媽') || s.includes('媽') || s.includes('aunt') || s.includes('阿姨') || av === '👩') return 'mom';
+      if (s.includes('teacher') || s.includes('導師') || s.includes('老師') || s.includes('miss') || /\bmrs?\.?\b/.test(s) || av === '🧑‍🏫' || av === '👩‍🏫' || av === '👨‍🏫') return 'teacher';
+      if (s.includes('kai') || s.includes('kid') || s.includes('child') || s.includes('boy') || s.includes('小凱') || s.includes('小朋友') || s.includes('小孩') || av === '👦' || av === '👧') return 'kai';
       return 'teacher';
     }
 
@@ -28414,10 +28415,7 @@ ${existingSnippet || "無"}
             for (let i = 0; i < newDialogue.length; i++) {
               const turn = newDialogue[i];
               if (turn && turn.en) {
-                const isKai = (turn.speaker || '').toLowerCase().includes('kai');
-                const isDad = (turn.speaker || '').toLowerCase().includes('dad') || (turn.speakerLabel || '').includes('爸');
-                const isMom = (turn.speaker || '').toLowerCase().includes('mom') || (turn.speakerLabel || '').includes('媽');
-                const role = isKai ? 'kai' : (isDad ? 'dad' : (isMom ? 'mom' : 'teacher'));
+                const role = resolveSpeakerRole(turn);
                 try {
                   const url = buildNeuralTtsUrl(_cachedNeuralTtsBase || '/api/tts', turn.en.trim(), 152, role);
                   const resp = await fetch(url);
