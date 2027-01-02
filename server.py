@@ -580,9 +580,13 @@ class NoCacheHandler(http.server.SimpleHTTPRequestHandler):
                 neural_voice = 'en-US-AriaNeural'
                 if role_param in ['kai', 'kid', 'boy']:
                     neural_voice = 'en-US-AnaNeural'
-                elif role_param in ['dad', 'grandpa']:
+                elif role_param == 'grandpa':
+                    neural_voice = 'en-US-ChristopherNeural'
+                elif role_param == 'dad':
                     neural_voice = 'en-US-GuyNeural'
-                elif role_param in ['mom', 'grandma', 'teacher']:
+                elif role_param == 'mom':
+                    neural_voice = 'en-US-JennyNeural'
+                elif role_param in ['grandma', 'teacher']:
                     neural_voice = 'en-US-AriaNeural'
 
                 neural_rate = '-5%'

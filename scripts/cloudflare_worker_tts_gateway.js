@@ -29,14 +29,16 @@ function escapeXml(str) {
 
 function mapRoleToAzureVoice(role) {
   switch ((role || "").toLowerCase()) {
-    case "dad":
     case "grandpa":
+      return "en-US-ChristopherNeural";
+    case "dad":
       return "en-US-GuyNeural";
     case "kai":
     case "kid":
     case "boy":
       return "en-US-AnaNeural";
     case "mom":
+      return "en-US-JennyNeural";
     case "grandma":
     case "teacher":
     default:
