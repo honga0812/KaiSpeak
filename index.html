@@ -11,7 +11,7 @@
     (function() {
       try {
         const KAI_BUILD_CHANNEL = "BETA";
-        const LATEST_VER = "B.27.01.02.02";
+        const LATEST_VER = "B.27.01.02.03";
         const urlParams = new URLSearchParams(window.location.search);
         if (urlParams.get("v") !== LATEST_VER) {
           urlParams.set("v", LATEST_VER);
@@ -545,8 +545,8 @@
               <span>奇妙星語言</span>
             </span>
             <div class="mt-2 flex items-center">
-              <span class="text-[10px] font-black font-mono px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider inline-flex items-center" title="版本 B.27.01.02.02（KaiQuest Unified Family Pass）">
-                B.27.01.02.02
+              <span class="text-[10px] font-black font-mono px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider inline-flex items-center" title="版本 B.27.01.02.03（KaiQuest Unified Family Pass）">
+                B.27.01.02.03
               </span>
             </div>
           </div>
@@ -572,6 +572,29 @@
         </div>
         <button type="button" onclick="openParentAccountModal()" id="gateParentAccountBtn" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs shadow-xs active:scale-95 transition flex items-center gap-1">
           <span>🔑 登入 / 綁定</span>
+        </button>
+      </div>
+
+      <!-- Pre-Login Eye-Care Pomodoro Planner Bar (登入前護眼番茄鐘計畫設定) -->
+      <div id="gatePomodoroBar" class="w-full bg-gradient-to-r from-emerald-50/90 via-teal-50/90 to-cyan-50/90 rounded-2xl p-2.5 sm:p-3 border border-emerald-200 flex items-center justify-between flex-wrap gap-2 text-left mb-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-white shadow-xs border border-emerald-100 flex items-center justify-center text-lg shrink-0">
+            🍅
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-xs font-black text-emerald-950">護眼番茄鐘計畫</span>
+              <span id="gatePomodoroStatusBadge" class="text-[9px] px-2 py-0.5 rounded-full font-bold bg-slate-200 text-slate-700">待命</span>
+            </div>
+            <p id="gatePomodoroSummary" class="text-[10px] text-emerald-800/80 font-bold mt-0.5">學習 15 分 · 休息 5 分 · 共 3 回合（登入後可隨時調整）</p>
+            <label class="inline-flex items-center gap-1.5 mt-1 cursor-pointer select-none">
+              <input id="gatePomodoroAutoToggle" type="checkbox" onchange="window.KaiEyeCarePomodoro && window.KaiEyeCarePomodoro.setAutoStartOnLogin(this.checked)" class="w-3.5 h-3.5 accent-emerald-600 rounded">
+              <span class="text-[10px] font-black text-emerald-900">登入後自動開始計時</span>
+            </label>
+          </div>
+        </div>
+        <button type="button" onclick="window.KaiEyeCarePomodoro && window.KaiEyeCarePomodoro.openModal()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-xs active:scale-95 transition flex items-center gap-1 shrink-0">
+          <span>⚙️ 設定時間</span>
         </button>
       </div>
 
@@ -791,7 +814,7 @@
               <span class="hidden sm:inline text-[9px] text-amber-500">✨</span>
               <span>奇妙星語言</span>
             </span>
-            <span class="hidden sm:inline-block text-[9px] font-black font-mono px-2 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider" title="版本 B.27.01.02.02（KaiQuest Unified Family Pass）">B.27.01.02.02</span>
+            <span class="hidden sm:inline-block text-[9px] font-black font-mono px-2 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs tracking-wider" title="版本 B.27.01.02.03（KaiQuest Unified Family Pass）">B.27.01.02.03</span>
           </div>
           <!-- Mini Unlocked Badges Ribbon below Logo -->
           <div id="logoHonorBadgesBar" onclick="event.stopPropagation(); openHonorHallModal();" class="mt-1 cursor-pointer hidden sm:inline-flex items-center gap-1 bg-amber-50/90 hover:bg-amber-100 border border-amber-300/80 rounded-full px-2 py-0.5 transition shadow-2xs group-hover:border-amber-400 whitespace-nowrap" title="點擊開啟「榮譽殿堂」查看全部獎盃與寶藏">
@@ -5404,7 +5427,7 @@
   <!-- JAVASCRIPT APPLICATION CORE LOGIC                        -->
   <!-- ======================================================== -->
   <script>
-    const APP_VERSION = "B.27.01.02.02";
+    const APP_VERSION = "B.27.01.02.03";
     console.log("%c KaiSpeak " + APP_VERSION + " Active ", "background: #4F46E5; color: #fff; font-weight: bold; border-radius: 4px; padding: 2px 8px; font-size: 12px;");
 
     // ========================================================
@@ -8770,6 +8793,9 @@
       isUserLoggedIn = true;
       // Hide Gate Screen & stale modals
       document.getElementById('profileGateOverlay').classList.add('hidden');
+      if (window.KaiEyeCarePomodoro && typeof window.KaiEyeCarePomodoro.onUserLogin === 'function') {
+        window.KaiEyeCarePomodoro.onUserLogin();
+      }
       const speechDiagModal = document.getElementById('speechDiagModal');
       if (speechDiagModal) speechDiagModal.classList.add('hidden');
 
@@ -8945,6 +8971,9 @@
 
           document.getElementById('pinEntryModal').classList.add('hidden');
           document.getElementById('profileGateOverlay').classList.add('hidden');
+          if (window.KaiEyeCarePomodoro && typeof window.KaiEyeCarePomodoro.onUserLogin === 'function') {
+            window.KaiEyeCarePomodoro.onUserLogin();
+          }
           const speechDiagModal = document.getElementById('speechDiagModal');
           if (speechDiagModal) speechDiagModal.classList.add('hidden');
 
@@ -10384,7 +10413,7 @@
     };
 
     // ========================================================
-    // STUDIO-GRADE SFX ENGINE (B.27.01.02.02)
+    // STUDIO-GRADE SFX ENGINE (B.27.01.02.03)
     // Warm acoustic-instrument synthesis (marimba / harp / bell / brass / timpani / foley)
     // routed through a compressor + concert-hall reverb bus. Overrides the basic beeps above.
     // ========================================================
@@ -29511,7 +29540,8 @@ ${existingSnippet || "無"}
         breakMinutes: 5,
         totalRounds: 3,
         parentLock: false,
-        autoClose: true
+        autoClose: true,
+        autoStartOnLogin: false
       };
 
       let cfg = { ...DEFAULT_CFG };
@@ -29542,7 +29572,8 @@ ${existingSnippet || "無"}
               breakMinutes: clampInt(parsed.breakMinutes, 1, 30, DEFAULT_CFG.breakMinutes),
               totalRounds: clampInt(parsed.totalRounds, 1, 10, DEFAULT_CFG.totalRounds),
               parentLock: parsed.parentLock === true,
-              autoClose: parsed.autoClose !== false
+              autoClose: parsed.autoClose !== false,
+              autoStartOnLogin: parsed.autoStartOnLogin === true
             };
           } else {
             cfg = { ...DEFAULT_CFG };
@@ -30022,6 +30053,44 @@ ${existingSnippet || "無"}
             doneBtn.classList.add('hidden');
           }
         }
+
+        // 4. Pre-Login Gate Pomodoro Bar Sync
+        const gateSummary = document.getElementById('gatePomodoroSummary');
+        const gateBadge = document.getElementById('gatePomodoroStatusBadge');
+        const gateToggle = document.getElementById('gatePomodoroAutoToggle');
+        if (gateSummary) {
+          gateSummary.textContent = `學習 ${cfg.studyMinutes} 分 · 休息 ${cfg.breakMinutes} 分 · 共 ${cfg.totalRounds} 回合（登入後可隨時調整）`;
+        }
+        if (gateToggle) {
+          gateToggle.checked = Boolean(cfg.autoStartOnLogin);
+        }
+        if (gateBadge) {
+          if (state.phase === 'study' || state.phase === 'break') {
+            gateBadge.textContent = `計時中 ${formatClock(state.remainingSec)}`;
+            gateBadge.className = 'text-[9px] px-2 py-0.5 rounded-full font-bold bg-emerald-500 text-white';
+          } else if (cfg.autoStartOnLogin) {
+            gateBadge.textContent = '登入後自動開始';
+            gateBadge.className = 'text-[9px] px-2 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-800';
+          } else {
+            gateBadge.textContent = '待命';
+            gateBadge.className = 'text-[9px] px-2 py-0.5 rounded-full font-bold bg-slate-200 text-slate-700';
+          }
+        }
+      }
+
+      function setAutoStartOnLogin(enabled) {
+        cfg.autoStartOnLogin = Boolean(enabled);
+        saveConfig();
+        renderUI();
+      }
+
+      function onUserLogin() {
+        if (cfg.autoStartOnLogin && state.phase === 'idle') {
+          start();
+          if (typeof showToastNotification === 'function') {
+            showToastNotification(`🍅 護眼番茄鐘已自動啟動（學習 ${cfg.studyMinutes} 分 / 休息 ${cfg.breakMinutes} 分）`, 3500);
+          }
+        }
       }
 
       function init() {
@@ -30043,6 +30112,8 @@ ${existingSnippet || "無"}
         submitMathUnlock,
         hideMathLockBox,
         completeBreakAndContinue,
+        setAutoStartOnLogin,
+        onUserLogin,
         getState: () => ({ cfg: { ...cfg }, state: { ...state } }),
         _debugTriggerPhaseEnd: () => {
           if (state.phase === 'study' || state.phase === 'break') {
